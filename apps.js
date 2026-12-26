@@ -33,7 +33,7 @@ const APPS = [
   },
   {
     slug: "keyboard-mapper",
-    short: "Key Mapper",
+    short: "Keyboard Mapper",
     name: "Keyboard Mapper",
     cat: "tools",
     bg: "#0b3fb0",
