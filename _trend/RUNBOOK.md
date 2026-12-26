@@ -30,7 +30,9 @@ Serve the repo locally. Look at the home page, the blog page and both posts at d
 Show both posts, the video path, and the YouTube title and description. Wait for a yes.
 
 ## 6. Publish, after the yes
-- Check that YouTube is signed in as WASD Tool (@wasdtool). If not, stop and ask the owner to switch.
+- In Claude in Chrome, use the browser named "Rainy" (list_connected_browsers, then select_browser). The other profile has no channel.
+- Check that YouTube Studio shows WASD Tool (@wasdtool). If not, stop and ask the owner.
+- Upload from the session's scratchpad: files in ~/Movies are refused, and the limit is 10 MB. Set "not made for kids".
 - Upload the video as approved, then put this between the `video:start` and `video:end` comments of its post:
   `<iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="..." allowfullscreen loading="lazy"></iframe>`
 - Commit the day's files only and push to main. Check the live pages.
