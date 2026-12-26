@@ -1,6 +1,7 @@
 """Render post images and the tutorial video with headless Chrome. macOS, needs opencv-python, numpy, pillow.
   python3 _trend/render.py images 2026-12-26          -> blog/img/<element id>.webp, from _trend/images/<date>.html
   python3 _trend/render.py stills 2026-12-26 OUTDIR   -> one video frame per spoken line
+  python3 _trend/render.py times  2026-12-26 OUTDIR   -> speaks the lines, prints when each should start, then the total
   python3 _trend/render.py video  2026-12-26 OUTDIR   -> OUTDIR/<date>.mp4, from _trend/videos/<date>.html
 """
 import base64, io, json, os, shutil, socket, struct, subprocess, sys, tempfile, time, urllib.request, wave
@@ -92,6 +93,19 @@ def stills(date, out):
             open(f'{out}/still-{k}.jpg', 'wb').write(p.shot(format='jpeg', quality=70))
 
 
+def times(date, out):
+    with Page() as p:
+        p.open(f'_trend/videos/{date}.html', 1920, 1080)
+        lines = p.js('SAY')
+    subprocess.run([VOICE, ROOT + '/_trend/speak.py', out], input=json.dumps(lines).encode(), check=True)
+    at, starts = .6, []
+    for k in range(len(lines)):
+        starts.append(round(at, 1))
+        with wave.open(f'{out}/say-{k}.wav') as w:
+            at += w.getnframes() / w.getframerate() + .7
+    print(starts, int(at + 2))
+
+
 def music(path, seconds):
     """A small synthesised loop, so there is no licensing to worry about."""
     import numpy as np
@@ -177,4 +191,4 @@ def video(date, out):
     print(final)
 
 
-{'images': images, 'stills': stills, 'video': video}[sys.argv[1]](*sys.argv[2:])
+{'images': images, 'stills': stills, 'times': times, 'video': video}[sys.argv[1]](*sys.argv[2:])

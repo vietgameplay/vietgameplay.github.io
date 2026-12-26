@@ -53,7 +53,7 @@ window.SAY=[...SHOTS.map(s=>s.slice(0,2)),...END];
 const LAY={J:[1115,70,.49,50,1115,70,.49,50],P:[918,156,.4,0,1410,156,.4,0],C:[918,156,.4,50,1410,156,.4,50],A:[1115,70,.49,0,2000,70,.49,0],N:[918,1150,.4,50,1410,1150,.4,50],M:[1115,70,.49,0,1950,70,.49,50]};
 const $=i=>document.getElementById(i),mix=(a,b,t)=>a+(b-a)*t,e=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),4);
 $('A').innerHTML=nightScene();$('B').innerHTML=dawnScene();
-const app=outro('candle',END[0][0]-.5,'Candle – Happy Birthday','App Store');
+const app=outro('candle',END[0][0]-.5,'Candle – Happy Birthday','the App Store',[1,2]);
 window.seek=t=>{
   let i=SHOTS.findLastIndex(s=>t>=s[0]-.3);if(i<0)i=0;
   const s=SHOTS[i],p=SHOTS[Math.max(0,i-1)],q=t-s[0]+.3,m=e(q/1),a=LAY[p[5]],b=LAY[s[5]],v=b.map((n,k)=>mix(a[k],n,m));

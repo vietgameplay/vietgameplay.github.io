@@ -1,6 +1,6 @@
 # Morning blog
 
-Four posts and one video, prepared around 5 am. Show them to the owner, publish only after they say yes that day.
+Four posts, each with its own video, published from 5 am. The owner has agreed to publishing without a check each day (26 December 2026).
 Jekyll skips folders that start with an underscore, so nothing in here goes on the site.
 
 ## 1. The four posts
@@ -39,23 +39,26 @@ Link to the right store: Keyboard Mapper to Google Play, Candle to the App Store
 
 ## 4. Pictures and video
 - `_trend/images/<date>.html`: one 1200 x 675 `.im` block per picture, its id is the file name (8 at most). Every post needs a cover.
-- One long video a day, for the TikTok post, never a Short. `_trend/videos/<date>.html`: landscape 1920 x 1080, 2 to 4 minutes, sets `DURATION` and `seek(t)`. English on-screen text. Copy the newest one: its `SHOTS` list holds one spoken line per shot.
-- Every video is narrated in English by a deep male voice. List the lines in the video file as `SAY=[[start second, 'text'], ...]`, one per scene. `render.py` speaks them over quiet music and stops if a line overruns the next one. Spell numbers and web addresses the way they should be said. The voice says what the captions mean, not word for word.
-- Every video ends with a quick look at one of our apps, 8 to 10 seconds, after the guide is finished. Use `outro.js` (see the comment at its top) and pick the app as in section 3, normally the one in the post's card. Give one line that links the app to the topic, one thing it does, and where to find it. Say and show the app's name and store.
+- One long video per post, never a Short. `_trend/videos/<date>-<topic>.html`: landscape 1920 x 1080, 2 to 4 minutes, English on-screen text. Copy `2026-12-26-gta.html` (news) or `2026-12-26-bw.html` (guide). They use `slides.js`: one spoken line per shot in `SHOTS`, the pictures in `VIS`.
+- Copyright: no game footage or screenshots, trailers, logos, press or stock photos, clips, songs or faces. Everything on screen is drawn by us, the music comes from `render.py`. When unsure, leave it out.
+- Every video is narrated in English by a deep male voice. `render.py times <name> OUTDIR` speaks the lines and prints when each should start and the total; put those numbers in the file. `render.py` speaks them over quiet music and stops if a line overruns the next one. Spell numbers and web addresses the way they should be said. The voice says what the captions mean, not word for word.
+- Every video ends with a quick look at one of our apps, 10 to 20 seconds, after the guide is finished. Use `outro.js` (see the comment at its top; it shows feature cards, not screenshots) and pick the app as in section 3, normally the one in the post's card. Give one line that links the app to the topic, one thing it does, and where to find it. Say and show the app's name and store.
 - The YouTube description opens with one or two natural sentences about the video, then the guide link, then "Our app:" with one sentence on the app and its store link(s), then chapters with times, starting at 0:00.
 - The voice is Kokoro `am_onyx` (Apache 2.0, commercial use allowed), set in `speak.py`. Never publish with macOS `say` voices: Apple allows them for personal, non-commercial use only.
-- `python3 _trend/render.py images <date>`, then `stills`, look at them, fix, then `video`. Keep the mp4 out of git.
+- `python3 _trend/render.py images <date>`, then `stills`, look at them, fix, then `video` (about 4 minutes each, one at a time). Use one OUTDIR per video. Keep the mp4 out of git.
 
 ## 5. Check
 Serve the repo locally. Look at the home page, the blog page and all posts at desktop and phone width. No broken images, no sideways scroll. Open every source link again and check the facts against it.
 
-## 6. Ask
-In Vietnamese: the four titles with one line each, sources, which app is in which post, the video path, and the YouTube title and description. Wait for a yes.
-
-## 7. Publish, after the yes
+## 6. Publish
 - In Claude in Chrome, use the browser named "Rainy" (list_connected_browsers, then select_browser). The other profile has no channel.
 - Check that YouTube Studio shows WASD Tool (@wasdtool). If not, stop and ask the owner.
+- Before making a video public, YouTube's copyright check must say "No issues found". If not, leave it private and tell the owner.
 - Upload from the session's scratchpad: files in ~/Movies are refused, and the limit is 10 MB. Set "not made for kids".
-- Put this between the `video:start` and `video:end` comments of the TikTok post:
+- Put this between the `video:start` and `video:end` comments of its post, after the first paragraph:
   `<iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="..." allowfullscreen loading="lazy"></iframe>`
 - Commit the day's files only and push to main. Check the live pages.
+- If Chrome or the channel cannot be reached, publish the posts, keep the videos in `~/Movies/vietgameplay-trends/`, and add them as soon as it can be.
+
+## 7. Report
+In Vietnamese, short: the four titles with links to post and video, which app is in which, and anything skipped or held back, with the reason.
