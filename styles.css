@@ -8,7 +8,7 @@
 @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url("fonts/BeVietnamPro-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --page: #0c0d10;
+  --page: #10153a;
   --text: #ecebe6;
   --sun: #ffc81e;
   --ink: #1b1530;
@@ -19,13 +19,22 @@
 * { box-sizing: border-box; }
 body, h1, h2, p, ul { margin: 0; padding: 0; }
 
+/* deep space: indigo with two faint clouds, fixed while the page scrolls */
+html { background: var(--page); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 80% at 85% 0%, #2c2a6b, transparent),
+    radial-gradient(70% 80% at 10% 100%, #14365f, transparent),
+    linear-gradient(#0f1335, #121a45);
+}
+
 body {
   min-height: 100dvh;
   padding: 28px 32px;
   display: grid;
   grid-template: 1fr auto / 216px minmax(0, 1fr) 256px;
   column-gap: 48px;
-  background: var(--page);
   color: var(--text);
   font: 400 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif;
 }
@@ -58,8 +67,15 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .news a:hover span { text-decoration: underline; }
 
 .foot { grid-column: 1; font-size: 14px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
-.mail { font-weight: 600; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
+.store {
+  display: flex; align-items: center; gap: 10px; width: 164px; height: 48px; padding: 0 12px; margin-top: 8px;
+  border: 1px solid #a6a6a6; border-radius: 8px; background: #000; color: #fff; text-decoration: none;
+  font-size: 18px; line-height: 19px; font-weight: 600; letter-spacing: -.03em; white-space: nowrap;
+}
+.store:hover { border-color: #fff; }
+.store svg { width: 25px; height: 25px; flex: none; }
+.store small { display: block; font-size: 10px; line-height: 12px; font-weight: 400; letter-spacing: 0; }
 
 /* ---------- the wall: 6 x 6, the same when turned upside down ---------- */
 .field {
@@ -80,7 +96,7 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 
 .tile.wide {
   flex-direction: row; justify-content: start; gap: 14px; padding: 0 16px; text-align: left;
-  background: var(--bg); color: var(--fg);
+  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
 }
 .tile.wide img { width: min(64px, var(--icon)); height: min(64px, var(--icon)); flex: none; }
 .tile.wide .label { font-size: 16px; line-height: 20px; white-space: normal; }
@@ -178,7 +194,8 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
   .tile.centre { grid-area: span 2 / span 2; padding: 14px; border-radius: 24px; }
   .tile.centre .label { font-size: 17px; line-height: 21px; }
   .news { margin: 32px 0 0; font-size: 16px; }
-  .foot { margin-top: 32px; }
+  .foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .foot nav { width: 100%; }
   .foot nav a { padding: 8px 0; }
 
   .detail { padding: 14px 0 32px; overflow-y: auto; }
@@ -206,8 +223,11 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 
 /* short desktop windows */
 @media (min-width: 861px) and (max-height: 740px) {
-  h1 { font-size: 36px; margin-top: 28px; }
-  .filters { margin-top: 18px; gap: 0; }
+  h1 { font-size: 36px; margin-top: 22px; }
+  .filters { margin-top: 12px; gap: 0; }
+  .filters button { padding: 3px 0; }
+  .store { height: 42px; margin-top: 6px; }
+  .foot nav { margin-top: 10px; }
   .news li { margin-top: 12px; }
   .d-icon { width: 88px; height: 88px; }
   .d-info h2 { margin-top: 14px; font-size: 38px; }
