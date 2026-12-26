@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Trend guides | VietGamePlay</title>
-<meta name="description" content="Short, practical guides to the trends people are making right now." />
+<title>Blog | VietGamePlay</title>
+<meta name="description" content="What people are searching for, TikTok trends you can try, and the latest AI and gaming news." />
 <link rel="icon" href="../icon/vgp-icon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="../styles.css" />
 <link rel="stylesheet" href="blog.css" />
@@ -15,12 +15,13 @@
     <a href="../">Games and apps</a>
   </header>
   <main>
-    <h1>Try the trend.</h1>
-    <p class="lead">Short guides to what people are making right now.</p>
+    <h1>What’s trending.</h1>
+    <p class="lead">Big searches, TikTok trends you can try, and AI and gaming news.</p>
     <div class="posts"></div>
   </main>
   <script src="posts.js"></script>
   <script>
+    const date = d => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     document.querySelector('.posts').append(...POSTS.map(p => {
       const a = document.createElement('a');
       a.href = p.slug + '.html';
@@ -28,7 +29,7 @@
       a.querySelector('img').src = 'img/' + p.cover;
       a.querySelector('h2').textContent = p.title;
       a.querySelector('p').textContent = p.summary;
-      a.querySelector('time').textContent = new Date(p.date + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      a.querySelector('time').textContent = `${p.topic}, ${date(p.date)}`;
       return a;
     }));
   </script>

@@ -159,6 +159,10 @@ h1 { font-size: 64px; letter-spacing: -.02em; margin-top: 36px; }
   .d-shots.wide { height: 400px; }
 }
 
+@media (min-width: 861px) and (max-height: 880px) {
+  .news li:nth-child(n+3) { display: none; }
+}
+
 /* short desktop windows */
 @media (min-width: 861px) and (max-height: 740px) {
   h1 { font-size: 50px; margin-top: 20px; }

@@ -143,7 +143,7 @@
   }
 
   /* ---------- latest blog posts ---------- */
-  $('.news ul').replaceChildren(...POSTS.slice(0, 3).map(p => {
+  $('.news ul').replaceChildren(...POSTS.slice(0, 4).map(p => {
     const li = document.createElement('li');
     li.append(link(`blog/${p.slug}.html`, p.title));
     return li;
