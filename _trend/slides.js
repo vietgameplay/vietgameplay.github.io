@@ -15,6 +15,7 @@ body::before{display:none} body>*{position:absolute}
 .row{font-size:38px;line-height:1.3} .row i{display:flex;align-items:center;gap:22px;font-style:normal;font-weight:600;margin-top:10px} .row u{display:block;height:50px;border-radius:0 12px 12px 0;background:#6fa8ff}
 .src{font-size:28px;color:#d5d9f5}
 .v:has(.row:nth-child(6)){gap:12px}
+.tr{display:flex;justify-content:space-between;gap:30px;padding:20px 40px;border-radius:26px;font-size:36px} .v:has(.tr){gap:16px}
 </style>`);
 // Bars: rows of [label, value, text]. The argument lists the rows to keep bright; empty means all.
 const bars = (rows, max, src) => [rows.map(r => `<div class="row">${r[0]}<i><u></u><span>${r[2]}</span></i></div>`).join('') + `<div class="src">${src}</div>`,
@@ -25,6 +26,9 @@ const bars = (rows, max, src) => [rows.map(r => `<div class="row">${r[0]}<i><u><
 // Cards that arrive one after another.
 const cards = (list, gap = 1.2) => [list.map(c => `<div class="card">${c}</div>`).join(''),
   (el, q) => [...el.children].forEach((c, i) => { const k = ease((q - .4 - i * gap) / .6); c.style.opacity = k; c.style.transform = `translateY(${50 * (1 - k)}px)`; })];
+// Rows of [left, right]. The argument lists the rows to keep bright; empty means all.
+const table = (rows, gap = .15) => [rows.map(r => `<div class="card tr"><b>${r[0]}</b><span>${r[1]}</span></div>`).join(''),
+  (el, q, on) => [...el.children].forEach((c, i) => { const k = ease((q - .3 - i * gap) / .6); c.style.opacity = k * (!on || on.includes(i) ? 1 : .35); c.style.transform = `translateY(${40 * (1 - k)}px)`; })];
 const big = (number, text) => [`<div class="big">${number}</div><div class="card">${text}</div>`, (el, q) => { el.firstChild.style.transform = `translateY(${60 * (1 - ease(q / .8))}px)`; }];
 
 function slides(SHOTS, END, VIS, app, seconds) {
