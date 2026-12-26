@@ -22,7 +22,7 @@ article li + li { margin-top: 6px; }
 article img { display: block; width: 100%; height: auto; border-radius: 18px; margin-top: 24px; }
 article img + p { margin-top: 24px; }
 article blockquote { margin-inline: 0; padding: 22px 26px; border-radius: 18px; background: var(--ink); color: #fff; }
-article iframe { display: block; width: min(100%, 340px); aspect-ratio: 9 / 16; border: 0; border-radius: 18px; margin: 28px auto 0; }
+article iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; margin: 28px auto 0; }
 .note { font-size: 15px; }
 .app-card { display: flex; gap: 20px; align-items: center; margin-top: 40px; padding: 20px; border-radius: 22px; background: #dfe8e0; font-size: 16px; line-height: 1.5; }
 .app-card img { width: 88px; margin: 0; border-radius: 23%; flex: none; }

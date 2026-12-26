@@ -1,6 +1,6 @@
 """Render post images and the tutorial video with headless Chrome. macOS, needs opencv-python, numpy, pillow.
   python3 _trend/render.py images 2026-12-26          -> blog/img/<element id>.webp, from _trend/images/<date>.html
-  python3 _trend/render.py stills 2026-12-26 OUTDIR   -> a few video frames to look at
+  python3 _trend/render.py stills 2026-12-26 OUTDIR   -> one video frame per spoken line
   python3 _trend/render.py video  2026-12-26 OUTDIR   -> OUTDIR/<date>.mp4, from _trend/videos/<date>.html
 """
 import base64, io, json, os, shutil, socket, struct, subprocess, sys, tempfile, time, urllib.request, wave
@@ -86,10 +86,9 @@ def images(date):
 
 def stills(date, out):
     with Page() as p:
-        p.open(f'_trend/videos/{date}.html', 1080, 1920)
-        total = p.js('DURATION')
-        for k in range(10):
-            p.js(f'seek({total * (k + .7) / 10})')
+        p.open(f'_trend/videos/{date}.html', 1920, 1080)
+        for k, (at, _) in enumerate(p.js('SAY')):  # one per spoken line, 3 seconds in
+            p.js(f'seek({at + 3})')
             open(f'{out}/still-{k}.jpg', 'wb').write(p.shot(format='jpeg', quality=70))
 
 
@@ -160,12 +159,12 @@ def video(date, out):
     import numpy as np
     silent, wav, final = f'{out}/silent.mp4', f'{out}/music.wav', f'{out}/{date}.mp4'
     with Page() as p:
-        p.open(f'_trend/videos/{date}.html', 1080, 1920)
+        p.open(f'_trend/videos/{date}.html', 1920, 1080)
         total, lines = p.js('[DURATION, SAY]')
         for old in (silent, final):  # neither writer overwrites
             if os.path.exists(old):
                 os.remove(old)
-        writer = cv2.VideoWriter(silent, cv2.CAP_AVFOUNDATION, cv2.VideoWriter_fourcc(*'avc1'), FPS, (1080, 1920))
+        writer = cv2.VideoWriter(silent, cv2.CAP_AVFOUNDATION, cv2.VideoWriter_fourcc(*'avc1'), FPS, (1920, 1080))
         if not writer.isOpened():
             raise SystemExit('no H.264 writer')
         for i in range(int(total * FPS)):

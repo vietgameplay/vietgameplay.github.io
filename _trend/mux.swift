@@ -20,8 +20,8 @@ func pipe(_ asset: AVAsset, _ type: AVMediaType, _ decoded: [String: Any], _ enc
 
 let pipes = [
     try await pipe(video, .video, [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange],
-        [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 1080, AVVideoHeightKey: 1920,
-         AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: min(1_500_000, 60_000_000 / seconds)]]),
+        [AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: 1920, AVVideoHeightKey: 1080,
+         AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: min(1_500_000, 56_000_000 / seconds)]]),
     try await pipe(audio, .audio, [AVFormatIDKey: kAudioFormatLinearPCM],
         [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 96000]),
 ]

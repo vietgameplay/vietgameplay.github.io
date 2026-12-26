@@ -39,8 +39,10 @@ Link to the right store: Keyboard Mapper to Google Play, Candle to the App Store
 
 ## 4. Pictures and video
 - `_trend/images/<date>.html`: one 1200 x 675 `.im` block per picture, its id is the file name (8 at most). Every post needs a cover.
-- One video a day, for the TikTok post. `_trend/videos/<date>.html`: 1080 x 1920, sets `DURATION` (under 60) and `seek(t)`. English on-screen text.
+- One long video a day, for the TikTok post, never a Short. `_trend/videos/<date>.html`: landscape 1920 x 1080, 2 to 4 minutes, sets `DURATION` and `seek(t)`. English on-screen text. Copy the newest one: its `SHOTS` list holds one spoken line per shot.
 - Every video is narrated in English by a deep male voice. List the lines in the video file as `SAY=[[start second, 'text'], ...]`, one per scene. `render.py` speaks them over quiet music and stops if a line overruns the next one. Spell numbers and web addresses the way they should be said. The voice says what the captions mean, not word for word.
+- Every video ends with a quick look at one of our apps, 8 to 10 seconds, after the guide is finished. Use `outro.js` (see the comment at its top) and pick the app as in section 3, normally the one in the post's card. Give one line that links the app to the topic, one thing it does, and where to find it. Say and show the app's name and store.
+- The YouTube description opens with one or two natural sentences about the video, then the guide link, then "Our app:" with one sentence on the app and its store link(s), then chapters with times, starting at 0:00.
 - The voice is Kokoro `am_onyx` (Apache 2.0, commercial use allowed), set in `speak.py`. Never publish with macOS `say` voices: Apple allows them for personal, non-commercial use only.
 - `python3 _trend/render.py images <date>`, then `stills`, look at them, fix, then `video`. Keep the mp4 out of git.
 
