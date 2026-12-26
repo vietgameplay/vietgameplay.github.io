@@ -8,6 +8,8 @@ import base64, io, json, os, shutil, socket, struct, subprocess, sys, tempfile, 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 FPS = 30
+# Kokoro lives outside the repo: a venv with kokoro-onnx, the model and the voices
+VOICE = os.path.expanduser('~/Library/Application Support/vietgameplay-voice/venv/bin/python')
 
 
 class Page:
@@ -127,13 +129,42 @@ def music(path, seconds):
         w.writeframes(pcm.tobytes())
 
 
+def narrate(path, lines, seconds, out):
+    """Mix the spoken lines, [[start, text], ...], over the music in path."""
+    import numpy as np
+    sr = 44100
+    subprocess.run([VOICE, ROOT + '/_trend/speak.py', out], input=json.dumps(lines).encode(), check=True)
+    voice = np.zeros(int(sr * seconds))
+    for k, (at, text) in enumerate(lines):
+        with wave.open(f'{out}/say-{k}.wav') as w:
+            rate = w.getframerate()
+            s = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
+        s = np.interp(np.arange(0, len(s) - 1, rate / sr), np.arange(len(s)), s)
+        end = lines[k + 1][0] if k + 1 < len(lines) else seconds
+        if at + len(s) / sr > end:
+            raise SystemExit(f'line {k} runs {at + len(s) / sr - end:.1f}s too long: {text}')
+        voice[int(at * sr):int(at * sr) + len(s)] = s
+    with wave.open(path) as w:
+        bed = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
+    mix = voice / np.abs(voice).max() * .8
+    mix[:len(bed)] += bed[:len(mix)] * .2
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((mix * 32767).astype('<i2').tobytes())
+
+
 def video(date, out):
     import cv2
     import numpy as np
     silent, wav, final = f'{out}/silent.mp4', f'{out}/music.wav', f'{out}/{date}.mp4'
     with Page() as p:
         p.open(f'_trend/videos/{date}.html', 1080, 1920)
-        total = p.js('DURATION')
+        total, lines = p.js('[DURATION, SAY]')
+        for old in (silent, final):  # neither writer overwrites
+            if os.path.exists(old):
+                os.remove(old)
         writer = cv2.VideoWriter(silent, cv2.CAP_AVFOUNDATION, cv2.VideoWriter_fourcc(*'avc1'), FPS, (1080, 1920))
         if not writer.isOpened():
             raise SystemExit('no H.264 writer')
@@ -142,8 +173,7 @@ def video(date, out):
             writer.write(cv2.imdecode(np.frombuffer(p.shot(format='jpeg', quality=95), 'u1'), 1))
         writer.release()
     music(wav, total)
-    if os.path.exists(final):
-        os.remove(final)
+    narrate(wav, lines, total, out)
     subprocess.run(['swift', ROOT + '/_trend/mux.swift', silent, wav, final], check=True)
     print(final)
 

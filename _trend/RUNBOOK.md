@@ -40,6 +40,8 @@ Link to the right store: Keyboard Mapper to Google Play, Candle to the App Store
 ## 4. Pictures and video
 - `_trend/images/<date>.html`: one 1200 x 675 `.im` block per picture, its id is the file name (8 at most). Every post needs a cover.
 - One video a day, for the TikTok post. `_trend/videos/<date>.html`: 1080 x 1920, sets `DURATION` (under 60) and `seek(t)`. English on-screen text.
+- Every video is narrated in English by a deep male voice. List the lines in the video file as `SAY=[[start second, 'text'], ...]`, one per scene. `render.py` speaks them over quiet music and stops if a line overruns the next one. Spell numbers and web addresses the way they should be said. The voice says what the captions mean, not word for word.
+- The voice is Kokoro `am_onyx` (Apache 2.0, commercial use allowed), set in `speak.py`. Never publish with macOS `say` voices: Apple allows them for personal, non-commercial use only.
 - `python3 _trend/render.py images <date>`, then `stills`, look at them, fix, then `video`. Keep the mp4 out of git.
 
 ## 5. Check
