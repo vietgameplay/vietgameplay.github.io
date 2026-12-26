@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trend guides | VietGamePlay</title>
+<meta name="description" content="Short, practical guides to the trends people are making right now." />
+<link rel="icon" href="../icon/vgp-icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../styles.css" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body class="blog">
+  <header class="blog-bar">
+    <a class="logo" href="../"><img src="../icon/vgp-icon.svg" alt="" width="34" height="34" />VietGamePlay</a>
+    <a href="../">Games and apps</a>
+  </header>
+  <main>
+    <h1>Try the trend.</h1>
+    <p class="lead">Short guides to what people are making right now.</p>
+    <div class="posts"></div>
+  </main>
+  <script src="posts.js"></script>
+  <script>
+    document.querySelector('.posts').append(...POSTS.map(p => {
+      const a = document.createElement('a');
+      a.href = p.slug + '.html';
+      a.innerHTML = '<img alt="" width="1200" height="675" loading="lazy"><h2></h2><p></p><time></time>';
+      a.querySelector('img').src = 'img/' + p.cover;
+      a.querySelector('h2').textContent = p.title;
+      a.querySelector('p').textContent = p.summary;
+      a.querySelector('time').textContent = new Date(p.date + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      return a;
+    }));
+  </script>
+</body>
+</html>

@@ -132,6 +132,13 @@
     field.addEventListener('pointerleave', () => swell());
   }
 
+  /* ---------- latest blog posts ---------- */
+  $('.news ul').replaceChildren(...POSTS.slice(0, 3).map(p => {
+    const li = document.createElement('li');
+    li.append(link(`blog/${p.slug}.html`, p.title));
+    return li;
+  }));
+
   /* ---------- app page ---------- */
   let current = null;
 
