@@ -66,6 +66,7 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .news img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .news li:first-child img { border-radius: 16px; }
 .news a:hover span { text-decoration: underline; }
+.news .all { display: inline-block; margin-top: 14px; padding: 6px 0; font-size: 16px; }
 
 .foot { grid-column: 1; font-size: 14px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
