@@ -17,21 +17,45 @@
   <main>
     <h1>What’s trending.</h1>
     <p class="lead">Big searches, TikTok trends you can try, and AI and gaming news.</p>
-    <div class="posts"></div>
+    <div class="archive"></div>
   </main>
   <script src="posts.js"></script>
   <script>
     const date = d => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    document.querySelector('.posts').append(...POSTS.map(p => {
+    const card = p => {
       const a = document.createElement('a');
       a.href = p.slug + '.html';
-      a.innerHTML = '<img alt="" width="1200" height="675" loading="lazy"><h2></h2><p></p><time></time>';
+      a.innerHTML = '<img alt="" width="1200" height="675" loading="lazy"><h4></h4><p></p><time></time>';
       a.querySelector('img').src = 'img/' + p.cover;
-      a.querySelector('h2').textContent = p.title;
+      a.querySelector('h4').textContent = p.title;
       a.querySelector('p').textContent = p.summary;
       a.querySelector('time').textContent = `${p.topic}, ${date(p.date)}`;
       return a;
-    }));
+    };
+
+    // POSTS is newest first, so years and months come out newest first too. Only the newest month starts open.
+    const archive = document.querySelector('.archive');
+    let year, month, list;
+    for (const p of POSTS) {
+      if (p.date.slice(0, 4) !== year) {
+        year = p.date.slice(0, 4);
+        const h = document.createElement('h2');
+        h.textContent = year;
+        archive.append(h);
+      }
+      if (p.date.slice(0, 7) !== month) {
+        month = p.date.slice(0, 7);
+        const count = POSTS.filter(q => q.date.startsWith(month)).length;
+        const box = document.createElement('details');
+        box.open = !list;
+        box.innerHTML = '<summary><h3></h3><span></span></summary><div class="posts"></div>';
+        box.querySelector('h3').textContent = new Date(p.date + 'T00:00').toLocaleDateString('en-GB', { month: 'long' });
+        box.querySelector('span').textContent = count + (count === 1 ? ' post' : ' posts');
+        archive.append(box);
+        list = box.querySelector('.posts');
+      }
+      list.append(card(p));
+    }
   </script>
 </body>
 </html>
