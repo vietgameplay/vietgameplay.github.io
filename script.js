@@ -53,7 +53,7 @@
   /* ---------- filters: the blocks stay put, the other apps step back ---------- */
   let filter = 'all';
   const matches = app => filter === 'all' || app.cat === filter ||
-    (filter === 'android' && app.play) || (filter === 'apple' && (app.ios || app.mac));
+    (filter === 'android' && app.play) || (filter === 'ios' && app.ios) || (filter === 'mac' && app.mac);
 
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.filter;
