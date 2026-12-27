@@ -1,6 +1,7 @@
 // Blog posts, newest first. The home page and the blog page both read this list.
-// topic: "Search trend", "TikTok", "AI news" or "Gaming news".
+// topic: "Search trend", "TikTok", "AI news", "Gaming news" or "Movies".
 const POSTS = [
+  { slug: "doctor-doom-easter-eggs", date: "2026-12-27", topic: "Movies", cover: "doom-cover.webp", title: "7 Doctor Doom easter eggs in Avengers: Doomsday", summary: "Trophies, two loaded words and one real name. What each Doctor Doom detail points to, and what is still only a theory. Spoilers." },
   { slug: "game-pass-games-leaving-december-31", date: "2026-12-27", topic: "Gaming news", cover: "pass-cover.webp", title: "8 games leave Xbox Game Pass on 31 December", summary: "Three Mana games, Final Fantasy and more go on Thursday, and one shuts down for good. What to play first in the days left." },
   { slug: "chatgpt-sound-generation", date: "2026-12-27", topic: "AI news", cover: "sound-cover.webp", title: "ChatGPT can now make sound effects and music", summary: "OpenAI added sound to paid ChatGPT plans on 23 December. What it can make, what it refuses, and how to ask for what you want." },
   { slug: "whats-your-wish-for-2027-trend", date: "2026-12-27", topic: "TikTok", cover: "wish-cover.webp", title: "How to do the “What’s your wish for 2027?” trend", summary: "Ask the question, cut on the beat, show your wish. How to film it with one phone, and ideas that are not a pile of money." },

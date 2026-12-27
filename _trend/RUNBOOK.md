@@ -52,7 +52,7 @@ Serve the repo locally. Look at the home page, the blog page and all posts at de
 
 ## 6. Publish
 - In Claude in Chrome, use the browser named "Rainy" (list_connected_browsers, then select_browser). The other profile has no channel.
-- Check that YouTube Studio shows WASD Tool (@wasdtool). If not, stop and ask the owner.
+- Check that YouTube Studio shows VietGamePlay (@vietgameplay13, channel UCyw0ssOvisIVt3PmvSfWsHg; it was called WASD Tool until 27 December 2026). If not, stop and ask the owner.
 - Before making a video public, YouTube's copyright check must say "No issues found". If not, leave it private and tell the owner.
 - Upload from the session's scratchpad: files in ~/Movies are refused, and the limit is 10 MB. Set "not made for kids".
 - Put this between the `video:start` and `video:end` comments of its post, after the first paragraph:
