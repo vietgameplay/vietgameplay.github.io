@@ -7,29 +7,50 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const icon = app => `apps/${app.slug}/icon.webp`;
 
-  // The biggest tile, in the middle. Then the wide tiles, which also show the tagline.
-  const CENTRE = 'keyboard-mapper';
-  const WIDE = ['candle', 'blox-strike', 'fastest-vpn', 'capsa-susun', 'key-mapper-pro', 'poker-x-joker'];
-  const rank = app => ([CENTRE, ...WIDE].indexOf(app.slug) + 1) || 99;
+  // One block per kind of app, in three columns. The lead app comes first and bigger.
+  const COLUMNS = [
+    [['games', 'Games', 'blox-strike']],
+    [['keys', 'Keyboard & touch', 'keyboard-mapper'], ['fun', 'Photo & fun', 'candle']],
+    [['learn', 'Learning'], ['phone', 'Phone tools'], ['mac', 'Mac apps']],
+  ];
+  const KEYS = ['keyboard-mapper', 'key-mapper-pro', 'keyboard-mapper-tv', 'auto-clicker'];
+  const blockOf = app => app.cat !== 'tools' ? app.cat : app.mac ? 'mac' : KEYS.includes(app.slug) ? 'keys' : 'phone';
 
   /* ---------- tiles ---------- */
-  const tiles = [...APPS].sort((a, b) => rank(a) - rank(b)).map(app => {
+  const tiles = [];
+  function tile(app, lead) {
     const a = document.createElement('a');
-    a.className = 'tile' + (app.slug === CENTRE ? ' centre' : WIDE.includes(app.slug) ? ' wide' : '');
+    a.className = 'tile' + (lead ? ' lead' : '');
     a.href = '#' + app.slug;
-    a.style.setProperty('--bg', app.bg);
-    a.style.setProperty('--fg', app.fg);
     a.innerHTML = '<img alt="" width="384" height="384"><span class="text"><span class="label"></span><span class="line"></span></span>';
     a.querySelector('img').src = icon(app);
     a.querySelector('.label').textContent = app.short;
-    if (rank(app) < 99) a.querySelector('.line').textContent = app.tagline;
+    a.querySelector('.line').textContent = app.tagline;
     a.title = app.name;
     a.app = app;
+    tiles.push(a);
     return a;
-  });
-  field.replaceChildren(...tiles);
+  }
+  field.replaceChildren(...COLUMNS.map(blocks => {
+    const col = document.createElement('div');
+    col.className = 'col';
+    col.append(...blocks.map(([id, title, lead]) => {
+      const block = document.createElement('section');
+      block.className = 'block ' + id;
+      const h = document.createElement('h2');
+      h.textContent = title;
+      const list = document.createElement('div');
+      list.className = 'apps';
+      list.append(...APPS.filter(app => blockOf(app) === id)
+        .sort((a, b) => (b.slug === lead) - (a.slug === lead))
+        .map(app => tile(app, app.slug === lead)));
+      block.append(h, list);
+      return block;
+    }));
+    return col;
+  }));
 
-  /* ---------- filters: the wall stays put, the other apps step back ---------- */
+  /* ---------- filters: the blocks stay put, the other apps step back ---------- */
   let filter = 'all';
   const matches = app => filter === 'all' || app.cat === filter ||
     (filter === 'android' && app.play) || (filter === 'apple' && (app.ios || app.mac));

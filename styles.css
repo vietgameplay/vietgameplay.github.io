@@ -1,4 +1,4 @@
-/* VietGamePlay landing page: a still wall of apps between the intro and the posts, one full-screen page per app. */
+/* VietGamePlay landing page: six blocks of apps between the intro and the posts, one full-screen page per app. */
 
 @font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap; src: url("fonts/Baloo2-800-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
 @font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap; src: url("fonts/Baloo2-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -77,60 +77,62 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .store svg { width: 25px; height: 25px; flex: none; }
 .store small { display: block; font-size: 10px; line-height: 12px; font-weight: 400; letter-spacing: 0; }
 
-/* ---------- the wall: 6 x 6, the same when turned upside down ---------- */
+/* ---------- the blocks: one per kind of app, in columns of one, two and three ---------- */
 .field {
-  --icon: min(104px, 5.6vw, (100dvh - 116px) / 6 - 34px);
+  --icon: 66px;
   grid-area: 1 / 2 / 3 / 3; justify-self: center; width: 100%; max-width: 1040px;
-  display: grid; grid-template: repeat(6, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 12px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
 }
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.block {
+  flex: 1 0 auto; display: flex; flex-direction: column; padding: 18px 14px 14px;
+  border-radius: 28px; background: var(--block); overflow: hidden; transition: opacity .25s;
+}
+.block h2 { font-size: 20px; padding: 0 6px; position: relative; z-index: 1; }
+.block:not(:has(.tile:not([inert]))) { opacity: .4; }
+.games { --block: #41208a; }
+.keys { --block: #07358f; }
+.fun { --block: #7a1a3c; flex-grow: 0; }
+.learn { --block: #0c5a63; }
+.phone { --block: #3a49a8; }
+.mac { --block: #3b4263; }
+
+.apps { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: space-evenly; gap: 6px 2px; margin-top: 10px; }
+.learn .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phone .apps, .keys .apps { grid-template-columns: 1fr; }
 .tile {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0;
-  border-radius: 24px; text-decoration: none; text-align: center; transition: opacity .25s, background .2s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 7px 2px;
+  border-radius: 18px; text-decoration: none; text-align: center; transition: opacity .25s, background .2s;
 }
-.tile:hover { background: rgb(255 255 255 / .07); }
-.tile[inert] { opacity: .13; }
-.tile img { display: block; width: var(--icon); height: var(--icon); border-radius: 23%; background: #fff; }
+.tile:hover { background: rgb(255 255 255 / .12); }
+.tile[inert] { opacity: .16; }
+.tile img { display: block; width: var(--icon); height: var(--icon); flex: none; border-radius: 23%; background: #fff; }
 .tile .text { max-width: 100%; }
-.tile .label { display: block; font-size: 12px; line-height: 17px; font-weight: 600; white-space: nowrap; }
+.tile .label { display: block; font-size: 12px; line-height: 15px; font-weight: 600; text-wrap: balance; }
 .tile .line { display: none; }
 
-.tile.wide {
-  flex-direction: row; justify-content: start; gap: 14px; padding: 0 16px; text-align: left;
-  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
-}
-.tile.wide img { width: min(64px, var(--icon)); height: min(64px, var(--icon)); flex: none; }
-.tile.wide .label { font-size: 16px; line-height: 20px; white-space: normal; }
-.tile.wide .line { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; text-wrap: pretty; }
-.tile.wide:hover, .tile.centre:hover { filter: brightness(1.12); }
+/* icon beside its name and tagline */
+.phone .tile, .keys .tile:not(.lead), .fun .lead { flex-direction: row; gap: 13px; padding: 7px 6px; text-align: left; }
+.fun .lead { grid-column: 1 / -1; }
+.phone .label, .keys .label, .fun .lead .label { font-size: 15px; line-height: 19px; }
+.phone .line, .keys .line, .fun .lead .line { display: block; font-size: 13px; line-height: 17px; text-wrap: pretty; }
 
-/* the centre tile is its own icon, enlarged */
-.tile.centre { position: relative; justify-content: end; align-items: start; padding: 20px; text-align: left; background: var(--bg); color: #fff; overflow: hidden; border-radius: 32px; }
-.tile.centre img { position: absolute; inset: -8% 0 auto; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-.tile.centre .text { position: relative; }
-.tile.centre::before { content: ""; position: absolute; inset: 48% 0 0; z-index: 1; background: linear-gradient(transparent, #041a52 66%); }
-.tile.centre .text { z-index: 1; }
-.tile.centre .label { font-size: 22px; line-height: 26px; letter-spacing: -.02em; }
-.tile.centre .line { display: block; margin-top: 4px; font-size: 14px; line-height: 19px; }
-
-@media (max-width: 1320px), (max-height: 740px) {
-  .tile .label { font-size: 11.5px; letter-spacing: -.02em; }
-  .tile.wide { padding: 0 12px; gap: 11px; }
-  .tile.wide img { width: 48px; height: 48px; }
-  .tile.wide .label { font-size: 14px; line-height: 17px; }
-  .tile.wide .line { font-size: 12px; line-height: 15px; }
-  .tile.centre { padding: 14px 16px; }
-  .tile.centre .label { font-size: 18px; line-height: 22px; }
-  .tile.centre .line { font-size: 12px; line-height: 16px; margin-top: 1px; }
+/* the lead app's own icon, enlarged until it melts into the block */
+.games .apps, .keys .apps { grid-template-rows: minmax(240px, 1fr); }
+.games .lead, .keys .lead {
+  grid-column: 1 / -1; position: relative; justify-content: end; align-items: start;
+  margin: -44px -14px 4px; padding: 0 20px 6px; border-radius: 0; text-align: left;
 }
-@media (min-width: 861px) {
-  .tile.centre { grid-area: 3 / 3 / 5 / 5; }
-  .tile:nth-child(2) { grid-area: 1 / 1 / 2 / 3; }
-  .tile:nth-child(3) { grid-area: 1 / 5 / 2 / 7; }
-  .tile:nth-child(4) { grid-area: 3 / 1 / 4 / 3; }
-  .tile:nth-child(5) { grid-area: 4 / 5 / 5 / 7; }
-  .tile:nth-child(6) { grid-area: 6 / 1 / 7 / 3; }
-  .tile:nth-child(7) { grid-area: 6 / 5 / 7 / 7; }
+.games .lead:hover, .keys .lead:hover { background: none; filter: brightness(1.12); }
+.games .lead img, .keys .lead img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: none;
+  -webkit-mask: linear-gradient(transparent 4%, #000 34%, #000 58%, transparent 92%);
+  mask: linear-gradient(transparent 4%, #000 34%, #000 58%, transparent 92%);
 }
+.games .lead img { object-position: 62% 50%; }
+.games .lead .text, .keys .lead .text { position: relative; }
+.games .lead .label, .keys .lead .label { font-size: 21px; line-height: 25px; letter-spacing: -.02em; }
+.games .lead .line, .keys .lead .line { display: block; font-size: 13px; line-height: 18px; }
 
 /* ---------- app page ---------- */
 .detail {
@@ -174,7 +176,7 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .d-shots.wide img { border-radius: 14px; }
 .d-shots:not(.wide) img { max-height: 780px; align-self: center; }
 
-/* ---------- small screens: the wall scrolls ---------- */
+/* ---------- small screens: the blocks stack ---------- */
 @media (max-width: 860px) {
   body { display: block; padding: 18px 16px 28px; }
   h1 { font-size: 34px; margin-top: 24px; }
@@ -183,16 +185,13 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
     display: flex; gap: 22px; overflow-x: auto; margin: 14px -16px 14px; padding: 3px 16px; scrollbar-width: none;
   }
   .filters button { min-height: 44px; }
-  .field { --icon: min(64px, 16vw); grid-template: none / repeat(4, minmax(0, 1fr)); grid-auto-rows: 104px; grid-auto-flow: dense; gap: 10px; }
-  .tile { border-radius: 20px; }
-  .tile[inert] { display: none; }
-  .tile .label { font-size: min(11px, 2.75vw); line-height: 14px; letter-spacing: -.03em; }
-  .tile.wide { grid-column: span 2; padding: 0 12px; gap: 10px; }
-  .tile.wide img { width: 48px; height: 48px; }
-  .tile.wide .label { font-size: 15px; line-height: 18px; }
-  .tile.wide .line { display: none; }
-  .tile.centre { grid-area: span 2 / span 2; padding: 14px; border-radius: 24px; }
-  .tile.centre .label { font-size: 17px; line-height: 21px; }
+  .field { --icon: 64px; display: flex; flex-direction: column; }
+  .col { display: contents; }
+  .keys { order: -1; }
+  .block:not(:has(.tile:not([inert]))), .tile[inert] { display: none; }
+  .games .apps, .keys .apps { grid-template-rows: none; }
+  .games .lead, .keys .lead { height: 300px; }
+  .learn .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .news { margin: 32px 0 0; font-size: 16px; }
   .foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 10px; }
   .foot nav { width: 100%; }
@@ -221,8 +220,32 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
   .news li a, .news li:first-child a { display: block; font-size: 14px; }
 }
 
+@media (min-width: 861px) and (max-width: 1080px) {
+  .field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col:last-child { grid-column: 1 / -1; flex-flow: row wrap; }
+  .learn { flex-basis: 100%; }
+  .learn .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .phone, .mac { flex-basis: 40%; }
+}
+@media (min-width: 1221px) and (max-width: 1380px) {
+  body { grid-template-columns: 208px minmax(0, 1fr) 216px; column-gap: 28px; }
+  .news li a { grid-template-columns: 76px 1fr; gap: 10px; font-size: 14px; }
+}
+
+/* big screens */
+@media (min-width: 1700px) and (min-height: 960px) {
+  .field { --icon: 88px; }
+  .tile .label { font-size: 13px; line-height: 17px; }
+  .phone .label, .keys .label, .fun .lead .label { font-size: 17px; line-height: 22px; }
+}
+
 /* short desktop windows */
-@media (min-width: 861px) and (max-height: 740px) {
+@media (min-width: 861px) and (max-height: 800px) {
+  .field { --icon: 46px; }
+  .games .apps, .keys .apps { grid-template-rows: minmax(178px, 1fr); }
+  .block { padding-top: 14px; }
+  .apps { gap: 0 2px; margin-top: 6px; }
+  .tile { padding-block: 5px; gap: 4px; }
   h1 { font-size: 36px; margin-top: 22px; }
   .filters { margin-top: 12px; gap: 0; }
   .filters button { padding: 3px 0; }
