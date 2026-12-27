@@ -263,7 +263,7 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
   .filters { margin-top: 12px; gap: 0; }
   .filters button { padding: 3px 0; }
   .store { height: 42px; margin-top: 6px; }
-  .foot nav { margin-top: 10px; }
+  .foot nav { margin-top: 8px; row-gap: 0; }
   .news li { margin-top: 12px; }
   .d-icon { width: 88px; height: 88px; }
   .d-info h2 { margin-top: 14px; font-size: 38px; }

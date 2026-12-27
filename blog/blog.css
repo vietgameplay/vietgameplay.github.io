@@ -37,4 +37,5 @@ article iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; b
 .app-card p { margin: 0; }
 .app-card .tag { font-size: 13px; }
 .app-card a { display: inline-block; margin-top: 8px; font-weight: 600; }
-.blog-foot { max-width: 820px; margin: 0 auto; }
+.blog-foot { max-width: 820px; margin: 0 auto; flex-wrap: wrap; }
+@media (max-width: 860px) { .blog-foot { display: grid; grid-template-columns: 1fr 1fr; } }
