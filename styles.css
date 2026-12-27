@@ -50,6 +50,7 @@ a { color: inherit; text-underline-offset: 3px; }
 h1, h2 { font-weight: 600; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
 h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56px; }
 .intro { margin-top: 14px; }
+.intro strong { font-weight: 600; color: #fff; }
 .filters { display: grid; justify-items: start; gap: 2px; margin-top: 32px; }
 .filters button { padding: 5px 0; font-weight: 600; white-space: nowrap; opacity: .62; transition: opacity .2s; }
 .filters button:hover { opacity: 1; }
