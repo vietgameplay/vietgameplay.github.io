@@ -9,7 +9,7 @@
 
   // One block per kind of app, in three columns. The lead app comes first and bigger.
   const COLUMNS = [
-    [['games', 'Games', 'blox-strike']],
+    [['games', 'Games', 'blox-strike'], ['sports', 'Sports']],
     [['keys', 'Keyboard & touch', 'keyboard-mapper'], ['fun', 'Photo & fun', 'candle']],
     [['learn', 'Learning'], ['phone', 'Phone tools'], ['mac', 'Mac apps']],
   ];
