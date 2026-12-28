@@ -1,11 +1,11 @@
-// swift mux.swift video.mp4 audio.wav out.mp4
+// swift mux.swift video.mp4 audio.wav out.mp4 [picture quality 0 to 1]
 // Re-encodes to stay under 10 MB, the limit for uploads through Claude in Chrome.
 import AVFoundation
 
-let a = CommandLine.arguments.dropFirst().map { URL(fileURLWithPath: $0) }
-let video = AVURLAsset(url: a[0]), audio = AVURLAsset(url: a[1])
-let seconds = try await video.load(.duration).seconds
-let writer = try AVAssetWriter(outputURL: a[2], fileType: .mp4)
+let quality = CommandLine.arguments.count > 4 ? Double(CommandLine.arguments[4])! : 0.5
+let a = CommandLine.arguments[1...3].map { URL(fileURLWithPath: $0) }
+let video = AVURLAsset(url: a[a.startIndex]), audio = AVURLAsset(url: a[a.startIndex + 1])
+let writer = try AVAssetWriter(outputURL: a[a.startIndex + 2], fileType: .mp4)
 writer.shouldOptimizeForNetworkUse = true
 
 func pipe(_ asset: AVAsset, _ type: AVMediaType, _ decoded: [String: Any], _ encoded: [String: Any]) async throws
@@ -21,7 +21,7 @@ func pipe(_ asset: AVAsset, _ type: AVMediaType, _ decoded: [String: Any], _ enc
 let pipes = [
     try await pipe(video, .video, [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange],
         [AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: 1920, AVVideoHeightKey: 1080,
-         AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: min(1_500_000, 56_000_000 / seconds)]]),
+         AVVideoCompressionPropertiesKey: [AVVideoQualityKey: quality, AVVideoMaxKeyFrameIntervalKey: 300]]),
     try await pipe(audio, .audio, [AVFormatIDKey: kAudioFormatLinearPCM],
         [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 96000]),
 ]

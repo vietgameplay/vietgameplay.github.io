@@ -39,13 +39,19 @@ Link to the right store: Keyboard Mapper to Google Play, Candle to the App Store
 
 ## 4. Pictures and video
 - `_trend/images/<date>.html`: one 1200 x 675 `.im` block per picture, its id is the file name (8 at most). Every post needs a cover.
-- One long video per post, never a Short. `_trend/videos/<date>-<topic>.html`: landscape 1920 x 1080, 2 to 4 minutes, English on-screen text. Copy `2026-12-26-gta.html` (news) or `2026-12-26-bw.html` (guide). They use `slides.js`: one spoken line per shot in `SHOTS`, the pictures in `VIS`.
+- One long video per post, never a Short. `_trend/videos/<date>-<topic>.html`: landscape 1920 x 1080, 2 to 4 minutes, English on-screen text. Copy `2026-12-28-bsd2.html`: `show.js` (cuts, words, sounds) over `stage.js` and `scenes.js` (our own 3D). Do not use `slides.js` any more: the owner found those videos dull and all alike (28 December 2026).
+- **Title and thumbnail first**, then a video that keeps their promise. Never promise what the post does not back up.
+- **First 3 seconds**: the most striking picture and one sentence that opens a question. No greeting, no "in this video". By 8 seconds the viewer knows what is at stake and what stands in the way. Then a 2-second title hit, and straight on.
+- **A thread to the end**: a count, a race, a test or locks to open. Ask, let it hang for a moment, then answer. A turn ("but here's the catch") about halfway. A question for the comments near the end.
+- **Pace**: a new picture every 2 to 5 seconds, 1 to 3 huge words at a time, a sound on every cut. Words never cover the face.
+- **The four videos of a day must not look alike**: different colours (`look.sky`), main object, thread, and music (`bpm`, `root`, `minor`). Write at least one new scene in `scenes.js` for each video, about its subject. Do not open two videos the same way.
+- Thumbnail: `_trend/thumbs/<date>-<topic>.html`, 1280 x 720. One big character or object, one idea, at most 4 words, the main word 140 px or more, strong colours, one red label. Keep the bottom right corner empty (YouTube puts the length there). Look at it at 320 px wide: it must still read.
 - Copyright: no game footage or screenshots, trailers, logos, press or stock photos, clips, songs or faces. Everything on screen is drawn by us, the music comes from `render.py`. When unsure, leave it out.
-- Every video is narrated in English by a deep male voice. `render.py times <name> OUTDIR` speaks the lines and prints when each should start and the total; put those numbers in the file. `render.py` speaks them over quiet music and stops if a line overruns the next one. Spell numbers and web addresses the way they should be said. The voice says what the captions mean, not word for word.
-- Every video ends with a quick look at one of our apps, 10 to 20 seconds, after the guide is finished. Use `outro.js` (see the comment at its top; it shows feature cards, not screenshots) and pick the app as in section 3, normally the one in the post's card. Give one line that links the app to the topic, one thing it does, and where to find it. Say and show the app's name and store.
+- Every video is narrated in English by a deep male voice. `show.js` works out when each line starts from `<name>.times.js`; read the chapter times from `SAY` on the page. Spell numbers and web addresses the way they should be said. The voice says what the captions mean, not word for word.
+- Every video ends with a quick look at one of our apps, 10 to 20 seconds, after the guide is finished. Show its icon and a 3D scene made for it, and pick the app as in section 3, normally the one in the post's card. Give one line that links the app to the topic, one thing it does, and where to find it. Say and show the app's name and store.
 - The YouTube description opens with one or two natural sentences about the video, then the guide link, then "Our app:" with one sentence on the app and its store link(s), then chapters with times, starting at 0:00.
 - The voice is Kokoro `am_onyx` (Apache 2.0, commercial use allowed), set in `speak.py`. Never publish with macOS `say` voices: Apple allows them for personal, non-commercial use only.
-- `python3 _trend/render.py images <date>`, then `stills`, look at them, fix, then `video` (about 4 minutes each, one at a time). Use one OUTDIR per video. Keep the mp4 out of git.
+- `python3 _trend/render.py images <date>`. For each video: `thumb`, `times` (writes `<name>.times.js`, keep it in git), `cuts` (one picture per cut: look at every one), fix, then `video` (about 5 minutes each, one at a time), then look at frames from the mp4, above all the first 3 seconds. Run `times` again after changing any spoken line. Use one OUTDIR per video. Keep the mp4 out of git.
 
 ## 5. Check
 Serve the repo locally. Look at the home page, the blog page and all posts at desktop and phone width. No broken images, no sideways scroll. Open every source link again and check the facts against it.
@@ -54,7 +60,7 @@ Serve the repo locally. Look at the home page, the blog page and all posts at de
 - In Claude in Chrome, use the browser named "Rainy" (list_connected_browsers, then select_browser). The other profile has no channel.
 - Check that YouTube Studio shows VietGamePlay (@vietgameplay13, channel UCyw0ssOvisIVt3PmvSfWsHg; it was called WASD Tool until 27 December 2026). If not, stop and ask the owner.
 - Before making a video public, YouTube's copyright check must say "No issues found". If not, leave it private and tell the owner.
-- Upload from the session's scratchpad: files in ~/Movies are refused, and the limit is 10 MB. Set "not made for kids".
+- Upload from the session's scratchpad: files in ~/Movies are refused, and the limit is 10 MB. Set "not made for kids", and upload the thumbnail under Thumbnail > Upload file (`find` the file input, then `file_upload`).
 - Put this between the `video:start` and `video:end` comments of its post, after the first paragraph:
   `<iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="..." allowfullscreen loading="lazy"></iframe>`
 - Commit the day's files only and push to main. Check the live pages.

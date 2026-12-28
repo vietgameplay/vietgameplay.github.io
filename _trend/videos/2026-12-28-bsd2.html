@@ -1,0 +1,78 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-28-bsd2.times.js" onerror="window.TIMES=[]"></script><script>
+const up = q => clamp(q / .5), Y = 'font-size:', B = 'left:90px;bottom:80px;', TR = 'right:90px;top:90px;', TL = 'left:90px;top:90px;', C = 'left:0;right:0;text-align:center;';
+const L = (a, b, c, w) => ({ p: [a, b, c, w] });
+show({
+  scenes: SCENES, times: TIMES, look: { sky: ['#ff3d6e', '#5a0a4a'], acc: '#35e0ff', pop: '#ffe600' },
+  music: { bpm: 126, root: 45, minor: true, drop: 8.2, speed: 1.1 },
+  lines: [
+    { say: 'This maths problem is worth one million dollars.', cuts: [
+      [0, 'heap', q => ({ p: [q * 1.3, -1 + q * .7, 0, 0], shake: 26, flash: .8 }), [['maths problem', B + 'font-size:120px', .15]], 'boom'],
+      [.52, 'heap', q => ({ p: [2.2 + q * 1.1, .6 - q * .5, 1.6, 0], shake: 40, flash: .9 }), [['<b>$1,000,000</b>', C + 'top:380px;font-size:270px', 0]], 'boom coin']] },
+    { say: 'Open A I says its A I just solved it.', cuts: [
+      [0, 'gold', q => ({ p: [-.5, up(q), 1.4 + q * .3, 2.1], mood: 3 }), [['solved', 'right:80px;top:420px;font-size:200px', .9, 'p']]]] },
+    { say: 'But nobody gets a single cent yet. Because three locks are still in the way.', cuts: [
+      [0, 'face', q => ({ p: [2.6 + q * .4, 0, 0, 1.3], mood: 1, shake: 20 }), [['$0', 'right:220px;top:300px;font-size:420px', .3, 'r']], 'no'],
+      [.5, 'locks', q => ({ ...L(0, 0, 0, 0), shake: 30 }), [['3 locks', C + 'top:70px;font-size:210px', .25]], 'boom']] },
+    { before: 1.9, say: 'First, a quick game. Find an x and a y that fit this: y squared equals x cubed, minus two.', cuts: [
+      [0, 'gold', q => ({ p: [-1 + q * .6, 1, 1.5, 0], mood: 0, flash: 1, shake: 40, sky: ['#ffb300', '#d81e5b'] }), [['The million', C + 'top:210px;font-size:190px', .1], ['<b>dollar proof</b>', C + 'top:640px;font-size:230px', .45]], 'rise boom'],
+      [.02, 'face', q => ({ p: [1.6, 0, 0, 1.9], mood: 0, sky: ['#7b3dff', '#1b0a5e'] }), [['Your turn', 'right:120px;top:130px;font-size:150px', .1, 'p'], ['y² = x³ − 2', 'right:110px;top:440px;font-size:180px', 2.6, 'n']]]] },
+    { say: 'Try three and five. Five squared is twenty-five. Three cubed is twenty-seven, minus two. Twenty-five. It works!', cuts: [
+      [0, 'curve', q => ({ p: [Math.min(1, q), 1.4, 1, 0], sky: ['#7b3dff', '#1b0a5e'] }), [['x = <b>3</b>', TL + 'font-size:170px', .3, 'n'], ['y = <b>5</b>', 'left:90px;top:290px;font-size:170px', .8, 'n']]],
+      [.27, 'curve', q => ({ p: [1, .2, 2.4, 0], sky: ['#7b3dff', '#1b0a5e'] }), [['5² = <b>25</b>', TL + 'font-size:210px', .2, 'n'], ['27 − 2 = <b>25</b>', 'left:90px;bottom:110px;font-size:210px', 2.4, 'n']]],
+      [.87, 'face', q => ({ p: [2.2, up(q), 0, 1.6], mood: 0, sky: ['#19c37d', '#064d3a'], flash: .6, shake: 20 }), [['it works!', 'right:80px;top:380px;font-size:190px', 0, 'p']], 'coin boom']] },
+    { say: 'Now the big question. Does a curve like this have only a few answers that are fractions, or do they never run out?', cuts: [
+      [0, 'curve', q => ({ p: [2, 1.2 - q * .2, 0, 0], sky: ['#7b3dff', '#1b0a5e'] }), [['the big question', C + 'top:80px;font-size:150px', .1]]],
+      [.42, 'curve', q => ({ p: [2 + Math.min(2, q * 2), 0, 2, 0], sky: ['#7b3dff', '#1b0a5e'] }), [['a few?', TL + 'font-size:230px', .1]]],
+      [.74, 'curve', q => ({ p: [4 + q * 7, .4, 1 - q * .4, 0], sky: ['#ff3d6e', '#5a0a4a'], shake: 14 }), [['endless?', 'left:90px;bottom:90px;font-size:250px', .1, 'p']], 'whoosh rise']] },
+    { say: 'The Birch and Swinnerton-Dyer conjecture says you can tell, just by checking another function at one single point. People have been trying to prove that since the nineteen sixties.', cuts: [
+      [0, 'read', q => ({ p: [q * .2, 0, 0, 0], mood: 2, sky: ['#7b3dff', '#1b0a5e'] }), [['Birch and', TR + 'font-size:120px', .1], ['Swinnerton-Dyer', 'right:90px;top:230px;font-size:120px', .5]]],
+      [.42, 'curve', q => ({ p: [3, 1.2, 2.6 + q * .5, 0], sky: ['#7b3dff', '#1b0a5e'] }), [['one point', 'left:90px;bottom:110px;font-size:230px', .4]]],
+      [.68, 'sand', q => ({ p: [.15 + q * .12, 0, 0, 0], mood: 2, sky: ['#ff8a1f', '#7a1030'] }), [['since the', TL + 'font-size:130px', .5], ['<b>1960s</b>', 'left:90px;top:230px;font-size:260px', 1.1]]]] },
+    { say: 'Lock number one. Somebody has to write a proof.', gap: .1, cuts: [
+      [0, 'locks', q => ({ ...L(0, 0, 0, 1), shake: 30, flash: .4 }), [['lock', TR + 'font-size:200px', 0], ['<b>#1</b>', 'right:90px;top:290px;font-size:420px', .3]], 'boom'],
+      [.55, 'read', q => ({ p: [.4, 0, 0, 0], mood: 0 }), [['write it', TR + 'font-size:210px', .1]]]] },
+    { say: 'On December nineteenth, Open A I posted one. On Christmas Day, it posted a stronger one. And the author? An A I model with no name.', cuts: [
+      [0, 'gold', q => ({ p: [.8 - q * .3, 0, 1, 1.6], mood: 0 }), [['19 Dec', 'right:100px;top:330px;font-size:250px', .3]]],
+      [.36, 'party', q => ({ p: [1, 1.9, 0, 0], mood: 0, sky: ['#19c37d', '#064d3a'], acc: '#ff4d4d', shake: 16 }), [['25 Dec', 'right:100px;top:230px;font-size:250px', .1], ['stronger', 'right:110px;top:540px;font-size:170px', 1.2, 'p']], 'whoosh boom'],
+      [.68, 'face', q => ({ p: [3 + q * .3, 0, 0, 1.1], mood: 2 }), [['author:', 'right:120px;top:300px;font-size:130px', .1], ['<b>no name</b>', 'right:110px;top:450px;font-size:170px', 1.0]]]] },
+    { say: 'So lock one opens. There is something to check.', cuts: [
+      [0, 'locks', q => ({ ...L(clamp((q - .5) * 6), 0, 0, 1), flash: .2 }), [['open!', TR + 'font-size:260px', .6, 'p']], 'whoosh'],
+      [.4, 'locks', q => ({ ...L(1, 0, 0, 0) }), [['1 of 3', C + 'top:70px;font-size:200px', .1]], 'click coin']] },
+    { say: 'Lock number two. Somebody has to check it. A mathematician at M I T ran the first version through forty-eight computer checks. How many did it pass?', cuts: [
+      [0, 'locks', q => ({ ...L(1, 0, 0, 2), shake: 30, flash: .4 }), [['lock', TR + 'font-size:200px', 0], ['<b>#2</b>', 'right:90px;top:290px;font-size:420px', .3]], 'boom'],
+      [.3, 'wall', q => ({ p: [0, q * .5, 0, 0], sky: ['#1f6bff', '#06124a'] }), [['48 checks', C + 'top:50px;font-size:190px', 1.4]]],
+      [.8, 'wall', q => ({ p: [q * 6, 3 - q * .5, 1.5, 0], sky: ['#1f6bff', '#06124a'] }), [['how many?', 'right:70px;bottom:110px;font-size:180px', .1, 'p']], 'whoosh rise']] },
+    { say: 'All forty-eight.', gap: .5, cuts: [
+      [0, 'wall', q => ({ p: [10 + q * 34, 1.5 + q * .6, 0, 0], sky: ['#1f6bff', '#06124a'], shake: 36, flash: .7 }), [['0', 'right:70px;top:380px;font-size:290px', 0, '', k => '<b>' + Math.min(48, Math.round(10 + Math.max(0, k) * 34)) + '</b>/48']], 'boom coin']] },
+    { say: "But here's the catch. A computer can tell you every step is right. It can't tell you that you proved the right thing. That part needs people, and they are still reading.", cuts: [
+      [0, 'face', q => ({ p: [3, 0, 0, 1.2], mood: 1, sky: ['#ff2b3d', '#4a0614'], shake: 26 }), [['the catch', 'right:60px;top:420px;font-size:165px', .2, 'p']], 'no'],
+      [.13, 'wall', q => ({ p: [48, 1 - q * .4, 1, 0], sky: ['#1f6bff', '#06124a'] }), [['steps:', 'right:90px;top:320px;font-size:190px', .3], ['right', 'right:90px;top:540px;font-size:230px', .9, 'p']]],
+      [.42, 'face', q => ({ p: [2.2, 0, 0, -1.6], mood: 2, sky: ['#ff2b3d', '#4a0614'] }), [['right', TL + 'font-size:200px', .7], ['question?', 'left:90px;top:320px;font-size:170px', 1.1]]],
+      [.7, 'read', q => ({ p: [.5 - q * .2, 0, 0, 0], mood: 2 }), [['still reading', TR + 'font-size:170px', .8]]]] },
+    { say: 'And for the Christmas Day version, we found no outside check so far. So lock two is only half open.', cuts: [
+      [0, 'read', q => ({ p: [-.6, 0, 0, 0], mood: 2 }), [['no check yet', TR + 'font-size:170px', 1.2, 'r']]],
+      [.62, 'locks', q => ({ ...L(1, .5 * clamp((q - .6) * 5), 0, 2) }), [['half', TR + 'font-size:230px', .7], ['open', 'right:90px;top:320px;font-size:230px', .9]], 'whoosh click']] },
+    { say: 'Lock number three is the slow one. The proof must be published. Then the world waits, for at least two years. And even then, mathematicians in general have to accept it.', cuts: [
+      [0, 'locks', q => ({ ...L(1, .5, 0, 3), shake: 30, flash: .4, sky: ['#ff8a1f', '#7a1030'] }), [['lock', TR + 'font-size:200px', 0], ['<b>#3</b>', 'right:90px;top:290px;font-size:420px', .3]], 'boom'],
+      [.24, 'read', q => ({ p: [.3, 0, 0, 0], mood: 0, sky: ['#ff8a1f', '#7a1030'] }), [['publish it', TR + 'font-size:190px', .2]]],
+      [.44, 'sand', q => ({ p: [.05 + q * .2, 0, 0, 0], mood: 2, sky: ['#ff8a1f', '#7a1030'] }), [['<b>2 years</b>', TL + 'font-size:260px', 1.3], ['minimum', 'left:90px;top:360px;font-size:150px', 1.7]]],
+      [.74, 'face', q => ({ p: [2, 0, 0, 1.6], mood: 2, sky: ['#ff8a1f', '#7a1030'] }), [['everyone', 'right:90px;top:300px;font-size:170px', .6], ['must agree', 'right:90px;top:480px;font-size:170px', 1.3]]]] },
+    { say: 'So, did an A I just win a million dollars?', gap: .35, cuts: [
+      [0, 'gold', q => ({ p: [-1 + q * .5, 1, 1.6 + q * .3, 0], mood: 3 }), [['did it win?', C + 'bottom:70px;font-size:220px', .4]], 'whoosh rise']] },
+    { say: 'Not yet. It made a serious claim, with real checks behind it. But two of the three locks are not open.', cuts: [
+      [0, 'face', q => ({ p: [2.8, 0, 0, 1.3], mood: 1, shake: 40, flash: .8, sky: ['#ff2b3d', '#4a0614'] }), [['not yet', 'right:70px;top:400px;font-size:200px', 0]], 'boom no'],
+      [.18, 'wall', q => ({ p: [48, 2, 1, 0], sky: ['#1f6bff', '#06124a'] }), [['serious', 'right:80px;top:340px;font-size:180px', .4], ['claim', 'right:80px;top:560px;font-size:180px', .6]]],
+      [.62, 'locks', q => ({ ...L(1, .5, 0, 0) }), [['1 of 3', C + 'top:70px;font-size:200px', .1]]]] },
+    { say: 'If you were the judge, would you pay the robot? Tell us in the comments.', cuts: [
+      [0, 'gold', q => ({ p: [.6, .3 + .7 * up(q - 1), 2, -1.5], mood: 0 }), [['pay the', TL + 'font-size:190px', 1.1], ['robot?', 'left:90px;top:300px;font-size:260px', 1.4, 'p']]],
+      [.68, 'face', q => ({ p: [2.6, up(q), 0, 1.5], mood: 0 }), [['yes', 'right:560px;top:380px;font-size:200px', .1, 'p'], ['no', 'right:120px;top:380px;font-size:200px', .4, 'r']]]] },
+    { say: 'And if you want a puzzle you can actually finish tonight, try Sudoku Solver, our iPhone app. Scan a printed puzzle with the camera and play it on your phone, or pick one of more than five hundred.', cuts: [
+      [0, 'phone', q => ({ p: [Math.min(.45, q * .08), 0, 0, 0], sky: ['#23b6ff', '#0a2a8a'], acc: '#ffd23f', flash: .3 }), [['<img src="/apps/sudoku-solver/icon.webp" width="230" style="border-radius:52px">', 'right:640px;top:130px;-webkit-text-stroke:0', .2], ['our app', 'right:110px;top:190px;font-size:100px', .4, 'p'], ['Sudoku', 'right:110px;top:430px;font-size:190px', 2.0], ['Solver', 'right:110px;top:620px;font-size:190px', 2.2]]],
+      [.5, 'phone', q => ({ p: [.45 + q * .06, 0, 0, 0], sky: ['#23b6ff', '#0a2a8a'], acc: '#ffd23f' }), [['scan it', 'right:110px;top:220px;font-size:190px', .1], ['<b>500+</b>', 'right:110px;top:470px;font-size:260px', 3.4], ['puzzles', 'right:110px;top:740px;font-size:150px', 3.7]]]] },
+    { say: "It's on the App Store. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'phone', q => ({ p: [.9, 0, 0, 0], sky: ['#23b6ff', '#0a2a8a'], acc: '#ffd23f' }), [['App Store', 'right:90px;top:330px;font-size:160px', .2], ['link below', 'right:90px;top:560px;font-size:130px', 1.2, 'p']]],
+      [.7, 'gold', q => ({ p: [0, 1, .8, 1.5], mood: 0 }), [['see you', 'right:120px;top:330px;font-size:190px', .1], ['<b>tomorrow</b>', 'right:120px;top:530px;font-size:170px', .4]]]] },
+  ],
+});
+</script>

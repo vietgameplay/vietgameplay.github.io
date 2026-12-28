@@ -1,0 +1,71 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-28-ring2.times.js" onerror="window.TIMES=[]"></script><script>
+const up = q => clamp(q / .5), C = 'left:0;right:0;text-align:center;', R = 'right:80px;', L = 'left:80px;';
+const w = (t, css, at = .1, k = '') => [t, css, at, k], fs = n => ';font-size:' + n + 'px';
+const SNOW = ['#8fc6ff', '#2a4fb0'], EMBER = ['#5a1a10', '#140510'], NIGHT = ['#5a2bd6', '#160a3c'], GREEN = ['#17b169', '#053d2c'], RED = ['#e0243a', '#3a0410'];
+const claim = (n, a, b, sky) => q => ({ p: [q * .3, 1.2, 1.5, 0], sky: sky || NIGHT, shake: 24 });
+show({
+  scenes: SCENES, times: TIMES, look: { sky: NIGHT, acc: '#ff8a1f', pop: '#ffd23f' },
+  music: { bpm: 108, root: 43, minor: true, drop: 9.5, speed: 1.1 },
+  lines: [
+    { say: 'One ring. It lets you see through walls, while it slowly drains your health.', cuts: [
+      [0, 'ring', q => ({ p: [-1.2, 1.5 + q * .8, 0, 0], sky: EMBER, zoom: 1.15, shake: 30, flash: .7 }), [w('one ring', C + 'bottom:60px' + fs(230), .1)], 'boom'],
+      [.2, 'xray', q => ({ p: [clamp((q - .5) * 3), 0, 0, 0], sky: EMBER, zoom: 1.2 }), [w('through walls', C + 'top:50px' + fs(170), .6, 'p')], 'whoosh rise'],
+      [.68, 'ring', q => ({ p: [.6, 2.6, 0, 0], sky: RED, zoom: 1.2, shake: 20 }), [w('health −1', C + 'bottom:70px' + fs(210), .2, 'r', )], 'no']] },
+    { say: "That's what leaks say is coming to Fortnite. But Gandalf? He really is.", cuts: [
+      [0, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: 2, sky: RED }), [w('leaks', R + 'top:410px' + fs(210), .4, 'r')]],
+      [.56, 'trio', q => ({ p: [2.6 + q * .5, 0, 0, 0], sky: SNOW, acc: '#35e0ff', zoom: 1.35, flash: .6, shake: 24 }), [w('Gandalf', C + 'bottom:70px' + fs(230), .2)], 'boom coin']] },
+    { before: 1.9, say: 'Six claims. Some are real, and some are only leaks. Keep score.', cuts: [
+      [0, 'ring', q => ({ p: [0, 1.4 + q * .3, 0, 0], sky: EMBER, zoom: 1.1, flash: 1, shake: 44 }), [w('real', L + 'top:400px' + fs(230), .1, 'p'), w('leak?', R + 'top:400px' + fs(230), .5, 'r')], 'rise boom'],
+      [.03, 'wizard', q => ({ p: [1.6, 1.6, 0, 0], mood: 0 }), [w('6 claims', R + 'top:150px' + fs(220), .1), w('keep score', R + 'top:560px' + fs(150), 2.6, 'p')]]] },
+    { say: 'Claim one. The Lord of the Rings is coming to Fortnite.', gap: .55, cuts: [
+      [0, 'wizard', q => ({ p: [2.4 + q * .2, 1.6, .3, 0], mood: 2, shake: 16 }), [w('<b>#1</b>', R + 'top:110px' + fs(330), 0), w("it’s coming", R + 'top:560px' + fs(150), 1.1)], 'boom']] },
+    { say: 'Real. Epic Games announced it on Christmas Day, with a forty-six second trailer.', cuts: [
+      [0, 'wizard', q => ({ p: [2.6, 1.7, .2, 0], mood: 0, sky: GREEN, flash: .6, shake: 26 }), [w('real', R + 'top:400px' + fs(230), 0, 'p')], 'coin boom'],
+      [.28, 'party', q => ({ p: [1, 1.8, 0, 0], mood: 0, sky: SNOW, acc: '#35e0ff' }), [w('25 Dec', R + 'top:250px' + fs(230), .5), w('46 seconds', R + 'top:560px' + fs(140), 1.9)]]] },
+    { say: 'Claim two. You can play as Gandalf.', gap: .55, cuts: [
+      [0, 'wizard', q => ({ p: [3.2, 1.3, .1, 0], mood: 0, sky: ['#ff7a1a', '#4a0f4a'], shake: 16 }), [w('<b>#2</b>', R + 'top:110px' + fs(330), 0), w('play as him', R + 'top:560px' + fs(150), 1)], 'boom']] },
+    { say: 'Looks real. The trailer shows Aragorn, Gandalf and Legolas, and Tech Radar says the official fan club lists all three as outfits.', cuts: [
+      [0, 'trio', q => ({ p: [1 + q * .5, 0, 0, 0], sky: SNOW, acc: '#35e0ff', zoom: 1.3, flash: .5 }), [w('looks real', C + 'bottom:60px' + fs(200), 0, 'p')], 'coin'],
+      [.17, 'trio', q => ({ p: [4.5, -3.6 + clamp(q / 1.6) * 7.2, 0, 0], sky: SNOW, acc: '#35e0ff', zoom: 1.25, push: 0 }), [w('3 heroes', C + 'bottom:60px' + fs(200), .3)]],
+      [.56, 'chest', q => ({ p: [.8, 0, 0, 0], mood: 0, zoom: 1.2, sky: ['#ff7a1a', '#4a0f4a'], acc: '#35e0ff' }), [w('3 outfits', C + 'top:50px' + fs(200), 1.4)]]] },
+    { say: "Claim three. It's all free.", gap: .55, cuts: [
+      [0, 'chest', q => ({ p: [1, 0, 0, 0], mood: 3, zoom: 1.35, acc: '#35e0ff', shake: 16 }), [w('<b>#3</b>', L + 'top:50px' + fs(260), 0), w('all free?', R + 'top:70px' + fs(200), .9)], 'boom']] },
+    { say: "No. The small print says some items require purchase. And with no prices out yet, don't buy V-Bucks for it.", cuts: [
+      [0, 'face', q => ({ p: [2.8, 0, 0, 1.4], mood: 1, sky: RED, shake: 30, flash: .5 }), [w('no', R + 'top:300px' + fs(420), 0, 'r')], 'no boom'],
+      [.12, 'read', q => ({ p: [.2, 0, 0, 0], mood: 2, zoom: 1.15 }), [w('small print', R + 'top:60px' + fs(170), .3)]],
+      [.52, 'chest', q => ({ p: [0, 0, 0, 0], mood: 2, zoom: 1.3, acc: '#35e0ff', sky: ['#ff7a1a', '#4a0f4a'] }), [w('no prices yet', C + 'top:50px' + fs(170), .4), w('wait', R + 'bottom:80px' + fs(200), 2, 'r')]]] },
+    { say: 'Claim four. It lands at New Year.', gap: .55, cuts: [
+      [0, 'party', q => ({ p: [1.4, 1.7, 0, 0], mood: 0, acc: '#ffd23f', shake: 16 }), [w('<b>#4</b>', R + 'top:110px' + fs(330), 0), w('New Year?', R + 'top:560px' + fs(170), .9)], 'boom']] },
+    { say: 'Only a leak. The files point to between December thirty-first and January second. All Epic says is: soon.', cuts: [
+      [0, 'wizard', q => ({ p: [2.6, 1.7, .2, 0], mood: 2, sky: RED, shake: 26, flash: .4 }), [w('leak', R + 'top:400px' + fs(230), .2, 'r')], 'no'],
+      [.2, 'sand', q => ({ p: [.3 + q * .1, 0, 0, 0], mood: 2, sky: ['#ff7a1a', '#4a0f4a'], zoom: 1.1 }), [w('31 Dec – 2 Jan', C + 'top:40px' + fs(160), .7)]],
+      [.76, 'wizard', q => ({ p: [2, 1.7, .2, 0], mood: 0 }), [w('“soon”', R + 'top:360px' + fs(240), .5)]]] },
+    { say: 'Claim five. You can fight Sauron.', gap: .55, cuts: [
+      [0, 'ring', q => ({ p: [2, .4, 1.9, 0], sky: EMBER, zoom: 1.2, shake: 30 }), [w('<b>#5</b>', R + 'top:110px' + fs(330), 0), w('fight Sauron', R + 'top:560px' + fs(150), .9)], 'boom']] },
+    { say: "A leak again. Files from the December seventeenth update describe him as a boss on the island. Beat him, and you'd get that ring.", cuts: [
+      [0, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: 1, sky: RED, shake: 26 }), [w('leak', R + 'top:360px' + fs(300), .1, 'r')], 'no'],
+      [.14, 'drop', q => ({ p: [4.2 - q * .55, 0, 0, 0], mood: 1, sky: EMBER, zoom: 1.1 }), [w('island boss', C + 'bottom:50px' + fs(180), 2.4)]],
+      [.72, 'ring', q => ({ p: [1.4, 2 + q * .5, 0, 0], sky: EMBER, zoom: 1.15 }), [w('the prize', C + 'bottom:60px' + fs(210), .5, 'p')], 'whoosh coin']] },
+    { say: "And claim six, the ring itself? Also a leak. You'd see enemies through walls. But you'd move slower, and lose health for as long as you wear it.", cuts: [
+      [0, 'ring', q => ({ p: [.3, 1, 1.9, 0], sky: EMBER, zoom: 1.2, shake: 20 }), [w('<b>#6</b>', R + 'top:110px' + fs(330), 0), w('leak', R + 'top:540px' + fs(230), 1.9, 'r')], 'boom'],
+      [.35, 'xray', q => ({ p: [clamp((q - .3) * 3), 0, 0, 0], sky: EMBER, zoom: 1.15 }), [w('see enemies', C + 'top:40px' + fs(170), .4, 'p')], 'whoosh rise'],
+      [.6, 'xray', q => ({ p: [1 - clamp(q / 2.4) * .98, 1.2, 0, 0], sky: RED, zoom: 1.35 }), [w('slower', L + 'bottom:70px' + fs(180), .4, 'r'), w('weaker', R + 'bottom:70px' + fs(180), 1.4, 'r')], 'no']] },
+    { say: 'So, the score. Two real. Three leaks. And one flat no.', gap: .4, cuts: [
+      [0, 'wizard', q => ({ p: [2.2 + q * .2, 1.9, .2, 0], mood: 0, sky: GREEN }), [w('2 real', R + 'top:110px' + fs(200), 1.2, 'p'), w('3 leaks', R + 'top:410px' + fs(200), 2.0, 'r'), w('1 no', R + 'top:710px' + fs(200), 2.9)], 'whoosh']] },
+    { say: 'And one trap. Websites that offer a free Gandalf skin. Real items show up inside the game. Never type your Epic password into another site.', cuts: [
+      [0, 'face', q => ({ p: [2.8, 0, 0, 1.3], mood: 1, sky: RED, shake: 30, flash: .4 }), [w('trap!', R + 'top:400px' + fs(210), .3, 'r')], 'no boom'],
+      [.38, 'chest', q => ({ p: [.6, 0, 0, 0], mood: 0, zoom: 1.25, sky: GREEN, acc: '#35e0ff' }), [w('only in the game', C + 'top:60px' + fs(150), .5)]],
+      [.64, 'locks', q => ({ p: [0, 0, 0, 2], sky: RED, shake: 16 }), [w('password?', R + 'top:90px' + fs(150), .6), w('never', R + 'top:330px' + fs(260), 1.3, 'r')], 'click']] },
+    { say: 'Would you wear the ring, if it cost you health? Tell us in the comments.', cuts: [
+      [0, 'ring', q => ({ p: [0, 2.2 + q * .3, 0, 0], sky: EMBER, zoom: 1.1 }), [w('wear it?', C + 'bottom:60px' + fs(230), .4)]],
+      [.62, 'wizard', q => ({ p: [2.4, 1.7, .2, 0], mood: 0 }), [w('yes', 'right:560px;top:400px' + fs(200), .1, 'p'), w('no', R + 'top:400px' + fs(200), .4, 'r')]]] },
+    { say: 'And if you want a match right now, try Blox Strike, our own Android game. Parachute in, grab a weapon, and hold off waves of bots on twelve maps. It works offline, with no account.', cuts: [
+      [0, 'drop', q => ({ p: [4.6 - q * .55, 2.4, 0, 0], sky: ['#38c6ff', '#1a62c9'], acc: '#ffd23f', zoom: 1.05, flash: .3 }), [w('<img src="/apps/blox-strike/icon.webp" width="230" style="border-radius:52px">', 'right:660px;top:90px' + ';-webkit-text-stroke:0', .2), w('our app', R + 'top:150px' + fs(100), .4, 'p'), w('Blox Strike', R + 'top:400px' + fs(150), 1.7)]],
+      [.42, 'drop', q => ({ p: [1.6 - Math.min(1.5, q * .5), 2.2, 0, 0], mood: 0, sky: ['#38c6ff', '#1a62c9'], acc: '#ffd23f', zoom: 1.2 }), [w('<b>12</b> maps', R + 'top:160px' + fs(210), 2.6), w('offline', R + 'top:460px' + fs(200), 4, 'p')], 'boom']] },
+    { say: "It's on Google Play. The link is below, with all our sources. See you tomorrow.", cuts: [
+      [0, 'drop', q => ({ p: [0, -2, 0, 0], mood: 0, sky: ['#38c6ff', '#1a62c9'], acc: '#ffd23f', zoom: 1.2 }), [w('Google Play', L + 'top:200px' + fs(135), .2), w('link below', L + 'top:480px' + fs(130), 1.2, 'p')]],
+      [.68, 'trio', q => ({ p: [2.4, 0, 0, 0], sky: SNOW, acc: '#35e0ff', zoom: 1.35 }), [w('see you tomorrow', C + 'bottom:60px' + fs(140), .1)]]] },
+  ],
+});
+</script>

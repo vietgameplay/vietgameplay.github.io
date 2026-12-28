@@ -1,0 +1,73 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-28-boom2.times.js" onerror="window.TIMES=[]"></script><script>
+const up = q => clamp(q / .5), C = 'left:0;right:0;text-align:center;', R = 'right:80px;', L = 'left:80px;';
+const w = (t, css, at = .1, k = '') => [t, css, at, k], fs = n => ';font-size:' + n + 'px';
+const NIGHT = ['#3a22c8', '#0b0838'], CYAN = ['#16a2ff', '#0a1ba8'], PINK = ['#ff4fa3', '#7a0f6a'], RED = ['#ff2b3d', '#5a0614'], GREEN = ['#17c98a', '#064a4a'], num = (n, d) => [w(n, C + 'top:180px' + fs(720), 0)];
+const pop = q => .02 + q;
+show({
+  scenes: SCENES, times: TIMES, look: { sky: NIGHT, acc: '#ffe600', pop: '#ffe600' },
+  music: { bpm: 130, root: 48, minor: false, drop: 2.4, speed: 1.12 },
+  lines: [
+    { say: 'Three! Two! One!', gap: .05, cuts: [
+      [0, 'popper', q => ({ p: [0, 0, 0, 0], zoom: 1.3, shake: 20 }), num('3'), 'click tick'],
+      [.36, 'popper', q => ({ p: [0, .8, 0, 0], zoom: 1.6, shake: 26, sky: PINK }), num('2'), 'click tick'],
+      [.7, 'popper', q => ({ p: [0, 1.5, 0, 0], zoom: 2.1, shake: 34, sky: RED }), num('1'), 'click rise']] },
+    { say: 'Boom! Clap!', cuts: [
+      [0, 'popper', q => ({ p: [pop(q), 0, 0, 0], mood: 1, zoom: 1.2, shake: 60, flash: 1, sky: CYAN }), [w('<b>boom</b>', L + 'top:80px' + fs(300), 0)], 'boom'],
+      [.55, 'party', q => ({ p: [2.2, .2, 0, 0], mood: 0, sky: PINK, shake: 40, flash: .6 }), [w('clap!', C + 'bottom:50px' + fs(330), 0)], 'boom coin']] },
+    { say: "This is TikTok's confetti trend. And with one popper, you only get one take.", cuts: [
+      [0, 'party', q => ({ p: [1.2 + q * .3, 1.8, 0, 0], mood: 0, sky: CYAN }), [w('confetti', R + 'top:250px' + fs(170), .6), w('trend', R + 'top:480px' + fs(230), .9, 'p')]],
+      [.45, 'popper', q => ({ p: [0, .6, 0, 0], mood: 1, zoom: 1.5 }), [w('one take', C + 'top:50px' + fs(230), .9, 'r')], 'whoosh']] },
+    { before: 1.8, say: "Here's the idea. Lip-sync to Boom Clap, by Charli X C X, and set off the confetti exactly on the beat.", cuts: [
+      [0, 'party', q => ({ p: [.4 + q, 0, 0, 0], mood: 0, sky: PINK, flash: 1, shake: 40 }), [w('do it in', C + 'top:120px' + fs(180), .1), w('<b>one take</b>', C + 'bottom:90px' + fs(270), .45)], 'rise boom'],
+      [.02, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: q % .5 < .25 ? 1 : 0, sky: CYAN }), [w('lip-sync', R + 'top:380px' + fs(190), .8)]],
+      [.52, 'popper', q => ({ p: [q > 1.7 ? q - 1.7 : 0, .3, 0, 0], mood: q > 1.7 ? 1 : 0, zoom: 1.3 }), [w('on the beat', C + 'top:40px' + fs(180), 1.7, 'p')], 'whoosh rise']] },
+    { say: 'Is it too late? Not yet. The tracker Virlo still lists it as peaking, but new videos are slowing down. So New Year is your moment.', cuts: [
+      [0, 'sand', q => ({ p: [.75 + q * .02, 0, 0, 0], mood: 2, sky: PINK, zoom: 1.1 }), [w('too late?', C + 'top:40px' + fs(210), .1)]],
+      [.13, 'face', q => ({ p: [2.4, up(q), 0, 1.6], mood: 0, sky: GREEN, flash: .4 }), [w('not yet', R + 'top:390px' + fs(210), .1, 'p')], 'coin'],
+      [.42, 'film', q => ({ p: [.3, .2, 1, 0], mood: 2, zoom: 1.25 }), [w('still peaking', C + 'top:40px' + fs(170), .1), w('but slowing', C + 'bottom:50px' + fs(150), .9, 'r')]],
+      [.72, 'party', q => ({ p: [2, 1.9, 0, 0], mood: 0, sky: CYAN }), [w('New', R + 'top:230px' + fs(250), .4), w('Year', R + 'top:510px' + fs(250), .6)], 'boom']] },
+    { say: 'Step one. The phone. Chest height, two steps away, with a plain, dark wall behind you. Then a lamp at one side, so the paper sparkles.', cuts: [
+      [0, 'film', q => ({ p: [0, 0, 0, 0], zoom: 1.2, shake: 30, flash: .4 }), [w('step <b>1</b>', C + 'top:40px' + fs(230), 0)], 'boom'],
+      [.17, 'film', q => ({ p: [0, 1.7, 0, 0], zoom: 1.9 }), [w('chest height', C + 'bottom:50px' + fs(160), .1), w('2 steps away', C + 'top:50px' + fs(150), 1.0, 'p')]],
+      [.68, 'film', q => ({ p: [.8, 1.2, q > .4 ? 1 : 0, 0], zoom: 1.35, flash: 0, sky: q > .4 ? PINK : NIGHT }), [w('light', L + 'top:80px' + fs(210), .4, 'p')], 'click']] },
+    { say: 'Step two. Rehearse with empty hands. Find the sound in TikTok, lip-sync, and clap where the confetti will go. Do it until you stop thinking about it.', cuts: [
+      [0, 'face', q => ({ p: [1.2, 0, 0, 1.8], mood: 0, sky: CYAN, shake: 30, flash: .4 }), [w('step', R + 'top:120px' + fs(210), 0), w('<b>2</b>', R + 'top:330px' + fs(480), .2)], 'boom'],
+      [.2, 'film', q => ({ p: [Math.abs(Math.sin(q * 4)), -.6, 1, 0], zoom: 1.5, sky: CYAN }), [w('no confetti', C + 'top:40px' + fs(170), .3), w('just clap', C + 'bottom:50px' + fs(190), 2.6, 'p')]],
+      [.74, 'face', q => ({ p: [2.6, .5 + .5 * Math.sin(q * 6), 0, 1.4], mood: 2, sky: PINK }), [w('again', R + 'top:200px' + fs(190), .1), w('again', R + 'top:430px' + fs(190), .6), w('again', R + 'top:660px' + fs(190), 1.1)], 'tick']] },
+    { say: 'Step three. Pop it, on the beat. Better still, let a friend do it from outside the frame, so your hands stay free.', cuts: [
+      [0, 'popper', q => ({ p: [0, .3, 0, 0], zoom: 1.3, shake: 30, flash: .4, sky: GREEN }), [w('step <b>3</b>', C + 'top:40px' + fs(230), 0)], 'boom'],
+      [.17, 'popper', q => ({ p: [pop(q), .3, 0, 0], mood: 1, zoom: 1.2, shake: 40, flash: .7, sky: GREEN }), [w('pop!', L + 'top:70px' + fs(280), 0, 'p')], 'boom'],
+      [.42, 'party', q => ({ p: [2.2, 1.9, 0, 0], mood: 0, sky: GREEN }), [w('friend', R + 'top:250px' + fs(210), .4), w('hands free', R + 'top:560px' + fs(140), 2.4, 'p')]]] },
+    { say: 'Step four. Hold it. Keep the face until the last piece lands. Then trim the start, and post.', cuts: [
+      [0, 'face', q => ({ p: [3 + q * .3, 1, 0, 1.2], mood: 1, sky: PINK, shake: 30, flash: .4 }), [w('step', R + 'top:120px' + fs(210), 0), w('<b>4</b>', R + 'top:330px' + fs(480), .2)], 'boom'],
+      [.27, 'party', q => ({ p: [3, 0, 0, 0], mood: 1, sky: PINK, push: .03 }), [w('hold…', C + 'bottom:50px' + fs(250), .1)]],
+      [.7, 'film', q => ({ p: [1, .8, 1, 0], zoom: 1.4, sky: CYAN }), [w('trim. post.', C + 'top:50px' + fs(200), .2, 'p')], 'whoosh click']] },
+    { say: 'And if the popper does nothing? Keep that too. Fails are part of the trend.', cuts: [
+      [0, 'popper', q => ({ p: [0, 0, 0, 0], mood: 1, zoom: 1.35, sky: NIGHT }), [w('…', C + 'top:40px' + fs(260), .9)], 'no'],
+      [.48, 'party', q => ({ p: [2, 1.8, 0, 0], mood: 0, sky: CYAN }), [w('keep the', R + 'top:270px' + fs(160), .1), w('fail', R + 'top:470px' + fs(320), .5, 'p')], 'coin']] },
+    { say: 'Now, what can ruin the night. Point it up, never at a face. And keep it away from candles, or any open flame. Paper burns.', cuts: [
+      [0, 'face', q => ({ p: [2.8, 0, 0, 1.3], mood: 1, sky: RED, shake: 34, flash: .4 }), [w('stop!', R + 'top:400px' + fs(215), .1, 'r')], 'no boom'],
+      [.24, 'popper', q => ({ p: [0, .6, 0, 0], mood: 2, zoom: 1.4, sky: RED }), [w('up', L + 'top:70px' + fs(300), .3, 'p'), w('never at a face', C + 'bottom:50px' + fs(140), 1.0)]],
+      [.54, 'cake', q => ({ p: [1, .5, 0, 0], mood: 1, zoom: 1.45, sky: RED, acc: '#ffb020' }), [w('no flames', C + 'bottom:50px' + fs(210), .9, 'r')], 'no']] },
+    { say: "Put a sheet on the floor first, and fold the mess up inside it. Outdoors, use paper only, and pick it up. Foil doesn't rot.", cuts: [
+      [0, 'party', q => ({ p: [.4, 1.7, 0, 0], mood: 0, sky: GREEN }), [w('sheet', R + 'top:270px' + fs(230), .3), w('first', R + 'top:530px' + fs(230), .9, 'p')]],
+      [.5, 'drop', q => ({ p: [.3, 0, 0, 0], mood: 0, sky: ['#38c6ff', '#1a62c9'], zoom: 1.2 }), [w('paper only', C + 'top:50px' + fs(190), .6), w('no foil', C + 'bottom:50px' + fs(190), 2.2, 'r')]]] },
+    { say: "No popper at all? Tear up coloured paper, and have a friend throw it from above. We haven't filmed this one ourselves, so do a test run.", cuts: [
+      [0, 'face', q => ({ p: [2.2, 0, 0, 1.7], mood: 2, sky: PINK }), [w('no popper?', R + 'top:400px' + fs(150), .1)]],
+      [.17, 'party', q => ({ p: [2.6, 1.8, 0, 0], mood: 0, sky: CYAN }), [w('tear', R + 'top:230px' + fs(230), .1), w('paper', R + 'top:490px' + fs(230), .5, 'p')]],
+      [.62, 'film', q => ({ p: [.4, 0, 1, 0], mood: 2, zoom: 1.3 }), [w('test it first', C + 'top:50px' + fs(180), 1.2)]]] },
+    { say: 'Midnight, a birthday, or the fail. Which one will you film? Tell us in the comments.', cuts: [
+      [0, 'popper', q => ({ p: [pop(q), 0, 0, 0], mood: 0, zoom: 1.2 }), [w('midnight', C + 'top:50px' + fs(200), .1)], 'boom'],
+      [.18, 'cake', q => ({ p: [1, 0, .8, 0], mood: 0, zoom: 1.35, sky: PINK, acc: '#ffb020' }), [w('birthday', C + 'top:40px' + fs(190), .1)]],
+      [.34, 'popper', q => ({ p: [0, 0, 0, 0], mood: 1, zoom: 1.4, sky: CYAN }), [w('or the fail', C + 'top:50px' + fs(190), .1, 'p')], 'no']] },
+    { say: "Real candles and confetti don't mix. So try our iPhone app, Candle, Happy Birthday. It puts a flickering flame on your screen, and you blow it out for real, through the microphone.", cuts: [
+      [0, 'cake', q => ({ p: [1, 0, 0, 0], mood: 2, zoom: 1.3, sky: ['#8a1f2b', '#2a0610'], acc: '#ffb020' }), [w('don’t mix', C + 'top:50px' + fs(190), 1.2, 'r')]],
+      [.26, 'cake', q => ({ p: [1, 3.2, .5, 0], mood: 0, zoom: 1.3, sky: ['#8a1f2b', '#2a0610'], acc: '#ffb020' }), [w('<img src="/apps/candle/icon.webp" width="230" style="border-radius:52px">', 'right:660px;top:110px' + ';-webkit-text-stroke:0', .2), w('our app', R + 'top:170px' + fs(100), .4, 'p'), w('Candle', R + 'top:420px' + fs(210), 1.3), w('Happy Birthday', R + 'top:680px' + fs(105), 1.7)]],
+      [.72, 'cake', q => ({ p: [1 - clamp((q - 1) * 3), 2.6, 0, 0], mood: 1, zoom: 1.5, sky: ['#8a1f2b', '#2a0610'], acc: '#ffb020' }), [w('blow', R + 'top:270px' + fs(230), .2), w('it out', R + 'top:520px' + fs(230), .5, 'p')], 'whoosh whoosh']] },
+    { say: "It's on the App Store. The link is below, with the written steps. Happy New Year!", cuts: [
+      [0, 'film', q => ({ p: [.6, 0, 1, 0], mood: 0, zoom: 1.25, sky: ['#8a1f2b', '#2a0610'] }), [w('App Store', C + 'top:50px' + fs(200), .2), w('link below', C + 'bottom:60px' + fs(150), 1.2, 'p')]],
+      [.66, 'popper', q => ({ p: [pop(q), 0, 0, 0], mood: 0, zoom: 1.1, sky: NIGHT, flash: .8, shake: 40 }), [w('Happy <b>2027</b>', C + 'bottom:50px' + fs(220), .1)], 'boom coin']] },
+  ],
+});
+</script>

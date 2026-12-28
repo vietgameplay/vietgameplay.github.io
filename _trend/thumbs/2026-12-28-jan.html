@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(/_trend/Montserrat.ttf);font-weight:100 900}
+body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:Mont} body>*{position:absolute} canvas{left:0;top:0}
+.w{font-weight:900;font-size:170px;line-height:1;letter-spacing:-.04em;color:#fff;text-transform:uppercase;-webkit-text-stroke:30px #0b0b16;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #0007);white-space:nowrap;transform:rotate(-3deg)}
+.y{color:#ffe600} .pill{-webkit-text-stroke:0;background:#ff2b3d;padding:.08em .26em .12em;border-radius:.2em;letter-spacing:-.03em}
+</style><body><script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script>
+const pic=(name,t,o)=>{const s=stage(1280,720,SCENES);s.draw(name,t,{aa:3,...o});document.body.prepend(s);return s};
+const a=pic('snow',1,{p:[0,1.9,0,-.25],mood:1,sky:['#ffc020','#ff5a1f'],acc:'#ffec60'});a.style.zIndex=0;const b=pic('snow',1,{p:[0,1.9,1,-.25],mood:1,sky:['#7fd0ff','#0a3fb0'],acc:'#35e0ff'});b.style.zIndex=1;b.style.clipPath='polygon(0 0,680px 0,600px 100%,0 100%)';
+</script><svg style="z-index:2;left:0;top:0" width="1280" height="720"><path d="M680 0L600 720" stroke="#fff" stroke-width="14"/></svg><div class="w" style="z-index:3;left:24px;top:28px;font-size:142px">COLD?</div><div class="w y" style="z-index:3;right:24px;top:28px;font-size:142px">MILD?</div><div class="w pill" style="z-index:3;left:300px;top:548px;font-size:104px">JANUARY</div>

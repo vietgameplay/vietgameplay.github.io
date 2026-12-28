@@ -2,6 +2,8 @@
   python3 _trend/render.py images 2026-12-26          -> blog/img/<element id>.webp, from _trend/images/<date>.html
   python3 _trend/render.py stills 2026-12-26 OUTDIR   -> one video frame per spoken line
   python3 _trend/render.py times  2026-12-26 OUTDIR   -> speaks the lines, prints when each should start, then the total
+  python3 _trend/render.py cuts   2026-12-26 OUTDIR   -> one frame per cut (show.js videos)
+  python3 _trend/render.py thumb  2026-12-26-x OUTDIR -> OUTDIR/<name>.jpg, the YouTube thumbnail, from _trend/thumbs/
   python3 _trend/render.py video  2026-12-26 OUTDIR   -> OUTDIR/<date>.mp4, from _trend/videos/<date>.html
 """
 import base64, io, json, os, shutil, socket, struct, subprocess, sys, tempfile, time, urllib.request, wave
@@ -96,14 +98,18 @@ def stills(date, out):
 def times(date, out):
     with Page() as p:
         p.open(f'_trend/videos/{date}.html', 1920, 1080)
-        lines = p.js('SAY')
-    subprocess.run([VOICE, ROOT + '/_trend/speak.py', out], input=json.dumps(lines).encode(), check=True)
-    at, starts = .6, []
+        lines, speed = p.js('SAY'), p.js('window.MUSIC && MUSIC.speed') or 1.0
+    subprocess.run([VOICE, ROOT + '/_trend/speak.py', out, str(speed)], input=json.dumps(lines).encode(), check=True)
+    at, starts, exact = .6, [], []
     for k in range(len(lines)):
         starts.append(round(at, 1))
         with wave.open(f'{out}/say-{k}.wav') as w:
             at += w.getnframes() / w.getframerate() + .7
+        exact.append(at)
     print(starts, int(at + 2))
+    lens = [round(b - a - .7, 3) for a, b in zip([.6] + exact, exact)]
+    if speed != 1.0:  # show.js videos read the lengths from here
+        open(f'{ROOT}/_trend/videos/{date}.times.js', 'w').write(f'const TIMES={lens};\n')
 
 
 def music(path, seconds):
@@ -142,11 +148,83 @@ def music(path, seconds):
         w.writeframes(pcm.tobytes())
 
 
-def narrate(path, lines, seconds, out):
+def score(path, seconds, style, sfx):
+    """Faster music with drums, and a sound on every cut. style: bpm, root (midi), minor, drop (seconds of quiet build-up)."""
+    import numpy as np
+    sr, rng = 44100, np.random.default_rng(7)
+    out = np.zeros(int(sr * (seconds + 4)))
+    T = lambda s: np.arange(int(sr * s)) / sr
+
+    def put(at, s, vol):
+        i = int(at * sr)
+        s = s[:max(0, len(out) - i)]
+        out[i:i + len(s)] += s * vol
+
+    def low(x, k):  # soften noise or a saw
+        return np.convolve(x, np.ones(k) / k, 'same')
+
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    t = T(.32); kick = np.sin(2 * np.pi * (48 * t + 9 * (1 - np.exp(-t * 28)))) * np.exp(-t * 11)
+    t = T(.2); clap = low(rng.standard_normal(len(t)), 4) * np.exp(-t * 24)
+    t = T(.05); hat = np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t * 90)
+    beat, root = 60 / style['bpm'], style['root']
+    steps = [0, -4, 3, -2] if style.get('minor', True) else [0, 7, 9, 5]
+    third = 3 if style.get('minor', True) else 4
+    drop = style.get('drop', 0)
+    for b in range(int(seconds / beat)):
+        at, bar = b * beat, b // 4
+        r = root + steps[bar % 4]
+        on = at >= drop
+        rest = bar % 16 == 15  # a breath every 16 bars
+        if on and not rest:
+            put(at, kick, .5)
+            if b % 2:
+                put(at, clap, .16)
+            for h in (0, .5):
+                put(at + h * beat, hat, .05 if h else .025)
+        for h in range(4):
+            if on and h != 0:
+                t = T(beat / 4); s = np.sign(np.sin(2 * np.pi * hz(r - 12) * t)) * np.exp(-t * 6)
+                put(at + h * beat / 4, low(s, 40), .12)
+            t = T(.35); m = r + 12 + [0, third + (r - root in (-4, 3, -2) and third == 3), 7, 12][(b * 4 + h * 3) % 4]
+            put(at + h * beat / 4, (np.sin(2 * np.pi * hz(m) * t) + .4 * np.sin(4 * np.pi * hz(m) * t)) * np.exp(-t * 11), .05 if on else .035)
+        if b % 4 == 0:
+            t = T(4 * beat)
+            for m in (r, r + 7, r + 12):
+                put(at, np.sin(2 * np.pi * hz(m) * t) * np.minimum(1, t * 4) * np.exp(-t * .5), .045)
+    out = out / np.abs(out).max() * .5
+    for at, kind in sfx:
+        if kind == 'whoosh':
+            t = T(.38); n = rng.standard_normal(len(t)); k = np.sin(np.pi * t / .38) ** 2
+            put(max(0, at - .16), (low(n, 8) * (1 - t / .38) + low(n, 30) * 2 * t / .38) * k, .5)
+        elif kind == 'boom':
+            t = T(1.3); put(at, np.sin(2 * np.pi * (34 * t + 14 * (1 - np.exp(-t * 14)))) * np.exp(-t * 3.4) + low(rng.standard_normal(len(t)), 20) * np.exp(-t * 9), .6)
+        elif kind == 'coin':
+            for d, m in ((0, 83), (.08, 88)):
+                t = T(.5); put(at + d, (np.sin(2 * np.pi * hz(m) * t) + .3 * np.sin(6 * np.pi * hz(m) * t)) * np.exp(-t * 9), .22)
+        elif kind == 'click':
+            t = T(.09); put(at, low(rng.standard_normal(len(t)), 3) * np.exp(-t * 70) + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 45), .9)
+        elif kind == 'no':
+            for d, m in ((0, 50), (.17, 46)):
+                t = T(.24); put(at + d, low(np.sign(np.sin(2 * np.pi * hz(m) * t)), 16) * np.exp(-t * 5), .3)
+        elif kind == 'rise':
+            t = T(1.2); put(max(0, at - 1.2), low(rng.standard_normal(len(t)), 6) * (t / 1.2) ** 3 + .5 * np.sin(2 * np.pi * (180 * t + 260 * t * t)) * (t / 1.2) ** 2, .32)
+        elif kind == 'tick':
+            t = T(.04); put(at, np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 120), .3)
+    out = np.tanh(out[:int(sr * seconds)] * 1.1)
+    out[-sr * 2:] *= np.linspace(1, 0, sr * 2)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((out / max(1, np.abs(out).max()) * 32767).astype('<i2').tobytes())
+
+
+def narrate(path, lines, seconds, out, bed_level=.2, speed=1.0):
     """Mix the spoken lines, [[start, text], ...], over the music in path."""
     import numpy as np
     sr = 44100
-    subprocess.run([VOICE, ROOT + '/_trend/speak.py', out], input=json.dumps(lines).encode(), check=True)
+    subprocess.run([VOICE, ROOT + '/_trend/speak.py', out, str(speed)], input=json.dumps(lines).encode(), check=True)
     voice = np.zeros(int(sr * seconds))
     for k, (at, text) in enumerate(lines):
         with wave.open(f'{out}/say-{k}.wav') as w:
@@ -160,12 +238,26 @@ def narrate(path, lines, seconds, out):
     with wave.open(path) as w:
         bed = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
     mix = voice / np.abs(voice).max() * .8
-    mix[:len(bed)] += bed[:len(mix)] * .2
+    if bed_level > .2:  # louder music: a denser voice, and let the music dip under it
+        mix = np.tanh(mix * 2.2) * .8
+        level = np.convolve(np.abs(mix), np.ones(8820) / 8820, 'same')
+        bed = bed[:len(mix)] * (1 - .62 * np.clip(level[:len(bed)] / .05, 0, 1))
+    mix[:len(bed)] += bed[:len(mix)] * bed_level
+    mix /= max(1, np.abs(mix).max())
     with wave.open(path, 'wb') as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes((mix * 32767).astype('<i2').tobytes())
+
+
+def sound(wav, total, lines, style, sfx, out):
+    if style:
+        score(wav, total, style, sfx)
+        narrate(wav, lines, total, out, .5, style['speed'])
+    else:
+        music(wav, total)
+        narrate(wav, lines, total, out)
 
 
 def video(date, out):
@@ -174,7 +266,7 @@ def video(date, out):
     silent, wav, final = f'{out}/silent.mp4', f'{out}/music.wav', f'{out}/{date}.mp4'
     with Page() as p:
         p.open(f'_trend/videos/{date}.html', 1920, 1080)
-        total, lines = p.js('[DURATION, SAY]')
+        total, lines, style, sfx = p.js('[DURATION, SAY, window.MUSIC || null, window.SFX || []]')
         for old in (silent, final):  # neither writer overwrites
             if os.path.exists(old):
                 os.remove(old)
@@ -185,10 +277,37 @@ def video(date, out):
             p.js(f'seek({i / FPS})')
             writer.write(cv2.imdecode(np.frombuffer(p.shot(format='jpeg', quality=95), 'u1'), 1))
         writer.release()
-    music(wav, total)
-    narrate(wav, lines, total, out)
-    subprocess.run(['swift', ROOT + '/_trend/mux.swift', silent, wav, final], check=True)
+    sound(wav, total, lines, style, sfx, out)
+    for quality in (.6, .5, .43, .37, .31, .25, .2):  # the best that fits: uploads stop at 10 MB
+        if os.path.exists(final):
+            os.remove(final)
+        subprocess.run(['swift', ROOT + '/_trend/mux.swift', silent, wav, final, str(quality)], check=True, stderr=subprocess.DEVNULL)
+        for f in os.listdir(out):  # AVFoundation leaves copies behind
+            if '.sb-' in f:
+                os.remove(f'{out}/{f}')
+        print('quality', quality, os.path.getsize(final))
+        if os.path.getsize(final) < 9.9e6:
+            break
+    else:
+        raise SystemExit('still over 10 MB: make the video shorter or calmer')
     print(final)
 
 
-{'images': images, 'stills': stills, 'times': times, 'video': video}[sys.argv[1]](*sys.argv[2:])
+def thumb(name, out):
+    """OUTDIR/<name>.jpg, 1280 x 720 and under 2 MB, from _trend/thumbs/<name>.html"""
+    with Page() as p:
+        p.open(f'_trend/thumbs/{name}.html', 1280, 720)
+        open(f'{out}/{name}.jpg', 'wb').write(p.shot(format='jpeg', quality=92))
+    print(f'{out}/{name}.jpg')
+
+
+def cuts(date, out):
+    """One frame per cut, .9 seconds in, for show.js videos"""
+    with Page() as p:
+        p.open(f'_trend/videos/{date}.html', 1920, 1080)
+        for k, at in enumerate(p.js('CUTS.map(c => c.t)')):
+            p.js(f'seek({at + .9})')
+            open(f'{out}/cut-{k:02}.jpg', 'wb').write(p.shot(format='jpeg', quality=70))
+
+
+{'images': images, 'thumb': thumb, 'cuts': cuts, 'stills': stills, 'times': times, 'video': video}[sys.argv[1]](*sys.argv[2:])

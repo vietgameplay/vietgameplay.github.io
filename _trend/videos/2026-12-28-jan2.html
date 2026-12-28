@@ -1,0 +1,80 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-28-jan2.times.js" onerror="window.TIMES=[]"></script><script>
+const up = q => clamp(q / .5), C = 'left:0;right:0;text-align:center;', R = 'right:80px;', L = 'left:80px;';
+const w = (t, css, at = .1, k = '') => [t, css, at, k], fs = n => ';font-size:' + n + 'px';
+const ICE = ['#7fd0ff', '#0a3fb0'], HOT = ['#ffb020', '#e0401a'], STEEL = ['#5f7fa8', '#16243f'], TEAL = ['#12c7b5', '#06405a'], RED = ['#e0243a', '#3a0410'];
+const cold = (a, b, z) => ({ p: [a, b, 1, z || -.2], mood: 1, sky: ICE, acc: '#35e0ff' }), hot = (a, b, z) => ({ p: [a, b, 0, z || -.2], mood: 0, sky: HOT, acc: '#fff06a' });
+show({
+  scenes: SCENES, times: TIMES, look: { sky: ICE, acc: '#35e0ff', pop: '#ffe600' },
+  music: { bpm: 118, root: 40, minor: true, drop: 6, speed: 1.1 },
+  lines: [
+    { say: "Can a coin predict the weather as well as America's famous Almanac?", cuts: [
+      [0, 'flip', q => ({ p: [1.5, 2.6 - q * .5, 0, 0], mood: 1, zoom: 1.35, shake: 26, flash: .7 }), [w('this coin', C + 'bottom:60px' + fs(220), .3)], 'boom coin'],
+      [.42, 'flip', q => ({ p: [0, .2 + q * .3, 0, 0], mood: 2, zoom: 1.2 }), [w('vs the Almanac', C + 'bottom:60px' + fs(135), .9, 'p')]]] },
+    { say: 'One old study says: just about. And more than a hundred thousand people searched for its January forecast in two days.', cuts: [
+      [0, 'flip', q => ({ p: [1.5, 2.4, 1, 0], mood: 1, zoom: 1.3, shake: 30, flash: .5 }), [w('just about', C + 'bottom:60px' + fs(210), 1.0, 'r')], 'boom'],
+      [.32, 'heap', q => ({ p: [q * .6, 0, 1.2, 0], sky: STEEL }), [w('<b>100,000+</b>', C + 'top:340px' + fs(270), .7), w('searches', C + 'top:640px' + fs(170), 1.5)], 'rise']] },
+    { say: 'The Almanac says cold. The government leans mild, at least in the north. Three rounds. Who do you trust?', cuts: [
+      [0, 'snow', q => cold(1.7, 2 + q * .3), [w('cold', R + 'top:360px' + fs(330), .7)], 'whoosh'],
+      [.2, 'snow', q => hot(-1.7, 2 + q * .3), [w('<b>mild</b>', L + 'top:360px' + fs(330), .6)], 'whoosh'],
+      [.66, 'flip', q => ({ p: [0, 1, 0, 0], mood: 2, zoom: 1.3 }), [w('3 rounds', C + 'top:40px' + fs(220), .1, 'p')], 'rise']] },
+    { before: 1.8, say: 'Round one: temperature. The Almanac cuts the mainland into sixteen regions. Fifteen come out colder than usual, at least in part. Only Florida is warmer.', cuts: [
+      [0, 'flip', q => ({ p: [0, .3 + q * .4, 0, 0], mood: 1, zoom: 1.1, sky: RED, flash: 1, shake: 44 }), [w('Almanac', C + 'top:90px' + fs(230), .1), w('vs', C + 'top:400px' + fs(200), .35, 'r'), w('<b>NOAA</b>', C + 'bottom:80px' + fs(260), .55)], 'rise boom'],
+      [.01, 'snow', q => cold(1.7, 2.3), [w('round <b>1</b>', R + 'top:240px' + fs(180), 0), w('temperature', R + 'top:500px' + fs(120), .7)], 'boom'],
+      [.24, 'blocks16', q => ({ p: [q * 6, 1, 0, 0], sky: STEEL, zoom: 1.25 }), [w('16 regions', C + 'top:50px' + fs(180), .9)]],
+      [.55, 'blocks16', q => ({ p: [15, 1, 0, 0], sky: ICE, zoom: 1.25 }), [w('15 colder', C + 'top:50px' + fs(200), .1)]],
+      [.82, 'blocks16', q => ({ p: [15 + clamp(q * 4), 1, 0, 0], sky: HOT, zoom: 1.35, shake: 16 }), [w('1 warmer', C + 'top:50px' + fs(200), .2, 'p')], 'coin']] },
+    { say: "Noah, the government's weather agency, leans the other way. Milder across the north, down much of the West Coast, and into the Ohio Valley. In much of the South: equal chances.", cuts: [
+      [0, 'snow', q => hot(-1.8, 2.3), [w('NOAA', L + 'top:230px' + fs(250), .1), w('disagrees', L + 'top:540px' + fs(150), 1.7, 'p')], 'whoosh'],
+      [.33, 'rain', q => ({ p: [0, 1.6, 0, 0], mood: 0, sky: HOT, acc: '#fff06a', zoom: 1.15 }), [w('north', R + 'top:360px' + fs(190), .3), w('milder', R + 'top:600px' + fs(210), .5, 'p')]],
+      [.76, 'flip', q => ({ p: [0, 1.4, 0, 0], mood: 2, sky: TEAL, zoom: 1.25 }), [w('the South', C + 'top:40px' + fs(170), .1), w('equal chances', C + 'bottom:60px' + fs(160), .7)]]] },
+    { say: 'The reason? El Ninyo. A warm Pacific, which shifts the storms to the south.', cuts: [
+      [0, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: 1, sky: TEAL }), [w('El Niño', R + 'top:390px' + fs(210), .8)]],
+      [.45, 'rain', q => ({ p: [1, 1.8, 0, 0], mood: 1, sky: TEAL, zoom: 1.1 }), [w('storms', R + 'top:360px' + fs(180), .8), w('go south', R + 'top:590px' + fs(160), 1.2, 'p')]]] },
+    { say: 'Round two: rain. The strongest signal is the Southeast coast and Florida. A seventy to eighty percent chance of a wetter month than normal.', cuts: [
+      [0, 'rain', q => ({ p: [1, 2, 0, 0], mood: 1, sky: STEEL, zoom: 1.3, shake: 30, flash: .5 }), [w('round <b>2</b>', R + 'top:280px' + fs(170), 0), w('rain', R + 'top:520px' + fs(260), .6)], 'boom'],
+      [.24, 'rain', q => ({ p: [1, 0, 0, 0], mood: 0, sky: STEEL, zoom: 1.2 }), [w('Florida: wet', C + 'bottom:50px' + fs(190), 1.6)]],
+      [.6, 'rain', q => ({ p: [1, 1.9, 0, 0], mood: 1, sky: ICE, zoom: 1.35 }), [w('<b>70–80%</b>', R + 'top:420px' + fs(200), .2)], 'rise']] },
+    { say: 'In California, they flat out disagree. Noah leans wet. The Almanac expects less rain than average.', cuts: [
+      [0, 'face', q => ({ p: [2.8, 0, 0, 1.3], mood: 1, sky: RED, shake: 26 }), [w('California', R + 'top:410px' + fs(150), .2, 'r')], 'no'],
+      [.4, 'rain', q => ({ p: [1, 1.8, 0, 0], mood: 1, sky: STEEL, zoom: 1.2 }), [w('NOAA:', R + 'top:360px' + fs(150), .1), w('wet', R + 'top:560px' + fs(280), .5)]],
+      [.62, 'rain', q => ({ p: [0, 1.8, 0, 0], mood: 0, sky: HOT, acc: '#fff06a', zoom: 1.2 }), [w('Almanac:', R + 'top:360px' + fs(150), .1), w('<b>dry</b>', R + 'top:560px' + fs(280), .7)]]] },
+    { say: 'And the Almanac goes further. It names the days. Snowstorms on the East Coast, January sixth to eighth. But can anyone really know that?', cuts: [
+      [0, 'read', q => ({ p: [.2, 0, 0, 0], mood: 0, sky: ICE, zoom: 1.15 }), [w('exact days', R + 'top:50px' + fs(170), 1.6)]],
+      [.38, 'snow', q => cold(1.7, 2.2), [w('6–8 Jan', R + 'top:380px' + fs(220), 1.2, 'p')], 'boom'],
+      [.76, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: 2, sky: RED }), [w('really?', R + 'top:390px' + fs(210), .3)], 'no']] },
+    { say: "Round three: the record. The Almanac says it's right about eighty percent of the time. But it marks its own work, and its formula isn't public.", cuts: [
+      [0, 'gold', q => ({ p: [0, 1, 1.4, 1.8], mood: 0, sky: STEEL, shake: 30, flash: .5 }), [w('round <b>3</b>', R + 'top:250px' + fs(180), 0), w('record', R + 'top:500px' + fs(210), .7)], 'boom'],
+      [.24, 'gold', q => ({ p: [.5, 1, 2, 1.6], mood: 3, sky: TEAL }), [w('<b>80%</b>', R + 'top:330px' + fs(380), 1.3)], 'rise'],
+      [.6, 'locks', q => ({ p: [0, 0, 0, 0], sky: RED }), [w('its own score', C + 'top:60px' + fs(160), .3), w('secret formula', C + 'bottom:60px' + fs(150), 1.5, 'r')], 'no']] },
+    { say: 'Outside checks are less kind. In nineteen eighty-one, a study went through sixty monthly forecasts. How often did it get warmer or colder right?', cuts: [
+      [0, 'read', q => ({ p: [.5, 0, 0, 0], mood: 2, sky: STEEL, zoom: 1.2 }), [w('1981 study', R + 'top:50px' + fs(170), 1.7)]],
+      [.42, 'read', q => ({ p: [-.8 + q * .2, 0, 0, 0], mood: 2, sky: TEAL, zoom: 1.5 }), [w('60 forecasts', C + 'bottom:50px' + fs(170), .8)]],
+      [.68, 'flip', q => ({ p: [.8, .8 + q * .5, 0, 0], mood: 2, zoom: 1.35 }), [w('how often?', C + 'bottom:60px' + fs(200), .2, 'p')], 'whoosh rise']] },
+    { say: 'Fifty point seven percent.', gap: .6, cuts: [
+      [0, 'flip', q => ({ p: [1.5, 2.2, 1, 0], mood: 1, sky: RED, zoom: 1.4, shake: 50, flash: 1 }), [w('<b>50.7%</b>', C + 'bottom:50px' + fs(340), 0)], 'boom coin']] },
+    { say: "That's a coin toss. A later check, of twelve winters in the Northwest, found no skill either. Both checks are old, though, and we found no newer one.", cuts: [
+      [0, 'flip', q => ({ p: [0, .6, 0, 0], mood: 0, zoom: 1.3 }), [w('a coin toss', C + 'bottom:60px' + fs(200), .2)], 'coin'],
+      [.17, 'snow', q => cold(1.8, 2.2), [w('12 winters', R + 'top:270px' + fs(150), .7), w('no skill', R + 'top:520px' + fs(200), 2.0, 'r')]],
+      [.66, 'read', q => ({ p: [-.2, 0, 0, 0], mood: 2, sky: STEEL, zoom: 1.15 }), [w('old checks', R + 'top:50px' + fs(170), .2)]]] },
+    { say: 'So who wins? For planning, Noah. But it gives odds, not promises. A mild month can still bring a snowstorm.', cuts: [
+      [0, 'flip', q => ({ p: [0, 1.2, 0, 0], mood: 2, zoom: 1.25, sky: STEEL }), [w('who wins?', C + 'bottom:60px' + fs(220), .1)], 'rise'],
+      [.2, 'party', q => ({ p: [1.8, 1.8, 0, 0], mood: 0, sky: TEAL, acc: '#ffe600', flash: .6, shake: 24 }), [w('NOAA', R + 'top:390px' + fs(200), .5, 'p')], 'boom coin'],
+      [.38, 'flip', q => ({ p: [.6, 1.4, 0, 0], mood: 0, zoom: 1.25 }), [w('odds,', L + 'top:60px' + fs(200), .3), w('not promises', C + 'bottom:60px' + fs(170), .9)]],
+      [.68, 'snow', q => cold(1.7, 1.8), [w('snow', R + 'top:270px' + fs(260), 1.0), w('anyway', R + 'top:550px' + fs(180), 1.4)], 'boom']] },
+    { say: 'Two things to do. Look again on Thursday, December thirty-first, when the January outlook is updated. And for a trip, trust the seven-day forecast from your local weather office.', cuts: [
+      [0, 'sand', q => ({ p: [.4 + q * .06, 0, 0, 0], mood: 0, sky: TEAL, zoom: 1.1 }), [w('check again', C + 'top:40px' + fs(160), 1.1), w('31 Dec', R + 'bottom:50px' + fs(200), 2.1, 'p')]],
+      [.56, 'rain', q => ({ p: [0, 1.7, 0, 0], mood: 0, sky: HOT, acc: '#fff06a', zoom: 1.2 }), [w('trip?', R + 'top:360px' + fs(170), .4), w('<b>7 days</b>', R + 'top:580px' + fs(200), 1.2)]]] },
+    { say: "Cold or mild. What's your bet? Tell us in the comments.", cuts: [
+      [0, 'snow', q => cold(1.7, 2.2), [w('cold?', R + 'top:380px' + fs(250), 0)]],
+      [.14, 'snow', q => hot(-1.7, 2.2), [w('<b>mild?</b>', L + 'top:380px' + fs(250), 0)]],
+      [.32, 'flip', q => ({ p: [0, 1.2, 0, 0], mood: 0, zoom: 1.25 }), [w('your bet?', C + 'bottom:60px' + fs(220), .1, 'p')], 'coin']] },
+    { say: 'And if the cold keeps you in, try Keyboard Mapper, our Android app. Put a key on top of your game once, and a real key taps, holds or swipes right there.', cuts: [
+      [0, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: ['#3b6bff', '#0a1f7a'], acc: '#35e0ff', zoom: 1.15, flash: .3 }), [w('<img src="/apps/keyboard-mapper/icon.webp" width="230" style="border-radius:52px">', 'right:660px;top:90px' + ';-webkit-text-stroke:0', .2), w('our app', R + 'top:150px' + fs(100), .4, 'p'), w('Keyboard', R + 'top:420px' + fs(160), 1.5), w('Mapper', R + 'top:600px' + fs(160), 1.8)]],
+      [.46, 'keys', q => ({ p: [0, 0, 0, 0], sky: ['#3b6bff', '#0a1f7a'], acc: '#35e0ff', zoom: 1.35 }), [w('real keys', C + 'bottom:40px' + fs(170), 1.6, 'p')], 'click click']] },
+    { say: "It's on Google Play. The link is below, with all our sources. See you tomorrow.", cuts: [
+      [0, 'keys', q => ({ p: [0, 2.4, 0, 0], sky: ['#3b6bff', '#0a1f7a'], acc: '#35e0ff', zoom: 1.15 }), [w('Google Play', R + 'top:330px' + fs(130), .2), w('link below', R + 'top:560px' + fs(130), 1.2, 'p')]],
+      [.68, 'snow', q => cold(1.7, 1.9), [w('stay', R + 'top:280px' + fs(220), .1), w('<b>warm</b>', R + 'top:540px' + fs(220), .4)]]] },
+  ],
+});
+</script>
