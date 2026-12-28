@@ -1,0 +1,95 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-29-cities.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = q => clamp(q / .5);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:560px;top:90px;-webkit-text-stroke:0', .2);
+const RED = ['#b3182e', '#22081a'], NIGHT = ['#33407f', '#0b0a22'], GOLD2 = ['#e0932f', '#5a1220'], GREEN = ['#2f8f6a', '#0a2a2a'];
+const tw = (y, z, m, a = .1, s = RED) => ({ p: [0, y, z, a], mood: m, sky: s }), num = n => w('<b>#' + n + '</b>', R + 'top:70px' + fs(330), .1);
+show({
+  scenes: SCENES, times: TIMES, look: { sky: RED, acc: '#ffb03a', pop: '#ffd23f' },
+  music: { bpm: 112, root: 43, minor: true, drop: 9.4, speed: 1.08 },
+  lines: [
+    { say: 'These two men have the same face.', cuts: [
+      [0, 'twins', q => ({ ...tw(-1.9 + q * .8, 4.6 - q * .5, 2), shake: 30, flash: .9 }), [w('two men', C + 'bottom:50px' + fs(210), .1)], 'boom'],
+      [.5, 'twins', q => ({ ...tw(0, 2.4 + q * .4, 1, .7), shake: 40, flash: .7 }), [w('<b>one face</b>', C + 'bottom:40px' + fs(250), .05)], 'boom']] },
+    { say: 'And that face is about to get one of them killed.', cuts: [
+      [0, 'blade', q => ({ p: [1, -.2, 1.6 + q * .5, 0], sky: NIGHT, shake: 16 }), [], 'rise'],
+      [.6, 'blade', q => ({ p: [Math.max(0, 1 - q * q * 9), 0, 2, 0], sky: RED, shake: q > .33 ? 60 * Math.exp(-(q - .33) * 1.5) : 0 }), [w('which one?', C + 'bottom:50px' + fs(200), .4, 'p')], 'boom']] },
+    { say: 'The story is a hundred and sixty-seven years old. And this week, Britain is searching for it all over again.', cuts: [
+      [0, 'desk', q => ({ p: [1, 0, q * .3, 0], sky: NIGHT }), [w('<b>167</b> years old', C + 'top:50px' + fs(170), .5)], 'whoosh'],
+      [.55, 'read', q => ({ p: [-.1, 0, 0, 0], mood: 1, sky: GOLD2 }), [w('50,000+', R + 'top:60px' + fs(200), .5), w('UK searches', R + 'bottom:60px' + fs(130), .8, 'p')], 'whoosh coin']] },
+    { before: 1.9, say: 'A Tale of Two Cities. There is a new drama on BBC One, and everybody wants to know how it ends.', cuts: [
+      [0, 'twins', q => ({ ...tw(0, 1 + q * .5, 0, .1, GOLD2), flash: 1, shake: 40 }), [w('a tale of', C + 'top:40px' + fs(150), .1), w('<b>two cities</b>', C + 'bottom:40px' + fs(240), .45)], 'rise boom'],
+      [.42, 'face', q => ({ p: [2.2, 0, 0, 1.6], mood: 1, sky: GOLD2 }), [w('how does', R + 'top:300px' + fs(150), .8), w('it end?', R + 'top:490px' + fs(210), 1.1, 'p')]]] },
+    { say: "Here's the plan. The story in one minute. Four things the series changed. And then the ending of the book. I'll warn you before that one.", cuts: [
+      [0, 'desk', q => ({ p: [1, 0, .8, 0], sky: NIGHT }), [w('1. the story', C + 'top:60px' + fs(170), 1.0)]],
+      [.36, 'twins', q => tw(0, 1.4, 2), [w('2. four changes', C + 'bottom:50px' + fs(170), .1)], 'click'],
+      [.62, 'blade', q => ({ p: [1, -1.6, 1.4, 0], sky: NIGHT }), [w('3. the', L + 'top:330px' + fs(170), .1), w('ending', L + 'top:520px' + fs(170), .3)], 'click']] },
+    { say: 'Paris. A doctor is locked up in the Bastille, the most feared prison in France. He stays there for eighteen years.', cuts: [
+      [0, 'fort', q => ({ p: [0, 0, q * .7, 0], sky: NIGHT }), [w('Paris', C + 'top:50px' + fs(210), .1)], 'boom'],
+      [.62, 'fort', q => ({ p: [0, 1.05, 4.5 + q * .3, 0], sky: NIGHT }), [w('<b>18</b>', L + 'top:250px' + fs(420), .4), w('years', L + 'top:680px' + fs(190), .7)], 'whoosh boom']] },
+    { say: "In London, his daughter Lucie grows up, sure that he's dead. Then somebody knocks. He's alive.", cuts: [
+      [0, 'face', q => ({ p: [1.6, 0, 0, 1.7], mood: 2, sky: NIGHT }), [w('London', R + 'top:300px' + fs(170), .1), w('"he\'s dead"', R + 'top:520px' + fs(120), 1.8, 'r')]],
+      [.76, 'face', q => ({ p: [2.8, up(q), 0, 1.5], mood: 1, sky: GOLD2, flash: .6, shake: 26 }), [w('alive!', R + 'top:380px' + fs(220), .2, 'p')], 'boom']] },
+    { say: 'Now meet the two men. Charles Darnay, a French nobleman who threw away his family name. And Sydney Carton, a brilliant lawyer who drinks too much.', cuts: [
+      [0, 'twins', q => ({ ...tw(-4.2 + q * .1, 3, 0), p: [4, -4.2 + q * .1, 3, .1] }), [w('Darnay', R + 'top:300px' + fs(190), .9), w('nobleman', R + 'top:520px' + fs(130), 1.7, 'p')]],
+      [.56, 'twins', q => ({ ...tw(0, 0, 2), p: [4, 4.2 - q * .1, 3, .1] }), [w('Carton', L + 'top:300px' + fs(190), .3), w('lawyer', L + 'top:520px' + fs(140), 1.3, 'p')]]] },
+    { say: 'They look almost the same. And they love the same woman.', cuts: [
+      [0, 'twins', q => tw(0, 1.6 + q * .4, 0, .1, GOLD2), [w('same face', C + 'bottom:50px' + fs(200), .2)]],
+      [.48, 'twins', q => ({ ...tw(0, 2.4, 1, .8), shake: 26 }), [w('<b>same love</b>', C + 'bottom:50px' + fs(210), .3)], 'boom']] },
+    { say: 'Then the French Revolution begins. And suddenly, a noble name can cost you your head.', cuts: [
+      [0, 'fort', q => ({ p: [0, 0, 1 + q, 0], sky: ['#ff5a1f', '#3a0614'], acc: '#ffd23f', shake: 34, flash: .6 }), [w('revolution', C + 'top:40px' + fs(200), .7)], 'boom'],
+      [.5, 'blade', q => ({ p: [.3 + Math.min(.7, q * .4), 1.7, 1.6, 0], sky: RED }), [w('noble', R + 'top:340px' + fs(180), .5), w('= danger', R + 'top:550px' + fs(170), 1.0, 'r')], 'rise']] },
+    { say: 'So what did the series change? Number one, the start. The book opens in seventeen seventy-five, with the doctor already free. The series opens eleven years earlier, on the night he is taken.', cuts: [
+      [0, 'face', q => ({ p: [2, 0, 0, 1.5], mood: 0, sky: GREEN }), [num(1), w('the start', R + 'top:520px' + fs(160), 1.4)], 'boom'],
+      [.32, 'desk', q => ({ p: [1, 0, .8 + q * .1, 0], sky: NIGHT }), [w('book: <b>1775</b>', C + 'top:50px' + fs(170), .8)]],
+      [.65, 'fort', q => ({ p: [0, 0, .6 + q * .3, 0], sky: NIGHT }), [w('TV: <b>1764</b>', C + 'top:50px' + fs(180), .5)]]] },
+    { say: 'Number two, Lucie. In the book she is loving and loyal, and the heart of the family. On TV, she is training in secret to be a surgeon.', cuts: [
+      [0, 'face', q => ({ p: [1.8, 0, 0, 1.5], mood: 0, sky: GREEN }), [num(2), w('Lucie', R + 'top:520px' + fs(190), .5)], 'boom'],
+      [.24, 'desk', q => ({ p: [1, 0, .4, 0], sky: NIGHT }), [w('loving + loyal', C + 'top:50px' + fs(170), .3)]],
+      [.62, 'xray', q => ({ p: [1, 0, 0, 0], mood: 1, sky: GREEN, acc: '#7dffcf' }), [w('secret surgeon', C + 'bottom:50px' + fs(160), .6, 'p')], 'whoosh coin']] },
+    { say: 'Number three, Mister Lorry, the kind old banker. In the book he is still there in the last chapters. On TV, he is already dead.', cuts: [
+      [0, 'heap', q => ({ p: [q * .4, -1.2, .4, 0], sky: GREEN }), [num(3), w('Mr Lorry', L + 'bottom:60px' + fs(160), .8)], 'boom'],
+      [.38, 'desk', q => ({ p: [1, 0, .7, 0], sky: NIGHT }), [w('book: alive', C + 'top:50px' + fs(180), .3)]],
+      [.75, 'desk', q => ({ p: [Math.max(0, 1 - q * 2), 0, 1.4, 0], sky: ['#1a2040', '#05050f'] }), [w('TV: gone', C + 'top:50px' + fs(190), .3, 'r')], 'no']] },
+    { say: 'Which gives us number four. Somebody else has to bring Lucie the big news. On TV, it is Darnay himself.', cuts: [
+      [0, 'face', q => ({ p: [2, 0, 0, 1.5], mood: 2, sky: GREEN }), [num(4), w('the news', R + 'top:520px' + fs(170), .9)], 'boom'],
+      [.65, 'twins', q => ({ ...tw(0, 0, 0), p: [4, -4.2, 3, .1] }), [w('Darnay', R + 'top:330px' + fs(190), .5), w('tells her', R + 'top:550px' + fs(140), .9, 'p')]]] },
+    { say: "Is it any good? The Guardian's critic said no, and complained that the picture is so dark you can hardly see it.", cuts: [
+      [0, 'mic', q => ({ p: [.3, 1.5, 1, 0], mood: 2, sky: GOLD2 }), [w('any good?', R + 'top:300px' + fs(150), .1)]],
+      [.42, 'twins', q => ({ ...tw(0, 1.6, 2), sky: ['#12131f', '#020206'], acc: '#4a3410' }), [w('too dark?', C + 'top:60px' + fs(210), .8)], 'no']] },
+    { say: "That's one opinion. All four episodes are on BBC iPlayer. In the U S, it was shown on MGM Plus this autumn.", cuts: [
+      [0, 'face', q => ({ p: [2, 0, 0, 1.6], mood: 0, sky: GOLD2 }), [w('1 opinion', R + 'top:400px' + fs(150), .3)]],
+      [.24, 'phone', q => ({ p: [.2, 0, 0, 0], sky: NIGHT }), [w('UK', R + 'top:130px' + fs(150), .3), w('iPlayer', R + 'top:300px' + fs(170), .8, 'n'), w('US', R + 'top:560px' + fs(150), 2.6), w('MGM+', R + 'top:730px' + fs(170), 3.2)], 'whoosh']] },
+    { say: "Spoiler warning! The end of the book is next. To avoid it, skip about twenty-five seconds. Three. Two. One.", gap: .5, cuts: [
+      [0, 'face', q => ({ p: [2.6, up(q), 0, 1.5], mood: 1, sky: ['#ff2b3d', '#4a0614'], shake: 40, flash: .8 }), [w('spoiler', R + 'top:360px' + fs(190), .05, 'r'), w('skip 25 sec', R + 'top:620px' + fs(120), 2.2)], 'boom no'],
+      [.7, 'sand', q => ({ p: [.7 + q * .1, 0, 0, 0], mood: 1, sky: RED }), [w('', L + 'top:90px' + fs(330), 0)].map(x => [...x.slice(0, 4), k => '<b>' + Math.max(1, 3 - Math.floor(Math.max(0, k) / .62)) + '</b>']), 'tick rise']] },
+    { say: 'Darnay is sentenced to death. And Carton, who knows that Lucie will never love him, walks into the prison, and swaps places.', cuts: [
+      [0, 'blade', q => ({ p: [1, -1.7, 1.6, 0], sky: RED }), [w('Darnay:', L + 'top:340px' + fs(160), .1), w('death', L + 'top:540px' + fs(190), .8, 'r')], 'boom'],
+      [.27, 'fort', q => ({ p: [0, 0, q * .8, 0], sky: NIGHT }), [w('Carton walks in', C + 'top:50px' + fs(170), 1.6)]],
+      [.8, 'twins', q => ({ p: [-Math.min(.3, q), 0, 2.6, .1], mood: 0, sky: GOLD2, shake: 30, flash: .7 }), [w('<b>swap!</b>', C + 'bottom:40px' + fs(260), .1)], 'boom']] },
+    { say: 'Same face. Nobody notices. Darnay goes home to his family. And Carton dies in his place.', cuts: [
+      [0, 'twins', q => tw(0, 2, 0, .1, GOLD2), [w('nobody notices', C + 'bottom:50px' + fs(170), .8)]],
+      [.36, 'face', q => ({ p: [1.6, up(q), 0, 1.7], mood: 0, sky: GOLD2 }), [w('Darnay', R + 'top:330px' + fs(170), .1), w('goes home', R + 'top:540px' + fs(140), .5, 'p')]],
+      [.66, 'blade', q => ({ p: [Math.max(0, 1 - Math.max(0, q - .5) ** 2 * 9), 1.7, 1.2, 0], sky: NIGHT, shake: q > .83 ? 50 * Math.exp(-(q - .83) * 2) : 0 }), [w('Carton', R + 'top:330px' + fs(180), .1), w('does not', R + 'top:550px' + fs(160), 1.1, 'r')], 'rise']] },
+    { say: 'The look-alike trick from the first trial was the key to the whole book.', cuts: [
+      [0, 'key', q => ({ p: [q, 1.8, 1, 0], sky: RED }), [w('one trick', R + 'top:300px' + fs(170), .2), w('whole book', R + 'top:510px' + fs(140), 2.2, 'p')], 'coin']] },
+    { say: "Spoilers over. Want to read it? It's free. Dickens published it in eighteen fifty-nine, so it's long out of copyright, and Project Gutenberg gives you the e-book.", cuts: [
+      [0, 'party', q => ({ p: [1, 1.8, 0, 0], mood: 0, sky: GREEN, acc: '#ffd23f', flash: .6 }), [w('it\'s', R + 'top:270px' + fs(190), 1.1), w('<b>free</b>', R + 'top:470px' + fs(280), 1.3)], 'boom coin'],
+      [.3, 'desk', q => ({ p: [1, 0, .5 + q * .15, 0], sky: NIGHT }), [w('1859', C + 'top:50px' + fs(210), .9)]],
+      [.72, 'phone', q => ({ p: [.3, 0, 0, 0], sky: GREEN }), [w('Project', R + 'top:330px' + fs(150), .1), w('Gutenberg', R + 'top:520px' + fs(140), .3, 'p')]]] },
+    { say: 'It first came out in weekly parts. So treat it like a series. One short chapter a night.', cuts: [
+      [0, 'desk', q => ({ p: [1, 0, 1.2, 0], sky: GOLD2 }), [w('weekly parts', C + 'top:50px' + fs(170), .7)]],
+      [.56, 'desk', q => ({ p: [1, -.3, 2, 0], sky: NIGHT }), [w('1 chapter a night', C + 'top:40px' + fs(150), .2, 'p')], 'click']] },
+    { say: 'So, should a TV series be allowed to change a classic? Yes or no? Tell us in the comments.', cuts: [
+      [0, 'twins', q => tw(0, 1.4 + q * .1, 2), [w('change a classic?', C + 'top:40px' + fs(138), .9)]],
+      [.56, 'twins', q => ({ ...tw(0, 1.6, 0, .8, GOLD2), shake: 20 }), [w('yes', L + 'top:120px' + fs(190), .05, 'p'), w('no', R + 'top:120px' + fs(190), .4, 'r')], 'click boom']] },
+    { say: 'Dickens had candlelight. You can have it too. Candle, Happy Birthday is our iPhone app. The flame flickers like a real one, and you blow it out through the microphone.', cuts: [
+      [0, 'desk', q => ({ p: [1, 1.8, 2, 0], sky: ['#ff8a3d', '#5a1040'] }), [w('candlelight', C + 'top:40px' + fs(170), .4)]],
+      [.26, 'cake', q => ({ p: [1, 1.9, 0, .2], mood: 0, sky: ['#ff8a3d', '#5a1040'], zoom: .95, flash: .3 }), [w('<img src="/apps/candle/icon.webp" width="220" style="border-radius:50px">', R + 'top:60px;-webkit-text-stroke:0', .1), w('our app', 'right:340px;top:120px' + fs(80), .3, 'p'), w('Candle', R + 'top:340px' + fs(150), .3), w('Happy', R + 'top:540px' + fs(110), .8), w('Birthday', R + 'top:670px' + fs(110), .9)], 'coin'],
+      [.7, 'cake', q => ({ p: [q > 1.7 ? 0 : 1, 0, 0, .2], mood: 0, sky: ['#ff8a3d', '#5a1040'] }), [w('blow it out', C + 'bottom:40px' + fs(170), .5)], 'whoosh']] },
+    { say: "It's on the App Store. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'cake', q => ({ p: [1, 1.9, 0, .2], mood: 0, sky: ['#ff8a3d', '#5a1040'], zoom: .95 }), [w('App Store', R + 'top:300px' + fs(115), .2), w('link below', R + 'top:480px' + fs(105), 1.2, 'p')]],
+      [.7, 'twins', q => tw(0, 1.6, 0, .9, GOLD2), [w('see you <b>tomorrow</b>', C + 'bottom:50px' + fs(145), .1)]]] },
+  ],
+});
+</script>

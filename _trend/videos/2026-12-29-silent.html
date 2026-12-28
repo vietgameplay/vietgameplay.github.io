@@ -1,0 +1,91 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-29-silent.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = q => clamp(q / .5);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:560px;top:90px;-webkit-text-stroke:0', .2);
+const TEAL = ['#16b8a6', '#063b5c'], YEL = ['#ffc21a', '#e0591f'], PINK = ['#ff5c8a', '#6a1450'], BLUE = ['#3aa0ff', '#122a7a'], STOP = ['#ff2b3d', '#4a0614'];
+const mt = (lv, y = 0, m = 1, a = .1, c = 1) => ({ p: [lv, y, a, c], mood: m });
+show({
+  scenes: SCENES, times: TIMES, look: { sky: TEAL, acc: '#ffe14d', pop: '#ffe600' },
+  music: { bpm: 134, root: 48, minor: false, drop: 9.6, speed: 1.08 },
+  lines: [
+    { say: 'This robot has to eat a crisp. Without a sound.', cuts: [
+      [0, 'meter', q => ({ ...mt(.12, -1.2, 2), zoom: 1.7, shake: 20, flash: .7 }), [w('eat this', C + 'bottom:40px' + fs(210), .1)], 'boom'],
+      [.6, 'meter', q => ({ ...mt(.12, 0, 1), zoom: 1.05 + q * .03 }), [w('shhh…', C + 'top:60px' + fs(240), .05)], 'click']] },
+    { say: "If the meter goes red, it's over.", gap: 1.1, cuts: [
+      [0, 'meter', q => ({ ...mt(.1 + q * .2, 1.4, 1), zoom: 1.45 }), [], 'rise tick'],
+      [.95, 'meter', q => ({ ...mt(1, 0, 1, 1), shake: 90, flash: 1, sky: STOP, zoom: 1.15 }), [w('crunch!', C + 'top:350px' + fs(330), 0, 'p')], 'boom no']] },
+    { say: 'Oh no.', cuts: [[0, 'face', q => ({ p: [3, 0, 0, 0], mood: 1, sky: STOP, shake: 20 }), [w('out!', R + 'bottom:60px' + fs(260), .2, 'r')], 'no']] },
+    { before: 1.9, say: 'This is the silent food challenge! Thirty-four creators posted it in one week. The week before that? Zero.', cuts: [
+      [0, 'packet', q => ({ p: [1, 0, .8, 0], mood: 1, sky: YEL, acc: '#35e0ff', flash: 1, shake: 40 }), [w('silent food', C + 'top:40px' + fs(190), .1), w('<b>challenge</b>', C + 'bottom:40px' + fs(230), .45)], 'rise boom'],
+      [.36, 'party', q => ({ p: [1, 1.8, 0, 0], mood: 0, sky: PINK }), [w('0', R + 'top:260px' + fs(400), 0, '', )].map(x => [...x.slice(0, 4), k => '<b>' + Math.min(34, Math.round(Math.max(0, k) * 40)) + '</b>']).concat([w('creators', R + 'top:690px' + fs(130), .5)]), 'coin']] },
+    { say: 'The videos that one trend tracker follows have forty-seven million views together. And you can film yours tonight, with what is in your kitchen.', cuts: [
+      [0, 'film', q => ({ p: [.3, 0, 1, 0], mood: 1, sky: BLUE }), [w('<b>47M</b> views', C + 'top:40px' + fs(200), 1.5)]],
+      [.6, 'snacks', q => ({ p: [0, 0, q * .5, 0], sky: YEL }), [w('film it tonight', C + 'top:50px' + fs(170), .3)], 'whoosh']] },
+    { say: "The rule is simple. Eat something loud. Stay quiet. And don't laugh, while all your friends stare at you.", cuts: [
+      [0, 'meter', q => mt(.2, 0, 2), [w('1. eat', C + 'top:40px' + fs(180), 1.0)]],
+      [.36, 'meter', q => ({ ...mt(.1, 0, 2), zoom: 1.15 }), [w('2. stay quiet', C + 'top:40px' + fs(170), .1)], 'click'],
+      [.54, 'judges', q => ({ p: [0, 0, 0, 2], sky: PINK, }), [w('3. don\'t laugh', C + 'top:40px' + fs(170), .1)], 'click']] },
+    { say: 'You need three things. One phone to film. A second phone with a free sound meter app. And snacks.', cuts: [
+      [0, 'film', q => ({ p: [.1, 1.5, 1, 0], mood: 0, sky: BLUE }), [w('phone 1', R + 'top:200px' + fs(140), 1.2), w('camera', R + 'top:380px' + fs(130), 1.4, 'p')]],
+      [.44, 'meter', q => ({ ...mt(.4 + .15 * Math.sin(q * 6), -1.8, 0, .1, 0) }), [w('phone 2', L + 'top:100px' + fs(140), .1), w('sound meter', L + 'top:270px' + fs(110), .8, 'p')], 'click'],
+      [.86, 'packet', q => ({ p: [1, 0, 1, 0], mood: 0, sky: YEL, acc: '#35e0ff' }), [w('snacks!', C + 'top:40px' + fs(200), .1)], 'coin']] },
+    { say: "Here's a fair way to set it up. First, measure the room. Everybody freezes. Let's say the meter reads thirty-five.", cuts: [
+      [0, 'face', q => ({ p: [1.8, 0, 0, 1.6], mood: 0, sky: TEAL }), [w('step 1', R + 'top:300px' + fs(170), .7), w('measure', R + 'top:510px' + fs(170), 1.7, 'p')]],
+      [.5, 'snow', q => ({ p: [0, 1.8, 1, 0], mood: 1, sky: ['#7fd0ff', '#0a3fb0'], acc: '#35e0ff' }), [w('freeze!', R + 'top:600px' + fs(160), .1)], 'click'],
+      [.7, 'meter', q => ({ ...mt(.35, 1.6, 2, .1, 0), zoom: 1.2 }), [w('<b>35</b> dB', R + 'bottom:60px' + fs(170), .9, 'n')], 'tick']] },
+    { say: "Now add ten. Forty-five is your limit. Go over it, and you're out. That's our own rule, not an official one, so change it if you like.", cuts: [
+      [0, 'meter', q => ({ ...mt(.35 + Math.min(.1, q * .1), 0, 2, .1, 0) }), [w('35 + 10', C + 'top:40px' + fs(180), .2)], 'click'],
+      [.13, 'meter', q => ({ ...mt(.45, 0, 1, .1, 0), zoom: 1.2 }), [w('limit: <b>45</b>', C + 'top:40px' + fs(200), .1)], 'coin'],
+      [.34, 'meter', q => ({ ...mt(1, 0, 1, 1, 0), shake: 40, sky: STOP }), [w('over = out', C + 'top:40px' + fs(180), .1, 'r')], 'no'],
+      [.55, 'face', q => ({ p: [1.8, 0, 0, 1.6], mood: 0, sky: TEAL }), [w('our rule', R + 'top:330px' + fs(170), .1), w('make yours', R + 'top:540px' + fs(130), 1.6, 'p')]]] },
+    { say: 'Use the same phone, at the same distance, for everyone. No cheating.', cuts: [
+      [0, 'film', q => ({ p: [.1, 0, 1, 0], mood: 0, sky: BLUE }), [w('same distance', C + 'top:40px' + fs(170), .8)]],
+      [.72, 'face', q => ({ p: [3, 0, 0, 1.2], mood: 2, sky: STOP }), [w('no', R + 'top:270px' + fs(200), .05), w('cheating', R + 'top:500px' + fs(140), .3, 'r')], 'no']] },
+    { say: 'Level one. The marshmallow. Almost impossible to fail.', cuts: [
+      [0, 'snacks', q => ({ p: [0, -3.4, 4 + q * .2, 0], sky: BLUE, flash: .5, shake: 20 }), [w('level <b>1</b>', C + 'top:40px' + fs(210), 0), w('marshmallow', C + 'bottom:40px' + fs(170), .7)], 'boom']] },
+    { say: 'Level two. The cookie. Let it go soft in your mouth before you bite.', cuts: [
+      [0, 'snacks', q => ({ p: [0, 0, 4 + q * .15, 0], sky: ['#3fbf5f', '#0a4030'], flash: .5, shake: 20 }), [w('level <b>2</b>', C + 'top:40px' + fs(210), 0), w('cookie', C + 'bottom:40px' + fs(190), .6)], 'boom'],
+      [.42, 'sand', q => ({ p: [.2 + q * .15, 0, 0, 0], mood: 0, sky: ['#3fbf5f', '#0a4030'] }), [w('let it soften', C + 'top:30px' + fs(150), .2, 'p')], 'tick']] },
+    { say: 'Level three. The crisp. Close your lips first. Then one. Slow. Bite.', gap: 1.3, cuts: [
+      [0, 'snacks', q => ({ p: [0, 3.4, 4 + q * .15, 0], sky: STOP, flash: .5, shake: 30 }), [w('level <b>3</b>', C + 'top:40px' + fs(210), 0), w('crisp', C + 'bottom:40px' + fs(210), .6)], 'boom'],
+      [.44, 'meter', q => ({ ...mt(.2 + Math.max(0, q - 1) * .12, 0, 1), zoom: 1.2 + q * .05 }), [w('one…', L + 'top:60px' + fs(160), .7), w('slow…', C + 'top:60px' + fs(160), 1.2), w('bite', R + 'top:60px' + fs(160), 1.7, 'p')], 'rise'],
+      [1.02, 'meter', q => ({ ...mt(.3, 0, 0, 1, 0), sky: YEL, acc: '#0b3fd0', flash: .6 }), [w('<b>safe!</b>', C + 'top:40px' + fs(240), 0)], 'coin']] },
+    { say: "But the final boss isn't the crisp. It's the packet! That rustle can be louder than the bite. So make everyone open it on camera.", cuts: [
+      [0, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: 2, sky: PINK }), [w('final', R + 'top:300px' + fs(190), .3), w('boss?', R + 'top:510px' + fs(200), .5, 'r')], 'rise'],
+      [.27, 'packet', q => ({ p: [Math.min(1, q * .5), -.6, 2 + q * .2, 0], mood: 1, sky: PINK, shake: 50, flash: .8 }), [w('the packet!', C + 'bottom:40px' + fs(210), .1)], 'boom'],
+      [.72, 'film', q => ({ p: [.8, 0, 1, 0], mood: 1, sky: BLUE }), [w('open it on camera', C + 'top:40px' + fs(145), .3, 'p')], 'click']] },
+    { say: "We haven't tested these tricks with a meter. So try them, and tell us which one works.", cuts: [
+      [0, 'read', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: TEAL }), [w('not tested', R + 'top:50px' + fs(160), .3)]],
+      [.55, 'face', q => ({ p: [2, up(q), 0, 1.6], mood: 0, sky: YEL, acc: '#35e0ff' }), [w('you', R + 'top:300px' + fs(200), .1), w('test it!', R + 'top:520px' + fs(160), .3, 'p')], 'click']] },
+    { say: "Now the filming. Don't film the food. Film the faces! Put the meter next to the eater, with your friends in the frame, trying not to laugh.", cuts: [
+      [0, 'snacks', q => ({ p: [0, 0, 1.4, 0], sky: BLUE }), [w('food?', C + 'top:40px' + fs(200), .8), w('nope', C + 'bottom:50px' + fs(200), 1.2, 'r')], 'whoosh no'],
+      [.25, 'judges', q => ({ p: [0, 0, 0, 3.2], sky: YEL, shake: 24 }), [w('<b>faces!</b>', C + 'top:40px' + fs(240), .1)], 'boom'],
+      [.48, 'meter', q => ({ ...mt(.3 + .1 * Math.sin(q * 5), 0, 2) }), [w('meter in shot', C + 'top:40px' + fs(160), .2)]],
+      [.76, 'judges', q => ({ p: [0, 0, 0, 2], sky: PINK }), [w('friends behind', C + 'top:40px' + fs(160), .1)]]] },
+    { say: 'And keep the real sound. No music on top. The silence is the joke.', cuts: [
+      [0, 'film', q => ({ p: [.2, 0, 1, 0], mood: 0, sky: TEAL }), [w('real sound', C + 'top:40px' + fs(180), .4)]],
+      [.62, 'meter', q => ({ ...mt(.05, 0, 0, .1, 0), sky: ['#1b2a4a', '#070a18'] }), [w('silence = joke', C + 'top:40px' + fs(165), .1, 'p')], 'none']] },
+    { say: 'One serious thing. Laughing with your mouth full is how people choke. So take small bites. Sit up straight. Keep water on the table. And if somebody starts to laugh, stop.', cuts: [
+      [0, 'face', q => ({ p: [2.8, 0, 0, 1.5], mood: 1, sky: STOP, shake: 24 }), [w('serious', R + 'top:300px' + fs(160), .2, 'r'), w('choking', R + 'top:520px' + fs(160), 2.8)], 'boom no'],
+      [.38, 'snacks', q => ({ p: [0, 0, 1.2, 0], sky: TEAL }), [w('small bites', C + 'top:40px' + fs(180), .3)], 'click'],
+      [.64, 'rain', q => ({ p: [1, 1.6, 0, 0], mood: 0, sky: BLUE }), [w('water', R + 'top:600px' + fs(170), .2)], 'click'],
+      [.8, 'face', q => ({ p: [2.6, up(q), 0, 1.5], mood: 0, sky: STOP }), [w('laugh?', R + 'top:300px' + fs(170), .1), w('stop', R + 'top:510px' + fs(210), .9, 'r')], 'no']] },
+    { say: 'No time limit, ever. Ask about allergies first. And leave small children out of it.', cuts: [
+      [0, 'sand', q => ({ p: [.5, 0, 0, 0], mood: 2, sky: STOP }), [w('no time limit', C + 'top:30px' + fs(155), .2)], 'click'],
+      [.38, 'read', q => ({ p: [.1, 0, 0, 0], mood: 0, sky: TEAL }), [w('allergies?', R + 'top:50px' + fs(165), .4)], 'click'],
+      [.68, 'face', q => ({ p: [2, 0, 0, 1.6], mood: 0, sky: TEAL }), [w('no small', R + 'top:330px' + fs(150), .4), w('children', R + 'top:520px' + fs(150), .6)], 'click']] },
+    { say: "So here's the big question. What is the loudest food on Earth? We say the crisp. What do you say? Tell us in the comments.", cuts: [
+      [0, 'packet', q => ({ p: [.2 + q * .2, 0, 1, 0], mood: 2, sky: YEL, acc: '#35e0ff' }), [w('loudest food?', C + 'top:30px' + fs(170), 1.2)], 'rise'],
+      [.5, 'snacks', q => ({ p: [0, 3.4, 3.6, 0], sky: STOP }), [w('crisp', C + 'top:50px' + fs(210), .3)], 'boom'],
+      [.7, 'meter', q => ({ ...mt(1, 0, 0, 1), sky: PINK }), [w('and you?', C + 'top:40px' + fs(200), 0, 'p')], 'coin']] },
+    { say: 'And when the snacks are gone, keep it quiet with cards. Big Two is our Android game. Get rid of all thirteen cards before anyone else does. It works offline, against computer players.', cuts: [
+      [0, 'cards', q => ({ p: [Math.min(1, q * 1.2), 1.9, .4, 0], sky: ['#1f9d55', '#063a2a'], flash: .3 }), [w('<img src="/apps/big-two/icon.webp" width="230" style="border-radius:52px">', R + 'top:70px;-webkit-text-stroke:0', .3), w('our app', 'right:350px;top:135px' + fs(90), .5, 'p'), w('Big Two', R + 'top:400px' + fs(180), 2.6)], 'coin'],
+      [.42, 'cards', q => ({ p: [Math.max(.15, 1 - q * .25), 0, .8, 0], sky: ['#1f9d55', '#063a2a'] }), [w('<b>13</b> cards', C + 'top:20px' + fs(150), 1.0)], 'click'],
+      [.74, 'cards', q => ({ p: [1, 1.9, .6, 0], sky: ['#1f9d55', '#063a2a'] }), [w('plays', R + 'top:330px' + fs(170), .1), w('offline', R + 'top:540px' + fs(170), .3, 'p')], 'click']] },
+    { say: "It's on Google Play. The link is below, with all of our sources. See you tomorrow. Quietly.", cuts: [
+      [0, 'cards', q => ({ p: [1, 1.9, .4, 0], sky: ['#1f9d55', '#063a2a'] }), [w('Google Play', R + 'top:340px' + fs(120), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.66, 'meter', q => ({ ...mt(.05, 0, 0) }), [w('see you <b>tomorrow</b>', C + 'top:50px' + fs(145), .1)]],
+      [.93, 'meter', q => ({ ...mt(1, 0, 1, 1), shake: 80, flash: .8, sky: STOP }), [w('crunch!', C + 'top:380px' + fs(280), 0, 'p')], 'boom no']] },
+  ],
+});
+</script>

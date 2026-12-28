@@ -1,0 +1,96 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-29-funny.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = q => clamp(q / .5);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:560px;top:90px;-webkit-text-stroke:0', .2);
+const GOLD3 = ['#ffb300', '#7a1030'], PUR = ['#7b3dff', '#1b0a5e'], BL = ['#1f6bff', '#06124a'], NO = ['#ff2b3d', '#4a0614'], GR = ['#19c37d', '#064d3a'], PK = ['#ff4fa0', '#4a1060'];
+const mc = (a, y, z, m, s = GOLD3) => ({ p: [a, y, z, 0], mood: m, sky: s }), jd = (u, t, z = 1, s = PUR) => ({ p: [u, 0, t, z], sky: s }), pd = (a, b, y, z, m, s = BL) => ({ p: [a, b, y, z], mood: m, sky: s });
+const cnt = (n, u, css) => [...w('', css, 0), k => '<b>' + Math.round(n * ease(Math.max(0, k) / 1.1)) + u + '</b>'];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: GOLD3, acc: '#35e0ff', pop: '#ffe600' },
+  music: { bpm: 120, root: 50, minor: false, drop: 8.6, speed: 1.08 },
+  lines: [
+    { say: 'An A I walks up to a microphone, and tells its best joke.', cuts: [
+      [0, 'mic', q => ({ ...mc(.1, 0, 3.6 - q * .4, 0), flash: .9, shake: 20 }), [w('an AI', L + 'top:60px' + fs(220), .1), w('walks in', R + 'bottom:50px' + fs(170), .5, 'p')], 'boom'],
+      [.6, 'mic', q => mc(up(q), 0, 1.4 + q * .3, 0), [w('ta-da!', L + 'top:60px' + fs(220), .5)], 'coin']] },
+    { say: 'Forty experts look at each other.', cuts: [[0, 'judges', q => jd(0, 0, 2 + q * .3), [w('40 experts', C + 'top:40px' + fs(200), .1)], 'none tick']] },
+    { say: 'Nope.', gap: .7, cuts: [[0, 'judges', q => ({ ...jd(clamp(q * 5), 0, 3, NO), shake: 60, flash: .8 }), [w('nope', C + 'top:30px' + fs(260), .1, 'r')], 'boom no']] },
+    { before: 1.9, say: "Human against machine. The comedy showdown! And there's one very strange cartoon that nobody expected.", cuts: [
+      [0, 'podium', q => ({ ...pd(1.2, 1.2, 0, 1, 0, PUR), flash: 1, shake: 40 }), [w('human <b>vs</b> AI', C + 'top:30px' + fs(210), .1)], 'rise boom'],
+      [.5, 'read', q => ({ p: [.2, 0, 0, 0], mood: 1, sky: PK }), [w('one strange', R + 'top:40px' + fs(140), .3), w('cartoon', R + 'bottom:50px' + fs(170), .7, 'p')]]] },
+    { say: 'The fight takes place in the New Yorker magazine. Every week it prints a cartoon with no words, and readers send in the funniest line they can think of.', cuts: [
+      [0, 'read', q => ({ p: [-.3, 0, 0, 0], mood: 0, sky: BL }), [w('caption', R + 'top:40px' + fs(180), .5), w('contest', R + 'bottom:50px' + fs(180), .8, 'p')]],
+      [.36, 'photos', q => ({ p: [0, 0, 1.6 + q * .2, 0], sky: BL }), [w('no words', C + 'bottom:40px' + fs(200), 1.0)], 'click'],
+      [.66, 'face', q => ({ p: [2, 0, 0, 1.6], mood: 2, sky: PK }), [w('your', R + 'top:300px' + fs(170), .2), w('funny line', R + 'top:500px' + fs(135), .4, 'p')]]] },
+    { say: 'About four thousand people try. Three become finalists. That is roughly one in thirteen hundred.', cuts: [
+      [0, 'party', q => ({ p: [1, 1.8, 0, 0], mood: 0, sky: GR, acc: '#ffd23f' }), [cnt(4000, '', R + 'top:300px' + fs(230)), w('try', R + 'top:560px' + fs(170), .5)], 'whoosh'],
+      [.38, 'judges', q => jd(1, 1, 2.6, GR), [w('3 finalists', C + 'top:30px' + fs(190), .2)], 'coin'],
+      [.62, 'heap', q => ({ p: [q * .7, 0, 0, 0], sky: BL }), [w('1 in <b>1,300</b>', C + 'top:360px' + fs(230), .6)], 'boom']] },
+    { say: "On December twenty-second, a company called Mercor published a test. It gave a hundred and forty-one of these cartoons to G P T six point two Astra, OpenAI's model, on its highest effort setting.", cuts: [
+      [0, 'face', q => ({ p: [1.8, 0, 0, 1.6], mood: 0, sky: PUR }), [w('the test', R + 'top:330px' + fs(170), .3), w('22 Dec', R + 'top:540px' + fs(150), .8, 'p')]],
+      [.38, 'photos', q => ({ p: [0, 0, q * .4, 0], sky: PUR }), [w('<b>141</b> cartoons', C + 'top:20px' + fs(170), .4)], 'click'],
+      [.62, 'wizard', q => ({ p: [0, 0, 0, 0], mood: 0, sky: PUR, zoom: .9 }), [w('max', R + 'top:300px' + fs(230), 1.6), w('effort', R + 'top:550px' + fs(170), 1.9, 'p')], 'rise coin']] },
+    { say: 'The judges? Forty people who had been finalists or winners themselves. And nobody told them which line came from the machine.', cuts: [
+      [0, 'judges', q => jd(0, 0, 1.6), [w('40 past finalists', C + 'top:30px' + fs(160), .9)], 'boom'],
+      [.56, 'xray', q => ({ p: [Math.max(0, .6 - q * .3), 0, 0, 0], mood: 2, sky: BL }), [w('blind test', C + 'bottom:50px' + fs(190), .4, 'p')]]] },
+    { say: 'Round one. The experts. Take a guess. How often did they choose the human?', gap: .7, cuts: [
+      [0, 'podium', q => ({ ...pd(1, 1, 0, 2.4, 0, PUR), flash: .5, shake: 26 }), [w('round <b>1</b>', C + 'top:30px' + fs(220), 0)], 'boom'],
+      [.34, 'judges', q => jd(0, 1, 2 + q * .2), [w('your guess?', C + 'top:30px' + fs(180), .1, 'p')], 'rise tick']] },
+    { say: 'Seventy-four percent.', gap: .6, cuts: [
+      [0, 'podium', q => ({ ...pd(1 + 1.1 * ease(q / 1.2), 1 - .7 * ease(q / 1.2), -.6, 1.2, 1, GR), shake: 40, flash: .8 }), [cnt(74, '%', 'right:120px;top:40px' + fs(330))], 'boom coin']] },
+    { say: 'Round two. Ordinary people, who had never been in the contest. Sixty-two percent. Closer. But the human still wins.', cuts: [
+      [0, 'podium', q => ({ ...pd(1, 1, 0, 2.4, 0, PUR), flash: .5, shake: 26 }), [w('round <b>2</b>', C + 'top:30px' + fs(220), 0)], 'boom'],
+      [.47, 'podium', q => ({ ...pd(1 + .65 * ease(q / 1.2), 1 - .4 * ease(q / 1.2), -.6, 1.2, 2, GR), shake: 24 }), [cnt(62, '%', 'right:120px;top:40px' + fs(330))], 'boom'],
+      [.76, 'party', q => ({ p: [1, 1.8, 0, 0], mood: 1, sky: GR, acc: '#ffd23f' }), [w('human: 2', R + 'top:330px' + fs(150), .1), w('AI: 0', R + 'top:530px' + fs(180), .4, 'r')], 'coin']] },
+    { say: 'Round three. Points, from zero to seven. The human gets three point two. The A I is a full point lower.', cuts: [
+      [0, 'podium', q => ({ ...pd(1, 1, 0, 2.4, 0, PUR), flash: .5, shake: 26 }), [w('round <b>3</b>', C + 'top:30px' + fs(220), 0)], 'boom'],
+      [.42, 'podium', q => pd(1.6, .7, -.6, 1.2, 2, BL), [w('<b>3.2</b> / 7', R + 'top:60px' + fs(230), .7)], 'coin'],
+      [.72, 'face', q => ({ p: [2.4, 0, 0, 1.6], mood: 1, sky: NO, shake: 20 }), [w('minus 1', R + 'top:400px' + fs(170), .4, 'r')], 'no']] },
+    { say: 'And look at that number again. Some of the best amateurs in the world got three out of seven. Comedy is hard!', cuts: [
+      [0, 'podium', q => pd(1.6, .7, -.6, 1.6, 0, BL), [w('only <b>3.2</b>?', R + 'top:60px' + fs(180), .3)]],
+      [.7, 'mic', q => mc(.1, 1.8, 1.2, 1), [w('comedy', R + 'top:300px' + fs(160), .1), w('is hard', R + 'top:500px' + fs(170), .4, 'p')], 'boom']] },
+    { say: 'So why did the machine lose? No imagination? Wrong. On originality, it often did better.', cuts: [
+      [0, 'face', q => ({ p: [2.2, 0, 0, 1.6], mood: 2, sky: PUR }), [w('why?', R + 'top:370px' + fs(260), .4)], 'rise'],
+      [.5, 'wizard', q => ({ p: [0, 0, 0, 0], mood: 0, sky: GR, zoom: .9, flash: .5 }), [w('original', R + 'top:300px' + fs(150), .7), w('yes!', R + 'top:500px' + fs(210), 1.1, 'p')], 'boom coin']] },
+    { say: 'It lost because it talked too much. Its lines were too long, and not clear enough. A joke has to land at once.', cuts: [
+      [0, 'read', q => ({ p: [q * .15, 0, 0, 0], mood: 1, sky: NO }), [w('too long', R + 'top:40px' + fs(190), .8, 'r')], 'no'],
+      [.4, 'xray', q => ({ p: [0, 0, 0, 0], mood: 2, sky: PUR }), [w('not clear', C + 'bottom:50px' + fs(200), .7, 'r')], 'whoosh'],
+      [.72, 'mic', q => mc(up(q), 0, 2.6, 0), [w('short!', L + 'top:60px' + fs(230), .3)], 'boom']] },
+    { say: 'Now for my favourite part. They also let A I models be the judges. And guess who they found funny?', cuts: [
+      [0, 'face', q => ({ p: [2.4, up(q), 0, 1.6], mood: 0, sky: PK }), [w('best', R + 'top:290px' + fs(200), .4), w('part', R + 'top:500px' + fs(200), .6, 'p')]],
+      [.3, 'twins', q => ({ p: [0, 0, 1.6, .1], mood: 2, sky: PK }), [w('AI judges', C + 'bottom:50px' + fs(200), .5)], 'click'],
+      [.66, 'twins', q => ({ p: [0, 0, 2.4 + q * .2, .1], mood: 2, sky: PK }), [w('who is funny?', C + 'bottom:50px' + fs(175), .1, 'p')], 'rise']] },
+    { say: 'The A I, of course! Claude, Gemini and Astra all liked the machine jokes far more than people did.', cuts: [
+      [0, 'twins', q => ({ p: [0, 0, 2, 1], mood: 3, sky: GOLD3, shake: 40, flash: .8 }), [w('<b>the AI!</b>', C + 'bottom:40px' + fs(260), .1)], 'boom coin'],
+      [.3, 'trio', q => ({ p: [0, 0, 0, 0], mood: 0, sky: PK }), [w('Claude + Gemini + Astra', C + 'bottom:50px' + fs(118), .2)]]] },
+    { say: 'That is a useful warning. If one machine gives another machine top marks, ask a person too.', cuts: [
+      [0, 'wall', q => ({ p: [48, 2, 1, 0], sky: BL }), [w('top marks?', R + 'top:360px' + fs(140), 1.3)]],
+      [.68, 'podium', q => pd(1.6, .7, -.4, 2.2, 2, GR), [w('ask a person', C + 'top:30px' + fs(170), .1, 'p')], 'boom']] },
+    { say: 'Is the A I getting better? Slowly. Since August twenty twenty-four, it hardly wins more often. But the gap in quality is about a third smaller.', cuts: [
+      [0, 'sand', q => ({ p: [.2 + q * .06, 0, 0, 0], mood: 2, sky: PUR }), [w('getting better?', C + 'top:30px' + fs(150), .2)]],
+      [.32, 'curve', q => ({ p: [2, 1, 1, 0], sky: BL }), [w('wins: flat', L + 'top:70px' + fs(180), 1.2)]],
+      [.68, 'podium', q => pd(1.6, .5 + .5 * ease(q / 1.5), -.6, 1.4, 0, GR), [w('gap: <b>−⅓</b>', C + 'top:20px' + fs(200), .2)], 'coin']] },
+    { say: 'And that strange cartoon? It had a baby stroller in it. The experts picked the machine three times out of four. Once, it even beat the line that had won the real contest!', cuts: [
+      [0, 'read', q => ({ p: [.3, 0, 0, 0], mood: 1, sky: PK }), [w('the strange', R + 'top:40px' + fs(140), .1), w('one', R + 'bottom:50px' + fs(200), .4, 'p')], 'whoosh'],
+      [.33, 'podium', q => ({ ...pd(.4, 1.7, .4, 0, 3, GOLD3), shake: 20 }), [w('AI: <b>3 of 4</b>', C + 'top:20px' + fs(180), .9)], 'coin'],
+      [.64, 'gold', q => ({ p: [.4, 1, 1.4, 1.8], mood: 3, sky: GOLD3, shake: 50, flash: .9 }), [w('beat the', R + 'top:300px' + fs(160), .3), w('winner', R + 'top:500px' + fs(190), .7, 'p')], 'boom coin']] },
+    { say: "So tonight, the humans win. But this is one kind of joke, in one magazine, in one company's study.", cuts: [
+      [0, 'podium', q => ({ ...pd(2.2, .4, 0, .8, 1, GR), shake: 30, flash: .6 }), [w('humans win', C + 'top:20px' + fs(180), .3)], 'boom coin'],
+      [.36, 'judges', q => jd(1, 1, 1.6, BL), [w('one study', C + 'top:30px' + fs(190), 1.2, 'p')]]] },
+    { say: 'If you need a funny line yourself, try this. Ask the A I for ten. Pick one on your own. Then cut it in half.', cuts: [
+      [0, 'face', q => ({ p: [2, 0, 0, 1.6], mood: 0, sky: PUR }), [w('try this', R + 'top:390px' + fs(170), .8, 'p')]],
+      [.42, 'photos', q => ({ p: [0, 0, .6, 0], sky: GR }), [w('ask for 10', C + 'top:20px' + fs(180), .1)], 'click'],
+      [.6, 'photos', q => ({ p: [Math.min(1, q * 1.6), 0, 1.2, 0], sky: GR }), [w('pick 1', C + 'top:20px' + fs(200), .1)], 'click'],
+      [.82, 'mic', q => mc(up(q), 1.8, 1.2, 0), [w('cut it', R + 'top:300px' + fs(170), .05), w('in half', R + 'top:500px' + fs(160), .3, 'p')], 'boom']] },
+    { say: 'Now it is your turn. Write your shortest joke in the comments. We will be the judges.', cuts: [
+      [0, 'mic', q => mc(.1, 0, 2 + q * .2, 0), [w('your turn', C + 'top:40px' + fs(200), .3)]],
+      [.62, 'judges', q => jd(clamp(q * 2), 1, 2.4), [w('we judge', C + 'top:30px' + fs(200), .1, 'p')], 'coin']] },
+    { say: 'And some jobs do suit a machine. CleanAI is our app for iPhone and Android. It groups the similar photos on your phone, marks the best shot, and helps you clear out the rest.', cuts: [
+      [0, 'photos', q => ({ p: [0, 1.9, -.6, 0], sky: ['#23b6ff', '#0a2a8a'], flash: .3 }), [w('<img src="/apps/cleanai/icon.webp" width="230" style="border-radius:52px">', R + 'top:60px;-webkit-text-stroke:0', .4), w('our app', 'right:350px;top:125px' + fs(90), .6, 'p'), w('CleanAI', R + 'bottom:60px' + fs(170), 2.0)], 'coin'],
+      [.48, 'photos', q => ({ p: [0, 0, 1.4, 0], sky: ['#23b6ff', '#0a2a8a'] }), [w('similar photos', C + 'top:20px' + fs(150), .1)], 'click'],
+      [.7, 'photos', q => ({ p: [clamp((q - .4) * .8), 0, 2, 0], sky: ['#23b6ff', '#0a2a8a'] }), [w('keep the best', C + 'top:20px' + fs(150), .1, 'p')], 'whoosh']] },
+    { say: 'You choose what goes. Both links are below, with all of our sources. See you tomorrow.', cuts: [
+      [0, 'phone', q => ({ p: [.6, 0, 0, 0], sky: ['#23b6ff', '#0a2a8a'] }), [w('you choose', R + 'top:300px' + fs(130), .1), w('links below', R + 'top:500px' + fs(125), 1.4, 'p')]],
+      [.7, 'mic', q => mc(up(q), 0, 1.6, 0), [w('see you <b>tomorrow</b>', C + 'top:40px' + fs(150), .1)], 'coin']] },
+  ],
+});
+</script>
