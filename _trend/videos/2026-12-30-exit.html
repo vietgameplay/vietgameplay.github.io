@@ -1,0 +1,78 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-30-exit.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const NIGHT = ['#7a1038', '#12040f'], HOT = ['#ff2f6d', '#3a0630'], CYA = ['#00b7d4', '#0a1f5a'], VIO = ['#8a3dff', '#1a0640'], GOLDY = ['#ffb300', '#8a1a3a'];
+const ex = (d, y = 0, z = 0, s = NIGHT, o = 1) => ({ p: [d, y, z, o], sky: s }), vi = (a, y = 0, z = 0, s = CYA, k = 1, m = 0) => ({ p: [a, y, z, k], sky: s, mood: m }), tu = (z, a, s = HOT, m = 0, y = 0, n = 1) => ({ p: [z, a, n, y], sky: s, mood: m }), fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const way = (n, t, s, sc, o) => [0, sc, q => ({ ...o(q), sky: s, shake: 26, flash: .6 }), [w('way', L + 'top:50px' + fs(150), 0), w('<b>' + n + '</b>', L + 'top:200px' + fs(400), .12), w(t, L + 'bottom:50px' + fs(130), .8, 'p')], 'boom'];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: NIGHT, acc: '#ff3b5c', pop: '#5ff0ff' },
+  music: { bpm: 128, root: 45, minor: true, drop: 10.6, speed: 1.1 },
+  lines: [
+    { say: 'Twenty twenty-six is almost over. The door is open.', cuts: [
+      [0, 'exit', q => ({ ...ex(0, 0, 1.2, NIGHT, 0), shake: 10 }), [w('2026', L + 'top:60px' + fs(230), .2)], 'boom'],
+      [.62, 'exit', q => ({ ...ex(Math.min(.35, q * .25), 0, 1.6, NIGHT, 1), flash: .8, shake: 30 }), [], 'rise']] },
+    { say: 'So what song is playing, when you walk out?', cuts: [
+      [0, 'exit', q => ex(.3 + q * .22, .6, 2 + q * .6, HOT), [w('what', L + 'top:200px' + fs(170), .3), w('song?', L + 'top:400px' + fs(200), .5)], 'whoosh']] },
+    { say: "The trick is, you don't get to choose.", cuts: [
+      [0, 'vinyl', q => ({ ...vi(.1, 0, 1, VIO, 1, 1), shake: 40, flash: .7 }), [w('not your choice', C + 'top:20px' + fs(160), .7, 'r')], 'boom no']] },
+    { before: 1.9, say: 'This is your twenty twenty-six exit song! How to find it. And how to film it.', cuts: [
+      [0, 'tunes', q => ({ ...tu(.6, 1, HOT), flash: 1, shake: 44 }), [w('my 2026', C + 'top:10px' + fs(170), .1), w('<b>exit song</b>', C + 'bottom:20px' + fs(230), .5)], 'rise boom'],
+      [.62, 'film', q => ({ p: [.6, 0, 1, 0], mood: 0, sky: CYA }), [w('find it', L + 'top:40px' + fs(150), .1), w('film it', R + 'top:40px' + fs(150), 1.0, 'p')], 'click']] },
+    { say: 'All over TikTok, people are posting the song that sums up their year. One of these videos has more than three hundred and fifty thousand likes.', cuts: [
+      [0, 'party', q => ({ p: [1, 0, 0, 0], mood: 0, sky: VIO }), [w('one song', C + 'top:30px' + fs(190), 1.6), w('one year', C + 'bottom:40px' + fs(190), 2.4)]],
+      [.52, 'tunes', q => tu(1.2, .7, GOLDY, 3, 1.7), [[0, R + 'top:320px' + fs(230), .3, '', k => '<b>' + Math.min(350, Math.round(Math.max(0, k) * 260)) + 'K</b>'], w('likes', R + 'top:580px' + fs(170), 1.2, 'p')], 'coin']] },
+    { say: 'There are three ways to get yours. We go from brave, to safe.', cuts: [
+      [0, 'locks', q => ({ p: [up(q, .8), up(q, 1.1), up(q, 1.4), 0], sky: HOT }), [w('3 ways', C + 'top:20px' + fs(220), .3)], 'click']] },
+    { say: 'Way one. Let fate decide.', gap: .3, cuts: [way(1, 'fate', NIGHT, 'vinyl', q => vi(.8, -1.2, .6, NIGHT, 1, 1))] },
+    { say: 'Open TikTok. Search for, my twenty twenty-six exit song. The sound on the first video is yours. No swapping. Even if you hate it.', cuts: [
+      [0, 'phone', q => ({ p: [.1, 0, 0, 0], sky: CYA }), [w('search:', R + 'top:200px' + fs(140), .8), w('my 2026', R + 'top:400px' + fs(165), 1.6), w('exit song', R + 'top:600px' + fs(145), 2.4, 'p')], 'click'],
+      [.46, 'vinyl', q => vi(.6, 0, .8, HOT), [w('first one = yours', C + 'top:20px' + fs(140), .6)], 'coin'],
+      [.76, 'face', q => ({ ...fc(1, NIGHT, 2.6), shake: 30 }), [w('no', R + 'top:240px' + fs(220), .05, 'r'), w('swapping', R + 'top:520px' + fs(140), .3)], 'no']] },
+    { say: "Then tap the sound, and add it to your favourites. So you don't lose it.", cuts: [
+      [0, 'phone', q => ({ p: [.5, -.4, 0, 0], sky: VIO, zoom: 1.1 }), [w('tap it', R + 'top:270px' + fs(180), .4), w('save it', R + 'top:510px' + fs(180), 1.5, 'p')], 'click']] },
+    { say: 'Way two. Ask a chatbot.', gap: .3, cuts: [way(2, 'ask AI', CYA, 'face', q => fc(0, CYA, 1.8, 0)).map((x, i) => i === 2 ? (q => ({ p: [2, .3, 0, -1.4], mood: 0, sky: CYA, shake: 26, flash: .6 })) : x)] },
+    { say: 'Tell it three things. Your best day. Your worst day. And what you learned. Then ask for one song, and the reason why.', cuts: [
+      [0, 'face', q => ({ p: [2, .2, 0, 1.6], mood: 0, sky: GOLDY }), [w('best day', R + 'top:190px' + fs(150), 1.2), w('worst day', R + 'top:400px' + fs(150), 2.3), w('lesson', R + 'top:610px' + fs(170), 3.4)], 'click'],
+      [.66, 'read', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: VIO }), [w('1 song + why', C + 'top:30px' + fs(160), .5, 'p')], 'rise']] },
+    { say: 'Check that the song exists, though. Chatbots do make things up.', cuts: [
+      [0, 'vinyl', q => ({ ...vi(.1, 0, .8, NIGHT, 0, 2), shake: 16 }), [w('is it real?', C + 'top:20px' + fs(190), .4)], 'no']] },
+    { say: 'Way three. Pick it yourself.', gap: .3, cuts: [way(3, 'you pick', VIO, 'tunes', q => tu(.6, .5, VIO, 0, -1.5, 1))] },
+    { say: 'Scroll back through your music, all the way to January. Which song did you play too much? There it is.', cuts: [
+      [0, 'sand', q => ({ p: [Math.max(0, .9 - q * .2), 0, 0, 0], mood: 0, sky: CYA }), [w('back to January', C + 'top:20px' + fs(150), 1.2)], 'tick'],
+      [.52, 'tunes', q => tu(1.4, 1, HOT, 0, 0), [w('that one!', C + 'top:10px' + fs(170), 1.9, 'p')], 'coin']] },
+    { say: 'Our favourite is way one, on camera. Your face when the song starts is the whole video.', cuts: [
+      [0, 'film', q => ({ p: [.1, 0, 1, 0], mood: 0, sky: GOLDY }), [w('way <b>1</b>, filmed', C + 'top:30px' + fs(165), .8)], 'click'],
+      [.44, 'face', q => ({ p: [3.2, .4, 0, 0], mood: 1, sky: HOT, shake: 34 }), [w('this face', C + 'bottom:30px' + fs(200), .3)], 'boom']] },
+    { say: 'Now, the walk. You need a door, a phone, and something to lean it on.', cuts: [
+      [0, 'exit', q => ({ ...ex(0, 0, .6, CYA), flash: .7, shake: 24 }), [w('the walk', L + 'top:40px' + fs(170), .3)], 'boom'],
+      [.42, 'film', q => ({ p: [.1, 2.6, 0, 0], mood: 0, sky: VIO }), [w('door', R + 'top:170px' + fs(170), .1), w('phone', R + 'top:380px' + fs(170), .8), w('stand', R + 'top:590px' + fs(170), 1.6, 'p')], 'click']] },
+    { say: 'One. Phone at chest height, behind you. Find a door with light on the other side.', cuts: [
+      [0, 'exit', q => ex(0, 1.7, 0, CYA), [w('<b>1</b>', R + 'top:60px' + fs(330), 0), w('chest high', R + 'top:470px' + fs(125), .9), w('+ light', R + 'top:660px' + fs(160), 2.8, 'p')], 'click']] },
+    { say: "Two. Start close. Walk away, slowly. Don't look back.", cuts: [
+      [0, 'exit', q => ex(Math.min(.7, q * .17), 1.7, 0, VIO), [w('<b>2</b>', R + 'top:60px' + fs(330), 0), w('go slow', R + 'top:470px' + fs(150), 1.2), w("don't turn", R + 'top:670px' + fs(120), 2.4, 'r')], 'click']] },
+    { say: 'Three. Wait for the big beat. Hand up. And you are gone.', gap: .8, cuts: [
+      [0, 'exit', q => ex(.7, 1.4, .4, HOT), [w('<b>3</b>', R + 'top:60px' + fs(330), 0), w('wait…', R + 'top:500px' + fs(180), .7)], 'rise'],
+      [.6, 'exit', q => ({ ...ex(.7 + Math.min(.3, q * .2), 0, 3 + q, HOT), shake: 60, flash: 1 }), [w('hand up!', C + 'bottom:30px' + fs(200), .05, 'p')], 'boom']] },
+    { say: "But here's the catch. The music. Add it inside TikTok, from its own library. A song you paste in yourself can get the video muted. And business accounts have a different, smaller list.", cuts: [
+      [0, 'vinyl', q => ({ ...vi(.1, 0, .8, NIGHT, 0, 1), shake: 44, flash: .7 }), [w('the catch', C + 'top:20px' + fs(190), .3, 'r')], 'boom no'],
+      [.2, 'phone', q => ({ p: [.2, 0, 0, 0], sky: CYA }), [w('use', R + 'top:190px' + fs(150), .3), w('TikTok’s', R + 'top:380px' + fs(170), .6), w('library', R + 'top:590px' + fs(170), 1.2, 'p')], 'click'],
+      [.45, 'face', q => fc(1, NIGHT, 2.4), [w('muted', R + 'top:370px' + fs(210), 1.2, 'r')], 'no'],
+      [.72, 'chest', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: VIO }), [w('business: less', C + 'top:30px' + fs(160), .4)]]] },
+    { say: "Be sensible, too. Not a fire exit with an alarm. Never on a road. And we haven't filmed this one ourselves, so test your light first.", cuts: [
+      [0, 'exit', q => ({ ...ex(.2, 0, .4, NIGHT, 0), shake: 24 }), [w('no alarms', L + 'top:40px' + fs(140), 1.4, 'r'), w('no roads', L + 'bottom:50px' + fs(150), 3.0, 'r')], 'no'],
+      [.56, 'film', q => ({ p: [.1, 0, up(q, 1) > .5 ? 1 : 0, 0], mood: 0, sky: GOLDY }), [w('test your light', C + 'top:30px' + fs(155), 1.3)], 'click']] },
+    { say: 'So go on. Search it now. What was your first result? Put the song in the comments. No cheating.', cuts: [
+      [0, 'phone', q => ({ p: [.2, 0, 0, 0], sky: HOT }), [w('search', R + 'top:270px' + fs(190), .5), w('now', R + 'top:510px' + fs(230), .8, 'p')], 'rise'],
+      [.36, 'tunes', q => tu(.8, .6, VIO), [w('your song?', C + 'top:10px' + fs(160), .5)], 'coin'],
+      [.84, 'face', q => fc(2, NIGHT, 3), [w('no', R + 'top:260px' + fs(200), .05), w('cheating', R + 'top:500px' + fs(140), .15, 'r')], 'no']] },
+    { say: 'And for that last pose, try CamPose, our iPhone app. It puts the outline of a pose on the screen, so a friend can line you up, and shoot. There are seventy poses inside, and it can make a new one from any photo.', cuts: [
+      [0, 'film', q => ({ p: [.9, 2.2, 1, 0], mood: 0, sky: ['#ff5ca8', '#3a0a5e'], acc: '#ffe14d', flash: .3, zoom: .95 }), [icon('campose'), w('our app', R + 'top:150px' + fs(100), .4, 'p'), w('CamPose', R + 'top:450px' + fs(165), 1.0)], 'coin'],
+      [.34, 'phone', q => ({ p: [0, 0, 0, 0], sky: ['#ff5ca8', '#3a0a5e'], acc: '#ffe14d' }), [w('line up', R + 'top:270px' + fs(170), 1.0), w('shoot', R + 'top:500px' + fs(190), 2.8, 'p')], 'click'],
+      [.7, 'photos', q => ({ p: [0, 0, .8, 0], sky: ['#ff5ca8', '#3a0a5e'], acc: '#ffe14d' }), [w('<b>70</b> poses', C + 'top:10px' + fs(180), .1)], 'click']] },
+    { say: "It's on the App Store. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'film', q => ({ p: [.9, 2.2, 1, 0], mood: 0, sky: ['#ff5ca8', '#3a0a5e'], acc: '#ffe14d', zoom: .95 }), [w('App Store', R + 'top:330px' + fs(140), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.7, 'exit', q => ex(.6 + q * .15, 0, 1.6, HOT), [w('bye, <b>2026</b>', C + 'bottom:30px' + fs(190), .1)], 'boom']] },
+  ],
+});
+</script>
