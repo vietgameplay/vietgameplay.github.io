@@ -1,0 +1,84 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-30-raise.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const GRN = ['#2fd08a', '#06413a'], SUN = ['#ffc24a', '#c4461f'], SEA = ['#3aa0ff', '#0c2f7a'], RED = ['#ff4d4d', '#5a0a1c'], LIL = ['#a58bff', '#2d1a6e'];
+const ml = (o, y = 0, z = 1, a = .1, m = 0, s = GRN) => ({ p: [o, y, z, a], mood: m, sky: s }), cl = (n, y = 0, z = 1, s = SEA) => ({ p: [n, y, z, 0], sky: s }), sl = (o, y = 0, z = 1, m = 0, s = GRN) => ({ p: [o, y, z, 0], mood: m, sky: s });
+const fc = (m, s, z = 2, a = 0, y = 1.6) => ({ p: [z, a, 0, y], mood: m, sky: s });
+show({
+  scenes: SCENES, times: TIMES, look: { sky: GRN, acc: '#fff1a8', pop: '#ffe14d' },
+  music: { bpm: 122, root: 50, minor: false, drop: 10, speed: 1.05 },
+  lines: [
+    { say: "There's a raise in this mailbox.", cuts: [
+      [0, 'mail', q => ({ ...ml(.1, -.8, 2.6 + q * .5, .1, 2), shake: 16, flash: .6 }), [], 'rise'],
+      [.55, 'mail', q => ({ ...ml(up(q), 0, 1.6, up(q), 0), shake: 40, flash: .6 }), [w('<b>+3.6%</b>', C + 'top:20px' + fs(300), .1)], 'boom coin']] },
+    { say: "And the first payments land on New Year's Eve.", cuts: [
+      [0, 'calendar', q => ({ ...cl(0, 1.9, 1.4), shake: 14 }), [w('first', R + 'top:240px' + fs(190), .1), w('payments', R + 'top:440px' + fs(135), .3)], 'click'],
+      [.55, 'party', q => ({ p: [.4, 0, 0, 0], mood: 0, sky: LIL }), [w('Dec 31', C + 'bottom:30px' + fs(240), .1, 'p')], 'boom']] },
+    { say: 'But for most people, a slice is already gone.', cuts: [
+      [0, 'slice', q => ({ ...sl(0, 0, 1.4, 0, SUN) }), [], 'rise'],
+      [.5, 'slice', q => ({ ...sl(up(q, .1), 0, 1.4 + q * .3, 1, RED), shake: 50, flash: .8 }), [w('gone?', L + 'top:50px' + fs(220), .2, 'r')], 'boom no']] },
+    { before: 1.9, say: 'Social Security, twenty twenty-seven. How much. Which day. And what gets taken out.', cuts: [
+      [0, 'heap', q => ({ p: [q * .7, 0, 0, 0], sky: GRN, flash: 1, shake: 40 }), [w('Social Security', C + 'top:180px' + fs(180), .1), w('<b>2027</b>', C + 'top:400px' + fs(380), .5)], 'rise boom'],
+      [.42, 'mail', q => ml(1, 1.8, .6, .5), [w('how much', R + 'top:170px' + fs(140), .1), w('which day', R + 'top:390px' + fs(140), .9), w('the catch', R + 'top:610px' + fs(140), 1.8, 'r')], 'click']] },
+    { say: 'Number one. How much?', gap: .3, cuts: [
+      [0, 'gold', q => ({ p: [0, 1, .6, 1.7], mood: 3, sky: SUN, shake: 24, flash: .5 }), [w('<b>1</b>', R + 'top:110px' + fs(420), 0), w('how much?', R + 'top:640px' + fs(145), .6, 'p')], 'boom']] },
+    { say: 'The cost-of-living adjustment is three point six percent. For retired workers, that means about seventy-five dollars more a month, on average.', cuts: [
+      [0, 'mail', q => ml(1, 1.7, 1, .8), [w('<b>3.6%</b>', R + 'top:360px' + fs(250), 1.5)], 'coin'],
+      [.42, 'slice', q => ({ ...sl(0, -.6, 1), }), [w('+$75', L + 'top:50px' + fs(250), 1.1), w('a month', L + 'bottom:60px' + fs(130), 1.8, 'p')], 'coin']] },
+    { say: "It's the biggest raise in four years. Last time, it was two point eight.", cuts: [
+      [0, 'podium', q => ({ p: [.7, .7 + 1.5 * up(q), 0, .4], mood: 0, sky: SEA }), [w('2.8%', L + 'top:110px' + fs(170), 1.6), w('<b>3.6%</b>', R + 'top:40px' + fs(210), .5)], 'rise coin']] },
+    { say: 'Where does that number come from? Prices. Officials compare July, August and September with the same months a year before. Prices rose three point six percent. So the payment does too.', cuts: [
+      [0, 'face', q => fc(2, SUN, 2), [w('why 3.6?', R + 'top:380px' + fs(150), .4)]],
+      [.13, 'snacks', q => ({ p: [0, 0, .6, 0], sky: SEA }), [w('prices', C + 'top:20px' + fs(210), .1)], 'whoosh'],
+      [.24, 'read', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: LIL }), [w('Jul Aug Sep', R + 'top:40px' + fs(130), .6)]],
+      [.62, 'snacks', q => ({ p: [0, 0, 1.2 + q * .2, 0], sky: RED, shake: 14 }), [w('prices <b>+3.6%</b>', C + 'top:10px' + fs(180), .3)], 'click'],
+      [.84, 'mail', q => ml(1, 0, 1.2, .9), [w('payment <b>+3.6%</b>', C + 'top:30px' + fs(150), .1)], 'coin']] },
+    { say: 'Want a rough number for yourself? Take your monthly benefit, before anything is taken out, and multiply it by one point oh three six. Two thousand dollars becomes two thousand and seventy-two.', cuts: [
+      [0, 'phone', q => ({ p: [.3, 0, 0, 0], sky: GRN }), [w('your number', R + 'top:360px' + fs(120), .3)]],
+      [.2, 'phone', q => ({ p: [.6, -.4, 0, 0], sky: LIL, zoom: 1.1 }), [w('benefit', R + 'top:250px' + fs(170), .2), w('× 1.036', R + 'top:480px' + fs(180), 3.2, 'p')], 'click'],
+      [.67, 'gold', q => ({ p: [0, 1, .4, 1.7], mood: 3, sky: SUN }), [w('$2,000', R + 'top:240px' + fs(170), .1), w('<b>$2,072</b>', R + 'top:480px' + fs(210), 1.3)], 'coin']] },
+    { say: 'Number two. Which day? And this time, your birthday decides.', gap: .3, cuts: [
+      [0, 'calendar', q => ({ ...cl(0, 1.9, 1.4, LIL), shake: 24, flash: .5 }), [w('<b>2</b>', R + 'top:60px' + fs(420), 0), w('which day?', R + 'top:620px' + fs(125), .6, 'p')], 'boom'],
+      [.52, 'cake', q => ({ p: [1, 0, 1, 0], mood: 0, sky: LIL }), [w('your birthday', C + 'top:30px' + fs(170), .4)], 'coin']] },
+    { say: 'Born on the first to the tenth? You get paid on Wednesday, January thirteenth.', cuts: [
+      [0, 'calendar', q => cl(up(q, 2), 1.9, 1.4), [w('1–10', R + 'top:170px' + fs(210), .4), w('Jan <b>13</b>', R + 'top:480px' + fs(210), 2.2)], 'click']] },
+    { say: 'The eleventh to the twentieth? January twentieth.', cuts: [
+      [0, 'calendar', q => cl(1 + up(q, 1.3), 1.9, 1.5, GRN), [w('11–20', R + 'top:170px' + fs(200), .1), w('Jan <b>20</b>', R + 'top:480px' + fs(210), 1.6)], 'click']] },
+    { say: 'The twenty-first or later? January twenty-seventh.', cuts: [
+      [0, 'calendar', q => cl(2 + up(q, 1.4), 1.9, 1.6, SUN), [w('21–31', R + 'top:170px' + fs(200), .1), w('Jan <b>27</b>', R + 'top:480px' + fs(210), 1.6)], 'click coin']] },
+    { say: "But two groups don't wait. S S I for January comes on December thirty-first, because New Year's Day is a holiday. So does Social Security for people who started before May, nineteen ninety-seven.", cuts: [
+      [0, 'trio', q => ({ p: [1, 0, 0, 0], mood: 0, sky: SEA }), [w('2 groups', C + 'top:30px' + fs(200), .3)], 'whoosh'],
+      [.14, 'mail', q => ml(up(q, .3), 1.8, .8, .6, 0, LIL), [w('SSI', R + 'top:240px' + fs(270), .1), w('Dec 31', R + 'top:560px' + fs(180), 1.4, 'p')], 'boom'],
+      [.56, 'mail', q => ml(1, 1.8, 1.4, .6, 0, GRN), [w('before', R + 'top:170px' + fs(150), 1.4), w('May 1997', R + 'top:360px' + fs(150), 1.7), w('Dec 31', R + 'top:590px' + fs(170), 2.4, 'p')], 'click']] },
+    { say: "So if you live on S S I, don't panic in January. Nothing comes that month, because you already have it. The next one is February first.", cuts: [
+      [0, 'snow', q => ({ p: [1.7, .6, 1, 0], mood: 1, sky: SEA }), [w('January', R + 'top:270px' + fs(160), 1.2), w('$0 SSI', R + 'top:480px' + fs(190), 2.6, 'r')], 'no'],
+      [.66, 'face', q => fc(0, GRN, 2, .6), [w('next one', R + 'top:270px' + fs(150), .1), w('<b>Feb 1</b>', R + 'top:460px' + fs(230), .7)], 'coin']] },
+    { say: 'Number three. The slice.', gap: .3, cuts: [
+      [0, 'slice', q => ({ ...sl(up(q, .5), -.9, 1, 1, RED), shake: 30, flash: .6 }), [w('<b>3</b>', L + 'top:30px' + fs(330), 0), w('the slice', L + 'bottom:50px' + fs(160), .7, 'r')], 'boom']] },
+    { say: "It's Medicare. The standard price for Part B goes up to two hundred nine dollars and forty cents a month. That's six fifty more than this year. And for many people, it comes straight out of the payment.", cuts: [
+      [0, 'slice', q => ({ ...sl(1, 0, 2 + q * .1, 2, RED) }), [w('Medicare Part B', C + 'top:20px' + fs(160), .4)], 'whoosh'],
+      [.3, 'face', q => fc(1, SUN, 2.2), [w('$209.40', R + 'top:280px' + fs(180), .8), w('+$6.50', R + 'top:520px' + fs(180), 3.2, 'r')], 'click'],
+      [.72, 'chest', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: LIL }), [w('taken out first', C + 'top:30px' + fs(150), .9)]]] },
+    { say: 'So do the sum. Seventy-five, minus six fifty. That leaves sixty-eight dollars fifty. Still a raise. Just a smaller one.', cuts: [
+      [0, 'slice', q => ({ ...sl(up(q, 2), -.5, 1, 2, GRN) }), [w('$75', L + 'top:40px' + fs(220), .8), w('− $6.50', L + 'bottom:50px' + fs(170), 1.9, 'r')], 'tick'],
+      [.46, 'gold', q => ({ p: [0, 1, .4, 1.7], mood: 0, sky: GRN }), [w('<b>$68.50</b>', R + 'top:360px' + fs(200), .5)], 'coin']] },
+    { say: "That's an average. Your exact number is in your letter. One page, with the new amount, the dates, and what is taken out. It's online too, in your my Social Security account.", cuts: [
+      [0, 'mail', q => ml(1, 0, 2.4 + q * .1, .6), [w('your letter', C + 'top:30px' + fs(180), 1.4)], 'click'],
+      [.64, 'phone', q => ({ p: [.2, 0, 0, 0], sky: SEA }), [w('or online', R + 'top:360px' + fs(160), .2, 'p')], 'whoosh']] },
+    { say: 'One warning. The raise is automatic. You never have to sign up, or pay, to get it. If a caller says you do, hang up.', cuts: [
+      [0, 'face', q => ({ ...fc(1, RED, 2.6), shake: 34, flash: .6 }), [w('warning', R + 'top:380px' + fs(160), .1, 'r')], 'boom no'],
+      [.18, 'locks', q => ({ p: [1, 1, 1, 0], sky: GRN }), [w('automatic', C + 'top:30px' + fs(200), .3)], 'click'],
+      [.7, 'thief', q => ({ p: [.1, 1.7, 1, 0], mood: 2, sky: RED, acc: '#ffb02e' }), [w('hang', R + 'top:220px' + fs(230), .7), w('up!', R + 'top:470px' + fs(230), .9, 'r')], 'no']] },
+    { say: 'What got more expensive where you live? Rent, food, or medicine? Tell us in the comments.', cuts: [
+      [0, 'judges', q => ({ p: [0, 0, 0, 2.2], sky: LIL }), [w('rent, food', C + 'top:30px' + fs(160), 1.6), w('or medicine?', C + 'bottom:40px' + fs(160), 2.5, 'p')], 'rise']] },
+    { say: "And since your birthday picks your payday, here's one for the birthday itself. Candle, Happy Birthday, is our iPhone app. A candle that flickers on your screen. Blow into the microphone, and it goes out.", cuts: [
+      [0, 'cake', q => ({ p: [1, 1.8, .4, 0], mood: 0, sky: ['#ff8a5c', '#5a1440'], acc: '#ffd166' }), [], 'whoosh'],
+      [.33, 'desk', q => ({ p: [1, 4, 1, 0], sky: ['#ff8a5c', '#5a1440'], acc: '#ffd166', flash: .3 }), [icon('candle'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Candle', R + 'top:410px' + fs(190), .4), w('Happy Birthday', R + 'top:630px' + fs(84), .9)], 'coin'],
+      [.72, 'desk', q => ({ p: [1 - up(q, 2, .4), 2, 1.6, 0], sky: ['#ff8a5c', '#5a1440'], acc: '#ffd166' }), [w('blow it out', C + 'bottom:20px' + fs(170), .6)], 'click']] },
+    { say: "It's on the App Store. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'desk', q => ({ p: [1, 4, 1, 0], sky: ['#ff8a5c', '#5a1440'], acc: '#ffd166' }), [w('App Store', R + 'top:330px' + fs(140), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.7, 'mail', q => ml(1, 0, 1.4, 1), [w('see you <b>tomorrow</b>', C + 'top:30px' + fs(145), .1)]]] },
+  ],
+});
+</script>
