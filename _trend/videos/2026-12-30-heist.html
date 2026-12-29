@@ -1,0 +1,81 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-30-heist.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const STEEL = ['#1d5f9e', '#071326'], AMB = ['#ff9d2e', '#5a1a10'], ALARM = ['#ff2b3d', '#3a0614'], ICE = ['#59c8ff', '#0d3a7a'], MOSS = ['#1fa58a', '#07302e'];
+const va = (o, c = 0, y = 0, z = 0, s = STEEL) => ({ p: [o, y, z, c], sky: s }), tf = (a, y = 0, z = 1, s = STEEL) => ({ p: [a, y, z, 0], mood: 2, sky: s }), bd = (c, y = 0, z = 1, s = ICE) => ({ p: [c, y, z, 0], sky: s }), rc = (b, y = 0, z = 0, s = STEEL) => ({ p: [b, y, z, 0], sky: s }), fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const ask = (n, t, s, sz = 140) => [0, 'vault', q => ({ ...va(0, 0, 1.9, 1.2, s), shake: 26, flash: .5 }), [w('question', R + 'top:110px' + fs(130), 0), w('<b>' + n + '</b>', R + 'top:240px' + fs(330), .12), w(t, R + 'top:640px' + fs(sz), .8, 'p')], 'boom'];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: STEEL, acc: '#ffb02e', pop: '#ffb02e' },
+  music: { bpm: 142, root: 43, minor: true, drop: 11, speed: 1.08 },
+  lines: [
+    { say: 'Christmas Eve. Somebody gets into a room at Google.', cuts: [
+      [0, 'thief', q => ({ ...tf(.1, 0, 2.6 + q * .3), shake: 12, flash: .5 }), [w('Dec 24', L + 'top:50px' + fs(190), .1)], 'boom'],
+      [.45, 'vault', q => va(Math.min(.25, q * .2), 0, 0, 1.6 + q * .4), [], 'rise tick']] },
+    { say: 'And leaves with code from two of its A I models.', cuts: [
+      [0, 'vault', q => ({ ...va(up(q), up(q, .5, 1.2), 0, 1.4), shake: 50, flash: .9 }), [w('<b>2</b> AI models', C + 'bottom:20px' + fs(180), 1.3)], 'boom coin']] },
+    { say: "But the strangest part is what Google didn't say.", cuts: [
+      [0, 'face', q => ({ ...fc(1, ALARM, 2.4), shake: 30, flash: .5 }), [w('one thing', R + 'top:270px' + fs(145), .5), w('missing', R + 'top:470px' + fs(180), .9, 'r')], 'boom no']] },
+    { before: 1.9, say: 'The Gemini break-in. What was taken. How. And should you worry?', cuts: [
+      [0, 'vault', q => ({ ...va(1, 1, 0, .2 + q * .2, AMB), flash: 1, shake: 44 }), [w('the Gemini', C + 'top:10px' + fs(170), .1), w('break-in', C + 'bottom:10px' + fs(230), .4, 'r')], 'rise boom'],
+      [.3, 'badge', q => bd(1, 1.7, 1, ICE), [w('what?', R + 'top:150px' + fs(180), .1), w('how?', R + 'top:380px' + fs(190), 1.0), w('worry?', R + 'top:620px' + fs(180), 1.8, 'p')], 'click']] },
+    { say: "First, this isn't a rumour. Google said it itself, on December twenty-ninth. On its own blog, and in a filing to the American market regulator.", cuts: [
+      [0, 'face', q => fc(0, MOSS, 2), [w('not a', R + 'top:250px' + fs(180), .7), w('rumour', R + 'top:460px' + fs(180), 1.0, 'p')], 'click'],
+      [.42, 'read', q => ({ p: [.1, 0, 0, 0], mood: 0, sky: STEEL }), [w('Google blog', C + 'top:20px' + fs(150), .8), w('+ SEC filing', C + 'bottom:30px' + fs(150), 1.9, 'p')]]] },
+    { say: 'Question one. What was taken?', gap: .3, cuts: [ask(1, 'what?', STEEL, 190)] },
+    { say: 'Copies of code, from versions of two models. Gemini Four Hydrogen. And Gemini Four Carbon.', cuts: [
+      [0, 'vault', q => va(1, up(q, .4, 1.2), 0, .8), [w('code', C + 'top:0px' + fs(170), .2)], 'whoosh'],
+      [.48, 'worlds', q => ({ p: [Math.min(2, .6 + q * 1.2), 0, 1, 0], sky: ICE }), [w('Hydrogen', L + 'top:30px' + fs(150), .2), w('Carbon', R + 'bottom:40px' + fs(170), 1.6, 'p')], 'coin']] },
+    { say: 'Both are already out, and anybody can use them. But when Carbon came out, Google called it its strongest model. And one thing it is said to be good at, is cybersecurity.', cuts: [
+      [0, 'phone', q => ({ p: [.4, 0, 0, 0], sky: MOSS }), [w('already', R + 'top:290px' + fs(170), .3), w('public', R + 'top:500px' + fs(190), .6, 'p')], 'click'],
+      [.38, 'podium', q => ({ p: [.7, .7 + 1.4 * up(q), 0, .4], mood: 0, sky: STEEL }), [w('Carbon', R + 'top:20px' + fs(170), .1), w('“strongest”', C + 'bottom:20px' + fs(150), 2.2, 'p')], 'rise'],
+      [.78, 'locks', q => ({ p: [1, .5, 0, 0], sky: AMB, shake: 20 }), [w('cybersecurity', C + 'top:20px' + fs(180), .5)], 'boom']] },
+    { say: 'Question two. How?', gap: .3, cuts: [ask(2, 'how?', ICE, 200)] },
+    { say: "Through a weak spot that involved one employee's login. It opened a test room in the cloud, which stood apart from everything else.", cuts: [
+      [0, 'badge', q => ({ ...bd(up(q, 1.6), 0, 2, ICE), shake: 10 }), [w('one login', C + 'bottom:30px' + fs(200), 1.4, 'r')], 'click'],
+      [.5, 'fort', q => ({ p: [0, 0, .8, 0], sky: STEEL }), [w('test room', C + 'top:20px' + fs(190), .3)], 'whoosh']] },
+    { say: 'It happened on the twenty-fourth, and the twenty-fifth. Then the security team shut the door.', cuts: [
+      [0, 'snow', q => ({ p: [1.7, .8, 1, 0], mood: 0, sky: ICE }), [w('Dec 24', R + 'top:240px' + fs(180), .3), w('+ 25', R + 'top:460px' + fs(220), 1.4)], 'tick'],
+      [.55, 'vault', q => ({ ...va(1 - up(q, .4, .5), 0, 0, 1.4), shake: q > .8 ? 0 : 20 }), [w('shut', C + 'bottom:20px' + fs(230), .9, 'p')], 'rise']] },
+    { say: 'Question three. Is your stuff safe?', gap: .3, cuts: [ask(3, 'your data?', MOSS, 125)] },
+    { say: 'Google says there is no sign that anyone touched customer data, user data, or training data. No sign of an insider. And no sign that its other models were opened, including the new ones.', cuts: [
+      [0, 'wall', q => ({ p: [Math.min(48, q * 14), 0, .4, 0], sky: MOSS }), [w('your data: no sign', C + 'bottom:20px' + fs(140), 1.4, 'p')], 'click'],
+      [.46, 'xray', q => ({ p: [up(q), 0, .4, 0], sky: STEEL }), [w('insider: no sign', C + 'top:20px' + fs(145), .2)], 'click'],
+      [.62, 'vault', q => va(1, 0, 0, 1.8 + q * .15, ICE), [w('other models:', C + 'top:0px' + fs(130), .2), w('no sign', C + 'bottom:10px' + fs(180), 1.2, 'p')], 'click']] },
+    { say: 'Nothing in the statement asks you to change a password.', cuts: [
+      [0, 'face', q => fc(0, MOSS, 2.2, .5), [w('breathe', R + 'top:370px' + fs(180), .4, 'p')], 'coin']] },
+    { say: 'Now, question four. The big one.', gap: .3, cuts: [
+      [0, 'vault', q => ({ ...va(0, 0, 1.9, 1.6 + q * .3, ALARM), shake: 46, flash: .8 }), [w('question', R + 'top:110px' + fs(130), 0), w('<b>4</b>', R + 'top:240px' + fs(400), .12), w('big one', R + 'top:700px' + fs(160), 1.0, 'r')], 'boom rise']] },
+    { say: 'An A I model has two parts. The code is the recipe. The weights are the trained brain. The recipe is useful. But the brain is what costs a fortune to make.', cuts: [
+      [0, 'recipe', q => rc(0, 0, .4), [w('2 parts', C + 'top:10px' + fs(190), .5)], 'whoosh'],
+      [.2, 'recipe', q => rc(0, -.8, 2.6, ICE), [w('code', R + 'top:270px' + fs(210), .1), w('= recipe', R + 'top:530px' + fs(155), .7, 'p')], 'click'],
+      [.38, 'recipe', q => ({ ...rc(1, .8, 2.6, AMB), acc: '#ff5cc8' }), [w('weights', L + 'top:270px' + fs(170), .1), w('= brain', L + 'top:500px' + fs(170), .9, 'p')], 'coin'],
+      [.72, 'heap', q => ({ p: [q * .6, 0, 0, 0], sky: AMB }), [w('a fortune', C + 'top:300px' + fs(230), .8)], 'coin']] },
+    { say: "So, did they get the brain? Google's statement says, code. It doesn't mention weights. The news site CyberScoop asked for more details. It got no reply.", cuts: [
+      [0, 'recipe', q => ({ ...rc(1, .8, 2.6 + q * .3, ALARM), acc: '#ff5cc8' }), [w('stolen', L + 'top:270px' + fs(190), .3), w('or not?', L + 'top:510px' + fs(170), .6, 'r')], 'rise'],
+      [.2, 'recipe', q => rc(0, 0, .6, STEEL), [w('code ✓', L + 'top:30px' + fs(160), .8), w('weights ?', R + 'top:30px' + fs(150), 2.0, 'r')], 'click'],
+      [.62, 'mic', q => ({ p: [.1, 1.7, 1, 0], mood: 2, sky: ICE }), [w('any', R + 'top:240px' + fs(180), .5), w('details?', R + 'top:440px' + fs(160), .7), w('no reply', R + 'top:660px' + fs(150), 2.4, 'r')], 'no']] },
+    { say: 'And why steal a copy? One security expert says it gives attackers a private place to practise. They can try trick after trick, with nobody watching. Then use the best one on the real thing.', cuts: [
+      [0, 'thief', q => tf(.8, 1.8, 1, AMB), [w('but', R + 'top:270px' + fs(190), .1), w('why?', R + 'top:490px' + fs(220), .3, 'p')], 'boom'],
+      [.32, 'xray', q => ({ p: [.2 + .8 * up(q), 0, 1, 0], sky: STEEL }), [w('practise in secret', C + 'top:20px' + fs(140), .3)], 'whoosh'],
+      [.78, 'fort', q => ({ p: [0, 0, 2 + q * .6, 0], sky: ALARM, shake: 24 }), [w('then the real one', C + 'top:20px' + fs(140), .2, 'r')], 'boom']] },
+    { say: "Google isn't alone. Days earlier, the French company Mistral told customers about a security problem of its own.", cuts: [
+      [0, 'twins', q => ({ p: [0, 0, 1, .1], mood: 1, sky: ICE }), [w('not alone', C + 'top:10px' + fs(180), .3)]],
+      [.3, 'face', q => fc(1, AMB, 2), [w('Mistral', R + 'top:300px' + fs(160), .8), w('too', R + 'top:530px' + fs(200), 1.4, 'p')], 'click']] },
+    { say: 'So here is the scoreboard. Code, taken. Your data, no sign. The brain, not said. And the thief? Nobody knows yet.', cuts: [
+      [0, 'thief', q => tf(.2, 1.8, .8, STEEL), [w('code: taken', R + 'top:100px' + fs(120), 1.6, 'r'), w('your data: ok?', R + 'top:300px' + fs(100), 2.8), w('brain: ?', R + 'top:480px' + fs(150), 4.4), w('thief: ?', R + 'top:700px' + fs(160), 5.6, 'p')], 'click']] },
+    { say: 'One thing to copy from this story. It began with a login. So turn on two-step sign-in for your own e-mail, today. It only takes a few minutes.', cuts: [
+      [0, 'badge', q => bd(0, 1.7, 1.2, MOSS), [w('it began', R + 'top:270px' + fs(155), 1.8), w('with a login', R + 'top:470px' + fs(115), 2.2, 'p')]],
+      [.42, 'locks', q => ({ p: [up(q, .6) < .5 ? 1 : 0, up(q, 1) < .5 ? 1 : 0, 0, 0], sky: MOSS, shake: 14 }), [w('2-step sign-in', C + 'top:20px' + fs(170), .3)], 'click click']] },
+    { say: 'If you ran Google, would you have told the world, or kept quiet? Tell us in the comments.', cuts: [
+      [0, 'judges', q => ({ p: [up(q, .6), 0, 1, 1.6], sky: ICE }), [w('tell?', L + 'top:20px' + fs(190), 1.2), w('or hide?', R + 'top:20px' + fs(170), 2.2, 'r')], 'rise']] },
+    { say: "Now, an honest ad. A V P N would not have stopped this one. But if you want one for your phone, Fastest V P N is our Android app. Pick a country, and connect. More than a hundred servers, and no time limit.", cuts: [
+      [0, 'face', q => ({ p: [2, .3, 0, 0], mood: 0, sky: ['#7a5cff', '#1c0f5a'], acc: '#5ff0ff' }), [w('honest ad', C + 'bottom:30px' + fs(190), .3, 'p')], 'whoosh'],
+      [.36, 'worlds', q => ({ p: [1, -2, 2.8, 0], sky: ['#7a5cff', '#1c0f5a'], acc: '#5ff0ff', flash: .3 }), [icon('fastest-vpn'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Fastest', R + 'top:420px' + fs(180), .9), w('VPN', R + 'top:630px' + fs(220), 1.2)], 'coin'],
+      [.66, 'worlds', q => ({ p: [3, 0, 1, 0], sky: ['#7a5cff', '#1c0f5a'], acc: '#5ff0ff' }), [w('pick a country', C + 'top:20px' + fs(150), .1), w('<b>100+</b> servers', C + 'bottom:20px' + fs(160), 1.9)], 'click']] },
+    { say: "It's on Google Play. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'worlds', q => ({ p: [1, -2, 2.8, 0], sky: ['#7a5cff', '#1c0f5a'], acc: '#5ff0ff' }), [w('Google Play', R + 'top:330px' + fs(120), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.7, 'vault', q => va(1 - up(q, .2, .8), 0, 0, 1.4, STEEL), [w('see you <b>tomorrow</b>', C + 'bottom:20px' + fs(145), .1)], 'click']] },
+  ],
+});
+</script>

@@ -1,0 +1,78 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-30-psdata.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const PUR = ['#7a4dff', '#1a0a4a'], LIME = ['#8fd400', '#0f4a2a'], MAG = ['#ff3da8', '#4a0a4a'], TEA = ['#19c8c8', '#0a3050'], RED = ['#ff3b3b', '#4a0a1a'], ORA = ['#ff8a2b', '#6a1a3a'];
+const pd = (c, y = 0, z = 1, s = PUR) => ({ p: [c, y, z, 0], sky: s }), fu = (n, y = 0, z = 0, s = PUR, m = 0, a = .2) => ({ p: [n, y, z, a], sky: s, mood: m }), sw = (n, y = 0, z = 1, s = TEA) => ({ p: [n, y, z, 0], sky: s }), fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const swi = (n, a, b, s, sz = 140) => [w('switch <b>' + n + '</b>', R + 'top:100px' + fs(140), 0), w(a, R + 'top:380px' + fs(sz), .9), w(b, R + 'top:620px' + fs(200), 1.8, 'p')];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: PUR, acc: '#c6ff3d', pop: '#c6ff3d' },
+  music: { bpm: 126, root: 52, minor: true, drop: 12.4, speed: 1.06 },
+  lines: [
+    { say: 'Every game. Every trophy. Every friend you play with.', cuts: [
+      [0, 'pad', q => ({ ...pd(0, 0, 2.2), flash: .6, shake: 14 }), [w('every game', C + 'bottom:20px' + fs(190), .05)], 'click'],
+      [.27, 'pad', q => ({ ...pd(.6, 0, 2.6, MAG), shake: 14 }), [w('every trophy', C + 'bottom:20px' + fs(170), .05)], 'click'],
+      [.55, 'twins', q => ({ p: [-.3, 0, 1.6, .5], mood: 0, sky: TEA }), [w('every friend', C + 'bottom:20px' + fs(170), .05)], 'click']] },
+    { say: "PlayStation keeps a record of it. And its rules now say, your information can train A I.", cuts: [
+      [0, 'pad', q => pd(up(q), 0, 1.2 + q * .3), [w('it’s all saved', C + 'bottom:20px' + fs(165), .5)], 'rise'],
+      [.44, 'funnel', q => ({ ...fu(1, 0, .8 + q * .3, MAG, 3, .6), shake: 44, flash: .9 }), [w('train', L + 'top:200px' + fs(200), 1.2), w('<b>AI?</b>', R + 'top:200px' + fs(260), 1.5)], 'boom coin']] },
+    { say: 'And players were told three months late.', cuts: [
+      [0, 'mail', q => ({ p: [up(q, .3), 2.7, 1, .1], mood: 1, sky: RED, shake: 30 }), [w('3 months', R + 'top:270px' + fs(155), .6), w('late', R + 'top:480px' + fs(260), 1.1, 'r')], 'no']] },
+    { before: 1.9, say: "So, what do the rules say? What don't they say? And which four switches do you have?", cuts: [
+      [0, 'funnel', q => ({ ...fu(1, 0, .4 + q * .2, PUR, 1, 1), flash: 1, shake: 44 }), [w('trained', L + 'top:120px' + fs(150), .1), w('on <b>you?</b>', R + 'top:120px' + fs(150), .5)], 'rise boom'],
+      [.6, 'switches', q => sw(Math.min(4, q * 2.4), 0, 1.4), [w('4', L + 'top:230px' + fs(420), .1), w('switches', C + 'bottom:10px' + fs(170), .5, 'p')], 'click']] },
+    { say: "Here's the timeline. September twenty-ninth. The new privacy policy starts. Late December. The e-mail arrives. And it says, no action is needed from you.", cuts: [
+      [0, 'sand', q => ({ p: [.1 + q * .2, 0, 0, 0], mood: 0, sky: ORA }), [w('Sep 29', C + 'top:10px' + fs(210), 1.2)], 'tick'],
+      [.42, 'mail', q => ({ p: [up(q, 1), 2.7, 1, .1], mood: 2, sky: PUR }), [w('late', R + 'top:230px' + fs(200), .1), w('December', R + 'top:460px' + fs(150), .3)], 'whoosh'],
+      [.7, 'face', q => fc(2, TEA, 2.2), [w('no action', R + 'top:290px' + fs(150), .7), w('needed?', R + 'top:490px' + fs(180), 1.1, 'p')]]] },
+    { say: 'So what does the policy say? That Sony may use personal information to develop new technologies. And it gives an example. Training A I models.', cuts: [
+      [0, 'read', q => ({ p: [.1, 0, 0, 0], mood: 0, sky: LIME, acc: '#fff06a' }), [w('it says', C + 'top:20px' + fs(200), .5)], 'click'],
+      [.3, 'chest', q => ({ p: [.3, 0, 0, 0], mood: 0, sky: PUR }), [w('new technology', C + 'top:20px' + fs(150), 1.8)]],
+      [.72, 'funnel', q => fu(1, 2.4, 1, MAG, 3, .3), [w('training', R + 'top:270px' + fs(155), .5), w('<b>AI</b>', R + 'top:460px' + fs(330), .9)], 'boom']] },
+    { say: "That's new. The older American version didn't mention A I in that part, says Inven Global, which compared the two.", cuts: [
+      [0, 'twins', q => ({ p: [.1, 0, .8, .1], mood: 2, sky: ORA }), [w('old', L + 'top:40px' + fs(200), 1.0), w('new', R + 'top:40px' + fs(200), 1.8, 'p')], 'whoosh'],
+      [.55, 'read', q => ({ p: [-.3, 0, 0, 0], mood: 2, sky: TEA }), [w('AI: not there', C + 'top:20px' + fs(155), .2)]]] },
+    { say: "Now, what it doesn't say. Which information. Which A I. And what it's all for.", cuts: [
+      [0, 'face', q => ({ ...fc(2, RED, 2.2), shake: 24, flash: .5 }), [w('not said', R + 'top:380px' + fs(165), .6, 'r')], 'boom no'],
+      [.34, 'pad', q => ({ ...pd(1, 1.9, 1, PUR) }), [w('which info?', R + 'top:170px' + fs(120), .1), w('which AI?', R + 'top:390px' + fs(145), .8), w('what for?', R + 'top:620px' + fs(145), 1.7)], 'click']] },
+    { say: "And here's the important bit. This is permission. It is not proof. Nobody has shown that your account has trained anything.", cuts: [
+      [0, 'locks', q => ({ p: [1, up(q, .4), 0, 0], sky: LIME, acc: '#fff06a' }), [w('permission', C + 'top:10px' + fs(200), 1.3)], 'click'],
+      [.42, 'face', q => ({ ...fc(0, TEA, 2), shake: 20 }), [w('not', R + 'top:270px' + fs(220), .1), w('proof', R + 'top:500px' + fs(210), .4, 'p')], 'boom'],
+      [.62, 'funnel', q => fu(Math.max(.02, 1 - q), 0, .6, TEA, 0, .1), [w('no evidence yet', C + 'bottom:10px' + fs(150), .7)]]] },
+    { say: 'Can you say no? The Verge looked, and found no clear way to opt out. It has asked Sony.', cuts: [
+      [0, 'face', q => ({ p: [3, .8, 0, 0], mood: 1, sky: MAG, shake: 24 }), [w('say no?', C + 'bottom:20px' + fs(210), .2)], 'rise'],
+      [.22, 'switches', q => sw(0, 2.5, 1, RED), [w('opt out', R + 'top:270px' + fs(170), 1.4), w('missing', R + 'top:490px' + fs(180), 1.8, 'r')], 'no']] },
+    { say: "But you do have four switches. None of them says A I. They just leave less to collect.", cuts: [
+      [0, 'switches', q => sw(Math.min(4, q * 2), 2.5, 1.2, TEA), [w('<b>4</b>', R + 'top:60px' + fs(440), .3), w('switches', R + 'top:640px' + fs(160), .7)], 'click click'],
+      [.45, 'pad', q => pd(Math.max(.02, 1 - q * .5), 0, 1.4, PUR), [w('less to collect', C + 'bottom:20px' + fs(155), 1.6, 'p')], 'whoosh']] },
+    { say: 'Switch one. Device data. On a PS five, you can choose Limited, instead of Full.', cuts: [
+      [0, 'switches', q => ({ ...sw(up(q, 1.4), 2.5, 1.2, TEA), shake: 18, flash: .3 }), swi(1, 'device data', 'limited', TEA, 115), 'boom click']] },
+    { say: 'Switch two. Personalised ads. Off.', cuts: [
+      [0, 'switches', q => ({ ...sw(1 + up(q, 1.6), 2.5, 1.2, MAG), shake: 18, flash: .3 }), swi(2, 'personal ads', 'off', MAG, 108), 'boom click']] },
+    { say: 'Switch three. Product tips, made just for you. Off.', cuts: [
+      [0, 'switches', q => ({ ...sw(2 + up(q, 1.8), 2.5, 1.2, ORA), shake: 18, flash: .3 }), swi(3, 'product tips', 'off', ORA, 112), 'boom click']] },
+    { say: 'And switch four is a question. You can ask Sony what it knows about you. And in some cases, ask it to delete it.', cuts: [
+      [0, 'switches', q => ({ ...sw(3 + up(q, 1.8), 2.5, 1.2, LIME), acc: '#fff06a', shake: 18, flash: .3 }), [w('switch <b>4</b>', R + 'top:100px' + fs(140), 0), w('just ask', R + 'top:440px' + fs(170), .9, 'p')], 'boom click'],
+      [.36, 'mic', q => ({ p: [.8, 1.7, 1, 0], mood: 0, sky: TEA }), [w('what do', R + 'top:170px' + fs(150), .3), w('you know?', R + 'top:360px' + fs(140), .6), w('delete it', R + 'top:620px' + fs(150), 2.6, 'p')]]] },
+    { say: 'The first three are under Privacy. In the console settings, in the PlayStation app, or on the website.', cuts: [
+      [0, 'phone', q => ({ p: [.3, 0, 0, 0], sky: PUR }), [w('Privacy', R + 'top:120px' + fs(190), .6), w('console', R + 'top:350px' + fs(150), 1.7), w('app', R + 'top:530px' + fs(150), 2.8), w('website', R + 'top:710px' + fs(150), 3.7)], 'click']] },
+    { say: 'In Britain, the policy also gives you a right to object, in some cases. That is a request. Not a promise.', cuts: [
+      [0, 'judges', q => ({ p: [up(q, .5), 0, 0, 2], sky: ORA }), [w('right to object', C + 'top:10px' + fs(150), 1.2)], 'click'],
+      [.62, 'face', q => fc(2, PUR, 2), [w('request', R + 'top:280px' + fs(180), .2), w('≠ promise', R + 'top:500px' + fs(145), .9, 'p')]]] },
+    { say: "Got children on that console? Do their accounts too. Nothing in the A I line says they're left out.", cuts: [
+      [0, 'trio', q => ({ p: [1.4, 0, 0, 0], mood: 1, sky: TEA }), [w('kids too', C + 'top:10px' + fs(200), .8, 'p')], 'rise']] },
+    { say: "So, should you panic? No. Should you spend two minutes on this? Yes.", cuts: [
+      [0, 'face', q => fc(1, RED, 2.2), [w('panic?', R + 'top:260px' + fs(190), .7), w('no', R + 'top:490px' + fs(240), 1.7, 'r')], 'no'],
+      [.46, 'switches', q => sw(4, 2.5, 1.4, LIME), [w('2 minutes', R + 'top:270px' + fs(135), .8), w('yes', R + 'top:470px' + fs(260), 1.9, 'p')], 'coin']] },
+    { say: 'Would you let an A I learn from the way you play? Tell us, yes or no, in the comments.', cuts: [
+      [0, 'funnel', q => fu(1, 0, 1, MAG, 0, .8), [w('yes', L + 'top:260px' + fs(230), 2.0), w('no', R + 'top:260px' + fs(260), 2.5, 'r')], 'rise']] },
+    { say: 'And if you play on your phone, here is something simpler. Keyboard Mapper, our Android app, gives touch games real keys. Put a key on the screen once. Press it, and it taps, holds, or swipes, right there.', cuts: [
+      [0, 'keys', q => ({ p: [0, 0, 0, 0], sky: ['#2f7bff', '#0a1450'], acc: '#ffd23f', zoom: 1.3 }), [], 'whoosh'],
+      [.27, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: ['#2f7bff', '#0a1450'], acc: '#ffd23f', zoom: 1.15, flash: .3 }), [icon('keyboard-mapper'), w('our app', R + 'top:150px' + fs(100), .2, 'p'), w('Keyboard', R + 'top:420px' + fs(160), .3), w('Mapper', R + 'top:600px' + fs(160), .5)], 'coin'],
+      [.56, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: ['#2f7bff', '#0a1450'], acc: '#ffd23f', zoom: 1.2 }), [w('tap', R + 'top:210px' + fs(170), 2.4), w('hold', R + 'top:410px' + fs(170), 2.9), w('swipe', R + 'top:610px' + fs(170), 3.4, 'p')], 'click']] },
+    { say: "It's on Google Play. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: ['#2f7bff', '#0a1450'], acc: '#ffd23f', zoom: 1.15 }), [w('Google Play', R + 'top:330px' + fs(120), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.7, 'pad', q => pd(1, 0, 1.4, PUR), [w('see you <b>tomorrow</b>', C + 'bottom:20px' + fs(145), .1)]]] },
+  ],
+});
+</script>
