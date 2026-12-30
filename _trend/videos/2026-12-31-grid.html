@@ -1,0 +1,76 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-31-grid.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const NIG = ['#22307a', '#05060f'], BLU = ['#2b5bff', '#0a1030'], AMB = ['#ff9a2b', '#4a1a20'], RED = ['#ff3b3b', '#2a0510'], TEA = ['#12b8b0', '#06283a'], GRN = ['#35c46a', '#063a2a'], ICE = ['#6fb8ff', '#1a3a7a'], VIO = ['#6a4dff', '#120a3a'];
+const li = (on, y = 0, z = 0, s = NIG, m = 0, a = .2) => ({ p: [on, y, z, a], sky: s, mood: m }), pl = (st, y = 0, z = 0, s = AMB) => ({ p: [st, y, z, 0], sky: s }), bu = (on, y = 0, z = 0, s = BLU, m = 0, a = .3) => ({ p: [on, y, z, a], sky: s, mood: m }), fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const flick = q => q < .25 || (q > .4 && q < .55) || (q > .9 && q < 1) ? 1 : 0;
+show({
+  scenes: SCENES, times: TIMES, look: { sky: NIG, acc: '#ffd23f', pop: '#ffd23f' },
+  music: { bpm: 116, root: 45, minor: true, drop: 11.6, speed: 1.06 },
+  lines: [
+    { say: 'Three words. Half a million searches in one day.', cuts: [
+      [0, 'pylon', q => ({ ...li(flick(q), 0, 1.2 + q * .3, NIG, 1, .8), shake: 20, flash: .7 }), [w('power grid', C + 'top:10px' + fs(210), .1), w('emergency', C + 'bottom:10px' + fs(210), .7, 'r')], 'boom no'],
+      [.45, 'bulb', q => ({ ...bu(flick(q), 0, 1, NIG, 1, .9), shake: 14 }), [w('<b>500K+</b>', C + 'bottom:10px' + fs(260), .2)], 'click']] },
+    { say: 'And the government really has signed emergency orders. For power stations.', cuts: [
+      [0, 'plant', q => ({ ...pl(0, 0, 1 + q * .3, RED), shake: 20, flash: .4 }), [w('emergency', C + 'top:10px' + fs(200), .7, 'r'), w('orders', C + 'bottom:10px' + fs(220), 1.4)], 'boom']] },
+    { say: 'So, is the whole country about to go dark?', cuts: [
+      [0, 'pylon', q => li(q < 1.3 ? 1 : 0, 0, 1.5, NIG, 1, .5), [w('lights out?', C + 'top:20px' + fs(210), .9)], 'rise']] },
+    { before: 1.9, say: "Let's look at what the orders say. Because one word in them doesn't mean what you think.", cuts: [
+      [0, 'bulb', q => ({ ...bu(1, 0, .6 + q * .2, BLU, 0, 1), flash: 1, shake: 44 }), [w('blackout', L + 'top:30px' + fs(180), .1), w('coming?', R + 'bottom:10px' + fs(180), .5, 'p')], 'rise boom'],
+      [.6, 'read', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: VIO }), [w('one word', C + 'top:20px' + fs(200), .3)], 'click']] },
+    { say: "Here's the strange part. The orders don't switch anything off. They tell old power stations to stay ready.", cuts: [
+      [0, 'plant', q => pl(0, 0, 1.2, AMB), [w('off?', C + 'top:10px' + fs(230), 1.6, 'r')], 'click'],
+      [.55, 'plant', q => ({ ...pl(up(q, .5, 1.2), 0, 1.6, BLU), flash: .4 }), [w('stay ready', C + 'bottom:10px' + fs(200), .7, 'p')], 'rise']] },
+    { say: 'The rule is called section two oh two C. It lets the Department of Energy keep a plant available, and run it when the grid needs it.', cuts: [
+      [0, 'read', q => ({ p: [-.2, 0, 0, 0], mood: 0, sky: TEA }), [w('section', C + 'top:10px' + fs(150), .5), w('<b>202(c)</b>', C + 'bottom:10px' + fs(240), 1.0)], 'click'],
+      [.45, 'switches', q => ({ p: [Math.min(4, q * 1.4), 2.5, 1.2, 0], sky: BLU }), [w('ready', R + 'top:240px' + fs(210), .8), w('when needed', R + 'top:520px' + fs(105), 2.0, 'p')], 'click click']] },
+    { say: 'In December it covered six plants, in five states. Washington. Tennessee. Indiana. Colorado. And Minnesota.', cuts: [
+      [0, 'plant', q => ({ ...pl(.5, 0, 1, GRN) }), [w('<b>6</b> plants', C + 'top:10px' + fs(200), .7), w('<b>5</b> states', C + 'bottom:10px' + fs(200), 1.6)], 'boom'],
+      [.42, 'blocks16', q => ({ p: [Math.min(16, 5 + q * 3), 2.6, 0, 0], sky: BLU }), [w('Washington', R + 'top:60px' + fs(110), .1), w('Tennessee', R + 'top:240px' + fs(110), .9), w('Indiana', R + 'top:420px' + fs(110), 1.7), w('Colorado', R + 'top:600px' + fs(110), 2.4), w('Minnesota', R + 'top:780px' + fs(110), 3.2)], 'click']] },
+    { say: "That's what the headlines say. But the department's own list is longer. Florida, Pennsylvania, Michigan and Maryland had orders in force as well. That makes nine.", cuts: [
+      [0, 'read', q => ({ p: [.2, 0, 0, 0], mood: 1, sky: AMB }), [w('longer list', C + 'top:20px' + fs(190), 1.9)], 'whoosh'],
+      [.38, 'blocks16', q => ({ p: [Math.min(16, 10 + q * 2), 2.6, 0, 0], sky: RED }), [w('Florida', R + 'top:100px' + fs(120), .1), w('Pennsylvania', R + 'top:300px' + fs(100), .7), w('Michigan', R + 'top:500px' + fs(120), 1.4), w('Maryland', R + 'top:700px' + fs(120), 2.1)], 'click'],
+      [.86, 'face', q => ({ ...fc(1, RED, 2.2), shake: 30, flash: .5 }), [w('nine', R + 'top:330px' + fs(320), .1, 'p')], 'boom']] },
+    { say: "Now here's the twist. Check the dates. Four of those six December plants had an order in September too. It ran out. So a new one was signed.", cuts: [
+      [0, 'sand', q => ({ p: [Math.min(1, q * .5), 0, 0, 0], mood: 2, sky: VIO }), [w('the twist', C + 'top:10px' + fs(210), .5)], 'tick'],
+      [.32, 'twins', q => ({ p: [.1, 0, .8, .1], mood: 2, sky: TEA }), [w('September', L + 'top:30px' + fs(125), 1.2), w('December', R + 'top:30px' + fs(125), 1.9, 'p')], 'whoosh'],
+      [.74, 'sand', q => ({ p: [Math.max(0, 1 - q), 0, .5, 0], mood: 0, sky: VIO }), [w('again', C + 'bottom:20px' + fs(260), .7)], 'coin']] },
+    { say: 'So this is not a new alarm. It is an old alarm, set again, about every ninety days.', cuts: [
+      [0, 'face', q => ({ ...fc(0, BLU, 2), shake: 18 }), [w('not', R + 'top:260px' + fs(230), .5), w('new', R + 'top:500px' + fs(230), .9, 'p')], 'boom'],
+      [.5, 'sand', q => ({ p: [q * .4 % 1, 0, 0, 0], mood: 0, sky: AMB }), [w('every <b>90</b> days', C + 'top:20px' + fs(180), 1.0)], 'tick']] },
+    { say: "And the courts have noticed. In September, judges threw out the first order for a coal plant in Michigan. It had been due to close in twenty twenty-five. Later orders for that plant are still in force.", cuts: [
+      [0, 'judges', q => ({ p: [up(q, .8), 0, 0, 2], sky: RED }), [w('order 1: out', C + 'top:10px' + fs(170), 2.6, 'r')], 'click no'],
+      [.44, 'plant', q => pl(.4, 0, 1.2, AMB), [w('should have', L + 'top:30px' + fs(130), .5), w('closed', R + 'top:30px' + fs(180), 1.0), w('2025', C + 'bottom:10px' + fs(240), 1.5, 'p')]],
+      [.76, 'plant', q => pl(1, 0, 1.6, BLU), [w('still open', C + 'bottom:10px' + fs(200), .7)], 'whoosh']] },
+    { say: 'So what about this winter? The grid watchdog, nerk, expects enough power for normal winter weather. The danger is extreme cold, over a very wide area.', cuts: [
+      [0, 'pylon', q => li(1, 0, 1.2, BLU, 0, .7), [w('normal winter', C + 'top:0px' + fs(160), 1.9), w('enough power', C + 'bottom:10px' + fs(170), 2.8, 'p')], 'coin'],
+      [.62, 'snow', q => ({ p: [0, 0, 1, 0], mood: 1, sky: ICE, shake: 14 }), [w('extreme cold', C + 'top:10px' + fs(180), .5), w('= risk', C + 'bottom:20px' + fs(200), 1.4, 'r')], 'boom']] },
+    { say: 'Texas puts the chance of a grid emergency in January at about three percent.', cuts: [
+      [0, 'meter', q => ({ p: [.03 + .04 * up(q, 1), 1.4, 0, 0], mood: 0, sky: GRN }), [w('Texas', R + 'top:130px' + fs(180), .1), w('<b>3%</b>', R + 'top:360px' + fs(400), 2.6)], 'tick']] },
+    { say: "And a national blackout? We looked for an official forecast of one. We found none.", cuts: [
+      [0, 'face', q => ({ p: [2.6, .7, 0, 0], mood: 2, sky: VIO }), [w('national', C + 'top:10px' + fs(180), .3), w('blackout?', C + 'bottom:10px' + fs(190), .7)], 'rise'],
+      [.68, 'bulb', q => ({ ...bu(1, 0, .8, BLU, 0, 1), flash: .8, shake: 30 }), [w('none found', C + 'bottom:10px' + fs(200), .5, 'p')], 'boom coin']] },
+    { say: 'But local power cuts happen every winter. So do three small things tonight.', cuts: [
+      [0, 'pylon', q => li(0, 0, 1.4, NIG, 1, .4), [w('local cuts', C + 'top:10px' + fs(200), .4)], 'no'],
+      [.6, 'locks', q => ({ p: [up(q, .2), up(q, .5), up(q, .8), 0], sky: GRN }), [w('<b>3</b> small things', C + 'top:0px' + fs(165), .1)], 'click click click']] },
+    { say: 'One. A flashlight for everyone in the house. Not candles.', cuts: [
+      [0, 'film', q => ({ p: [.8, 3, .6, 0], mood: 0, sky: TEA, shake: 14, flash: .3 }), [w('<b>1</b>', R + 'top:20px' + fs(330), 0), w('flashlight', R + 'top:420px' + fs(130), .7), w('not candles', R + 'top:640px' + fs(105), 2.2, 'r')], 'boom click']] },
+    { say: 'Two. Keep the fridge shut. The food inside is safe for up to four hours. A full freezer lasts about forty-eight.', cuts: [
+      [0, 'door', q => ({ p: [Math.max(0, .8 - q * 1.6), 2.2, .6, 0], sky: ICE, shake: 14, flash: .3 }), [w('<b>2</b>', R + 'top:20px' + fs(330), 0), w('fridge shut', R + 'top:440px' + fs(115), .7)], 'boom click'],
+      [.35, 'door', q => ({ p: [0, 2.4, 1.2, 0], sky: BLU }), [w('fridge <b>4 h</b>', R + 'top:240px' + fs(125), .7), w('freezer <b>48 h</b>', R + 'top:480px' + fs(105), 2.6)], 'tick']] },
+    { say: 'Three. Never run a generator indoors. Not in the garage either. The fumes can kill, and you cannot smell them.', cuts: [
+      [0, 'haunt', q => ({ p: [Math.min(1, q * .5), 2.7, 0, 0], sky: RED, shake: 18, flash: .4 }), [w('<b>3</b>', R + 'top:20px' + fs(330), 0), w('generator', R + 'top:420px' + fs(130), .7), w('outside', R + 'top:620px' + fs(160), 1.6, 'p')], 'boom no'],
+      [.6, 'face', q => fc(1, RED, 2), [w('no smell', R + 'top:270px' + fs(155), 1.0), w('deadly', R + 'top:490px' + fs(190), .3, 'r')]]] },
+    { say: "What's the longest you have ever been without power? Tell us in the comments.", cuts: [
+      [0, 'pylon', q => li(q % 1.2 < .7 ? 1 : 0, 0, .8, VIO, 0, .5), [w('hours?', L + 'top:30px' + fs(180), 1.2), w('days?', R + 'bottom:20px' + fs(200), 1.8, 'p')], 'rise']] },
+    { say: "And when the Wi-Fi goes down with the lights, you want a game that doesn't need it. Blox Strike, our Android game, plays offline. Drop in by parachute, find a weapon, and hold out against wave after wave of bots.", cuts: [
+      [0, 'phone', q => ({ p: [.3, 0, 0, 0], sky: ['#ff9a2b', '#5a1a2a'] }), [w('no Wi-Fi?', R + 'top:360px' + fs(140), .8)], 'whoosh'],
+      [.3, 'drop', q => ({ p: [Math.max(0, 1 - q * .25), 2.4, 0, 0], sky: ['#ff9a2b', '#5a1a2a'], flash: .3 }), [icon('blox-strike'), w('our game', R + 'top:150px' + fs(90), .2, 'p'), w('Blox', R + 'top:400px' + fs(190), .3), w('Strike', R + 'top:600px' + fs(190), .5)], 'coin'],
+      [.62, 'drop', q => ({ p: [Math.max(0, .5 - q * .2), 2.4, 0, 0], sky: ['#ff9a2b', '#5a1a2a'], zoom: 1.15 }), [w('drop in', R + 'top:210px' + fs(150), .1), w('loot', R + 'top:410px' + fs(170), 1.0), w('hold out', R + 'top:610px' + fs(140), 1.8, 'p')], 'click']] },
+    { say: "It's on Google Play. The link is below, with all of our sources. Keep a flashlight handy, and see you tomorrow.", cuts: [
+      [0, 'drop', q => ({ p: [0, 2.4, 0, 0], sky: ['#ff9a2b', '#5a1a2a'] }), [w('Google Play', R + 'top:330px' + fs(120), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.55, 'bulb', q => bu(1, 0, .8, BLU, 0, 1), [w('see you <b>tomorrow</b>', C + 'bottom:10px' + fs(145), 1.2)]]] },
+  ],
+});
+</script>
