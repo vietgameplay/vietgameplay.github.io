@@ -1,0 +1,73 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-31-grapes.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const PUR = ['#9a3dff', '#22084a'], PIN = ['#ff5a8a', '#3a0a2a'], LIM = ['#5ad16a', '#0a3a2a'], TEA = ['#19c8a8', '#0a3040'], GOL = ['#ffb52e', '#6a1a3a'], RED = ['#ff3b3b', '#3a0a1a'], NIG = ['#3a2a8a', '#0a0620'], CAN = ['#8a1f2b', '#2a0610'];
+const cl = (n, y = 0, z = 0, s = PUR) => ({ p: [Math.floor(Math.min(12, n)), y, z, 0], sky: s }), un = (a, y = 0, z = 0, s = PIN, m = 0) => ({ p: [a, y, z, 0], sky: s, mood: m }), cu = (o, y = 0, z = 0, s = TEA) => ({ p: [o, y, z, 0], sky: s, acc: '#d8ffa0' }), fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: PUR, acc: '#b8ff5a', pop: '#b8ff5a' },
+  music: { bpm: 134, root: 55, minor: false, drop: 11.4, speed: 1.06 },
+  lines: [
+    { say: 'Twelve grapes. Twelve chimes. And one table to hide under.', cuts: [
+      [0, 'grapes', q => ({ ...cl(q * 5, 0, 2.6 - q * .4), flash: .6, shake: 14 }), [w('12 grapes', C + 'bottom:10px' + fs(210), .05)], 'coin click'],
+      [.32, 'grapes', q => ({ ...cl(4 + q * 7, 0, 1.6, GOL), shake: 12 }), [w('12 chimes', C + 'top:0px' + fs(190), .05)], 'tick'],
+      [.62, 'under', q => ({ ...un(1, 0, 1), shake: 14 }), [w('1 table', C + 'bottom:10px' + fs(210), .05)], 'boom']] },
+    { say: 'Tonight, people all over TikTok will try this at midnight. To find love.', cuts: [
+      [0, 'under', q => un(.4, 0, .4 + q * .3, PUR), [w('tonight', L + 'top:0px' + fs(150), .1)], 'whoosh'],
+      [.72, 'face', q => fc(0, PIN, 2.2), [w('love?', R + 'top:360px' + fs(230), .3, 'p')], 'coin']] },
+    { say: "But there is one mistake that can really hurt you. And it isn't sitting under the table.", cuts: [
+      [0, 'grapes', q => ({ ...cl(q * 9, 0, 1, RED), shake: 24 }), [w('1 mistake', C + 'top:0px' + fs(200), .7, 'r')], 'boom no']] },
+    { before: 1.9, say: "So here is where it comes from, how much time you really get, and how to reach grape number twelve.", cuts: [
+      [0, 'grapes', q => ({ ...cl(0, 0, .8 + q * .2, PUR), flash: 1, shake: 44 }), [w('12 grapes', L + 'top:20px' + fs(170), .1), w('at midnight', R + 'bottom:10px' + fs(150), .5, 'p')], 'rise boom'],
+      [.62, 'grapes', q => cl(12 - q * 2, 0, 2.4, LIM), [w('get to <b>12</b>', C + 'bottom:10px' + fs(190), .3)], 'tick']] },
+    { say: 'The idea is Spanish, and more than a hundred years old. At midnight you eat one grape for each chime. One for every month to come.', cuts: [
+      [0, 'fort', q => ({ p: [0, 0, .6, 0], sky: GOL }), [w('Spain', C + 'top:0px' + fs(230), .4), w('100+ years', C + 'bottom:10px' + fs(170), 1.5, 'p')], 'whoosh'],
+      [.42, 'grapes', q => cl(q * 1.4, 2.7, 1), [w('1 chime', R + 'top:200px' + fs(140), .8), w('1 grape', R + 'top:400px' + fs(140), 1.5), w('1 month', R + 'top:620px' + fs(140), 2.3, 'p')], 'tick tick']] },
+    { say: "Who started it? One story says farmers had too many grapes in nineteen oh nine. But newspapers were already writing about it in the eighteen nineties.", cuts: [
+      [0, 'under', q => un(.2, 0, .3, NIG, 2), [w('who?', L + 'bottom:10px' + fs(200), .3)], 'click'],
+      [.24, 'cutgrape', q => cu(0, 0, .5, LIM), [w('1909?', C + 'top:0px' + fs(240), 1.6)], 'whoosh'],
+      [.62, 'read', q => ({ p: [.1, 0, 0, 0], mood: 1, sky: GOL }), [w('1890s!', C + 'top:0px' + fs(230), 1.6, 'p')], 'boom']] },
+    { say: "And the table? That's the new part. TikTok added it. Sit underneath, and love will find you. That's the legend. There is no evidence that it works.", cuts: [
+      [0, 'under', q => ({ ...un(up(q, .4), 0, 1, PIN), flash: .4 }), [w('new!', L + 'top:0px' + fs(190), 1.0, 'p')], 'boom'],
+      [.42, 'twins', q => ({ p: [-.4, 0, 1.2, .5], mood: 0, sky: PIN }), [w('love', C + 'top:0px' + fs(230), .5)], 'coin'],
+      [.7, 'face', q => fc(2, PUR, 2.2), [w('evidence?', R + 'top:270px' + fs(130), .4), w('none', R + 'top:480px' + fs(220), 1.0, 'r')], 'no']] },
+    { say: 'Now, the clock. Many people think you have twelve seconds. In Madrid, the chimes are about three seconds apart. So it takes a little over half a minute.', cuts: [
+      [0, 'sand', q => ({ p: [Math.min(1, q * .3), 0, 0, 0], mood: 1, sky: RED }), [w('12 seconds?', C + 'top:10px' + fs(180), 1.7, 'r')], 'tick tick'],
+      [.4, 'grapes', q => cl(q * .8, 2.7, 1, GOL), [w('Madrid', R + 'top:150px' + fs(150), .1), w('<b>3 s</b> each', R + 'top:370px' + fs(140), 1.5), w('≈ 35 s', R + 'top:620px' + fs(180), 3.0, 'p')], 'tick tick']] },
+    { say: "Better. But still too fast. Because here is the real mistake. Racing.", cuts: [
+      [0, 'face', q => fc(0, LIM, 2), [w('better', R + 'top:360px' + fs(180), .1)], 'coin'],
+      [.45, 'grapes', q => ({ ...cl(q * 14, 0, 1.4, RED), shake: 40, flash: .5 }), [w('racing', C + 'bottom:10px' + fs(260), 1.0, 'r')], 'boom no']] },
+    { say: 'A whole grape is just the right size to block a throat. The American health agency, the C D C, lists uncut grapes as a choking hazard for young children.', cuts: [
+      [0, 'cutgrape', q => ({ ...cu(0, 0, 1.4 + q * .2, RED), shake: 16 }), [w('whole', L + 'bottom:20px' + fs(190), .3), w('= danger', R + 'bottom:20px' + fs(150), 1.8, 'r')], 'boom'],
+      [.5, 'read', q => ({ p: [-.2, 0, 0, 0], mood: 1, sky: NIG }), [w('CDC warning', C + 'top:10px' + fs(165), .8)], 'click']] },
+    { say: "So here's a better plan. Step one. Buy small grapes, with no seeds.", cuts: [
+      [0, 'under', q => ({ ...un(.3, 2.4, .6, LIM), shake: 14, flash: .3 }), step(1, 'small', 'no seeds', 140), 'boom click']] },
+    { say: 'Step two. Cut them lengthways. In half for you. In quarters for small children. And no racing for them at all.', cuts: [
+      [0, 'cutgrape', q => ({ ...cu(up(q, .9, .8), 2.2, .6, TEA), shake: 14, flash: .3 }), step(2, 'cut', 'lengthways', 130), 'boom whoosh'],
+      [.45, 'cutgrape', q => cu(1, 2.2, 1, TEA), [w('you <b>½</b>', R + 'top:200px' + fs(180), .1), w('kids <b>¼</b>', R + 'top:430px' + fs(180), 1.1), w('no racing', R + 'top:680px' + fs(130), 2.4, 'r')], 'click click']] },
+    { say: 'Step three. Under the table, sit up straight. Never eat lying down.', cuts: [
+      [0, 'under', q => ({ ...un(.1, 2.4, .8, PIN), shake: 14, flash: .3 }), step(3, 'sit up', 'not lying', 135, 'r'), 'boom click']] },
+    { say: "Step four. Chew. Swallow. Then take the next one. If you're late, you're late. Nobody checks.", cuts: [
+      [0, 'grapes', q => ({ ...cl(q * 1.5, 2.7, 1.2, PUR), shake: 14, flash: .3 }), step(4, 'chew first', 'late is ok', 125), 'boom tick']] },
+    { say: "And give every grape a job. January, one wish. February, the next. Say it first. Then eat.", cuts: [
+      [0, 'calendar', q => ({ p: [Math.min(3, q), 0, .6, 0], sky: GOL }), [w('1 grape = 1 wish', C + 'bottom:10px' + fs(145), .5)], 'coin'],
+      [.62, 'mic', q => ({ p: [.7, 1.7, 1, 0], mood: 0, sky: PUR }), [w('say it', R + 'top:240px' + fs(190), .1), w('then eat', R + 'top:490px' + fs(150), 1.0, 'p')], 'click']] },
+    { say: "Want to film it? Put the phone on the floor, against a table leg. Light from the side. Film grape one, cut, then grape twelve. And your face.", cuts: [
+      [0, 'film', q => ({ p: [.2, 0, 1, 0], mood: 0, sky: PIN }), [w('phone low', C + 'top:0px' + fs(180), 1.2)], 'click'],
+      [.45, 'under', q => un(.5, 2.4, .8, PUR), [w('side light', R + 'top:300px' + fs(130), .1), w('1 → cut → 12', R + 'top:520px' + fs(105), 1.4, 'p')], 'whoosh'],
+      [.85, 'face', q => fc(1, LIM, 2.4), [], 'coin']] },
+    { say: "One honest note. We haven't tried this ourselves yet. It isn't midnight here.", cuts: [
+      [0, 'sand', q => ({ p: [.8 + q * .04, 0, 0, 0], mood: 2, sky: NIG }), [w('not yet tested', C + 'top:10px' + fs(155), 1.0)], 'tick']] },
+    { say: "So, what is your first grape for? One wish for January. Write it in the comments.", cuts: [
+      [0, 'grapes', q => cl(up(q, 1, .1), 0, 1.6, GOL), [w('grape <b>1</b> is for…', C + 'bottom:10px' + fs(160), .4)], 'rise']] },
+    { say: "And if you want a light under that table, don't bring a real flame. Candle, Happy Birthday, is our iPhone app. A candle that flickers on the screen. Blow into the microphone, and it goes out.", cuts: [
+      [0, 'under', q => ({ ...un(.4, 0, .8, CAN, 1), acc: '#ffb020' }), [w('no real fire', C + 'bottom:10px' + fs(170), 2.0, 'r')], 'no'],
+      [.34, 'desk', q => ({ p: [1, 4, 1, 0], sky: CAN, acc: '#ffb020', flash: .3 }), [icon('candle'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Candle', R + 'top:410px' + fs(190), .4), w('Happy Birthday', R + 'top:630px' + fs(84), .9)], 'coin'],
+      [.72, 'cake', q => ({ p: [1 - clamp((q - 1.6) * 3), 2.6, 0, 0], mood: 1, zoom: 1.4, sky: CAN, acc: '#ffb020' }), [w('blow', R + 'top:270px' + fs(230), .2), w('it out', R + 'top:520px' + fs(200), 1.4, 'p')], 'whoosh']] },
+    { say: "It's on the App Store. The link is below, with all of our sources. Happy New Year. And chew.", cuts: [
+      [0, 'desk', q => ({ p: [1, 4, 1, 0], sky: CAN, acc: '#ffb020' }), [w('App Store', R + 'top:330px' + fs(135), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.62, 'party', q => ({ p: [0, 0, 0, 0], mood: 0, sky: PUR }), [w('happy <b>2027</b>', C + 'bottom:10px' + fs(190), .1)], 'boom coin']] },
+  ],
+});
+</script>

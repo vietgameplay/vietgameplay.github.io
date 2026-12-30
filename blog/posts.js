@@ -1,6 +1,7 @@
 // Blog posts, newest first. The home page and the blog page both read this list.
 // topic: "Search trend", "TikTok", "AI news", "Gaming news" or "Movies".
 const POSTS = [
+  { slug: "12-grapes-under-the-table-trend", date: "2026-12-31", topic: "TikTok", cover: "grapes-cover.webp", title: "How to do the 12 grapes under the table trend", summary: "One grape for each chime at midnight, one wish for each month. Where it comes from, how much time you have, and how to do it without choking." },
   { slug: "playstation-ai-training-data", date: "2026-12-30", topic: "Gaming news", cover: "psdata-cover.webp", title: "PlayStation can train AI on your data: what to do", summary: "Sony’s privacy policy now allows it, and players were told three months later. What it says, what it leaves out, and four things to change." },
   { slug: "google-gemini-code-stolen", date: "2026-12-30", topic: "AI news", cover: "heist-cover.webp", title: "Google says a hacker copied Gemini code", summary: "A break-in on 24 and 25 December took code from two Gemini 4 models. What Google confirms, what it leaves out, and whether to worry." },
   { slug: "2026-exit-song-trend", date: "2026-12-30", topic: "TikTok", cover: "exit-cover.webp", title: "How to find your 2026 exit song", summary: "Search one phrase on TikTok and the first sound is yours. Three ways to find your song, and how to film the walk through the door." },
