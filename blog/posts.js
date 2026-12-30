@@ -1,6 +1,7 @@
 // Blog posts, newest first. The home page and the blog page both read this list.
 // topic: "Search trend", "TikTok", "AI news", "Gaming news" or "Movies".
 const POSTS = [
+  { slug: "ps-plus-january-2027-games", date: "2026-12-31", topic: "Gaming news", cover: "plus-cover.webp", title: "PS Plus January 2027: four games and one catch", summary: "Ghost of Yōtei Legends leads the list, but the story game is not included. What each game is, which console you need, and what to claim by Monday." },
   { slug: "claude-desktop-hidden-scan", date: "2026-12-31", topic: "AI news", cover: "scan-cover.webp", title: "Claude’s hidden computer scan: what it could see", summary: "Anthropic has ended an undisclosed test that checked details of some users’ computers. What it could see, who was in it, and three things to do." },
   { slug: "12-grapes-under-the-table-trend", date: "2026-12-31", topic: "TikTok", cover: "grapes-cover.webp", title: "How to do the 12 grapes under the table trend", summary: "One grape for each chime at midnight, one wish for each month. Where it comes from, how much time you have, and how to do it without choking." },
   { slug: "us-power-grid-emergency-blackout", date: "2026-12-31", topic: "Search trend", cover: "grid-cover.webp", title: "US power grid emergency: is a blackout coming?", summary: "The emergency orders are real, but they keep power stations ready. Which states are covered, what the word means, and what to do at home." },

@@ -1,0 +1,73 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-31-plus.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const BLU = ['#2f6bff', '#0a1450'], PIN = ['#ff5ab8', '#4a0a4a'], YEL = ['#ffc02e', '#8a2a3a'], ICE = ['#8ad0ff', '#1a3a7a'], GRN = ['#4ad18a', '#0a3a3a'], RED = ['#ff3b4a', '#3a0a1a'], VIO = ['#7a5aff', '#1a0a4a'], KEY = ['#2f7bff', '#0a1450'];
+const gi = (n, y = 0, z = 0, s = BLU) => ({ p: [n, y, z, 0], sky: s }), br = (a, y = 0, z = 0, s = YEL) => ({ p: [a, y, z, 0], sky: s }), pd = (c, y = 0, z = 1, s = VIO) => ({ p: [c, y, z, 0], sky: s }), fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+show({
+  scenes: SCENES, times: TIMES, look: { sky: BLU, acc: '#ff5ab8', pop: '#5af0ff' },
+  music: { bpm: 144, root: 50, minor: false, drop: 11.2, speed: 1.06 },
+  lines: [
+    { say: 'Sony is giving away Ghost of Yohtay! Well. A piece of it.', cuts: [
+      [0, 'gifts', q => ({ ...gi(up(q, .1, .5) * 1, -1.7, 2.8), flash: .7, shake: 20 }), [w('free?', C + 'bottom:0px' + fs(230), .2)], 'boom coin'],
+      [.5, 'slice', q => ({ p: [up(q, .3), 0, 1.4, 0], sky: RED, shake: 20 }), [w('a piece', C + 'bottom:0px' + fs(220), .5, 'r')], 'no']] },
+    { say: "Four games come to PlayStation Plus in January. One of them is not what it looks like.", cuts: [
+      [0, 'gifts', q => gi(Math.min(4, q * 2.2), 0, 1.2), [w('<b>4</b> games', C + 'bottom:0px' + fs(210), .4)], 'click click click click'],
+      [.55, 'face', q => ({ ...fc(2, PIN, 2.3), shake: 20 }), [w('1 trick', R + 'top:360px' + fs(180), .6, 'r')], 'rise']] },
+    { say: 'And there are three more that you lose on Monday.', cuts: [
+      [0, 'sand', q => ({ p: [.5 + q * .2, 0, .4, 0], mood: 1, sky: RED, shake: 20 }), [w('Monday!', C + 'top:0px' + fs(230), 1.4, 'r')], 'tick tick']] },
+    { before: 1.9, say: "So let's open all four. Then I'll show you what to grab first.", cuts: [
+      [0, 'gifts', q => ({ ...gi(4 * up(q, .2, 1), 0, .6 + q * .2, BLU), flash: 1, shake: 44 }), [w('PS Plus', L + 'top:0px' + fs(190), .1), w('January', R + 'bottom:0px' + fs(190), .5, 'p')], 'rise boom']] },
+    { say: 'You can play them from Tuesday, January fifth. Every plan gets them, even the cheapest. And they stay until February first.', cuts: [
+      [0, 'calendar', q => ({ p: [0, 0, .6, 0], sky: GRN }), [w('from Jan <b>5</b>', C + 'bottom:0px' + fs(190), 1.0)], 'tick'],
+      [.4, 'trio', q => ({ p: [1.4, 0, 0, 0], mood: 0, sky: VIO }), [w('every plan', C + 'top:0px' + fs(190), .2, 'p')], 'coin'],
+      [.74, 'sand', q => ({ p: [q * .2, 0, 0, 0], mood: 0, sky: YEL }), [w('to Feb <b>1</b>', C + 'top:0px' + fs(210), .4)], 'tick']] },
+    { say: 'Box one. Ghost of Yohtay, Legends. This is the part you play with other people. Story missions for two. Survival for four. And a raid, with a dragon.', cuts: [
+      [0, 'gifts', q => ({ ...gi(up(q, .3), -1.7, 2.4, BLU), flash: .4, shake: 16 }), [w('box <b>1</b>', R + 'top:0px' + fs(190), .1), w('Legends', C + 'bottom:0px' + fs(190), 1.6, 'p')], 'boom'],
+      [.42, 'twins', q => ({ p: [0, 0, 1, .4], mood: 0, sky: GRN }), [w('story: <b>2</b>', C + 'top:0px' + fs(190), .4)], 'click'],
+      [.62, 'pad', q => pd(.02, 0, 1.4, VIO), [w('survival: <b>4</b>', C + 'top:0px' + fs(165), .1)], 'click'],
+      [.8, 'fort', q => ({ p: [0, 0, 1, 0], sky: RED, shake: 26 }), [w('raid', C + 'top:0px' + fs(230), .1)], 'boom']] },
+    { say: "Here's the trick. The big solo adventure is not included. Sony says so itself, in its own post.", cuts: [
+      [0, 'slice', q => ({ p: [up(q, .4), 0, 1, 0], sky: PIN, shake: 24, flash: .5 }), [w('story game', L + 'top:0px' + fs(140), 1.4), w('not in it', R + 'bottom:0px' + fs(170), 2.0, 'r')], 'boom no'],
+      [.6, 'read', q => ({ p: [.1, 0, 0, 0], mood: 1, sky: ICE }), [w('Sony says so', C + 'top:0px' + fs(165), .3)], 'click']] },
+    { say: 'And it only runs on a PS five. So if you wanted that long story, this is not it.', cuts: [
+      [0, 'pad', q => pd(.02, 2.3, 1.4, BLU), [w('PS5', R + 'top:240px' + fs(260), .7), w('only', R + 'top:560px' + fs(190), 1.1, 'p')], 'boom']] },
+    { say: 'Box two. Kena, Bridge of Spirits. Now this one is a story. A young spirit guide, a forgotten village, and a whole team of tiny helpers. PS four and PS five.', cuts: [
+      [0, 'gifts', q => ({ ...gi(1 + up(q, .3), -.8, 2.2, ICE), flash: .4, shake: 16 }), [w('box <b>2</b>', R + 'top:0px' + fs(190), .1), w('Kena', C + 'bottom:0px' + fs(200), .8, 'p')], 'boom'],
+      [.36, 'haunt', q => ({ p: [Math.min(1, q * .4), 0, .4, 0], sky: GRN, acc: '#d8ff8a' }), [w('a real story', C + 'top:0px' + fs(170), .1)], 'whoosh'],
+      [.8, 'pad', q => pd(.02, 0, 1.4, GRN), [w('PS4 + PS5', C + 'bottom:0px' + fs(190), .1, 'p')], 'coin']] },
+    { say: 'Box three. Party Animals. Puppies and kittens, punching each other silly. On one sofa, or online. PS five only.', cuts: [
+      [0, 'gifts', q => ({ ...gi(2 + up(q, .3), -.2, 3.6, YEL), flash: .4, shake: 16 }), [w('box <b>3</b>', C + 'top:0px' + fs(210), .1)], 'boom'],
+      [.2, 'brawl', q => ({ ...br(1, 0, .6 + q * .1), shake: 14 }), [w('Party Animals', C + 'top:0px' + fs(150), .1)], 'boom click boom'],
+      [.62, 'brawl', q => ({ ...br(1, 0, 1.4, PIN), shake: 14 }), [w('sofa', L + 'top:0px' + fs(170), .2), w('online', R + 'top:0px' + fs(170), .8), w('PS5 only', C + 'bottom:0px' + fs(170), 1.7, 'p')], 'click']] },
+    { say: 'Box four. Tails of Iron 2. A small hero in the frozen north, tough sword fights, and a town of your own to rebuild. PS four and PS five.', cuts: [
+      [0, 'gifts', q => ({ ...gi(3 + up(q, .3), 0, 1.4, PIN), flash: .4, shake: 16 }), [w('box <b>4</b>', C + 'top:0px' + fs(210), .1)], 'boom'],
+      [.2, 'snow', q => ({ p: [0, 0, 1, 0], mood: 0, sky: ICE }), [w('Tails of Iron 2', C + 'bottom:0px' + fs(165), .1, 'p')], 'whoosh'],
+      [.5, 'fort', q => ({ p: [0, 0, .8, 0], sky: ICE }), [w('fight + build', C + 'top:0px' + fs(170), .3)], 'click'],
+      [.8, 'pad', q => pd(.02, 0, 1.4, VIO), [w('PS4 + PS5', C + 'bottom:0px' + fs(190), .1, 'p')], 'coin']] },
+    { say: "So count with me. On a PS five, you get four games. On a PS four, only two.", cuts: [
+      [0, 'podium', q => ({ p: [up(q, 1.2) * 1.6, up(q, 3) * .8, 0, 0], sky: BLU }), [w('PS5: <b>4</b>', L + 'top:0px' + fs(170), 1.6), w('PS4: <b>2</b>', R + 'top:0px' + fs(170), 3.2, 'r')], 'click coin']] },
+    { say: "Now, the clock. Three December games are leaving. Tony Hawk's Pro Skater 3 and 4. Dragon Ball Xenoverse 2. And Amnesia, The Bunker.", cuts: [
+      [0, 'sand', q => ({ p: [.6 + q * .1, 0, 0, 0], mood: 1, sky: RED, shake: 20 }), [w('leaving', C + 'top:0px' + fs(220), .8, 'r')], 'tick tick'],
+      [.32, 'flip', q => ({ p: [2.4, .4, 0, 0], sky: RED }), [w('Tony Hawk 3+4', R + 'top:200px' + fs(100), .1), w('Xenoverse 2', R + 'top:430px' + fs(115), 1.9), w('Amnesia', R + 'top:660px' + fs(140), 3.5)], 'click click']] },
+    { say: "You have until Monday, January fourth. You don't have to download them. Just add them to your library. They stay playable for as long as you are a member.", cuts: [
+      [0, 'calendar', q => ({ p: [0, 0, .8, 0], sky: RED, shake: 14 }), [w('by Jan <b>4</b>', C + 'bottom:0px' + fs(210), .8)], 'boom'],
+      [.32, 'chest', q => ({ p: [.6, 0, 0, 0], mood: 0, sky: GRN }), [w('add to library', C + 'top:0px' + fs(150), 1.6, 'p')], 'coin']] },
+    { say: 'So what first? Tonight, add the three December games. Playing alone? Start with Kena. Got friends around? Party Animals.', cuts: [
+      [0, 'gifts', q => gi(4, 0, .8, VIO), [w('first?', C + 'bottom:0px' + fs(220), .3)], 'rise'],
+      [.45, 'haunt', q => ({ p: [1, 0, .6, 0], sky: GRN, acc: '#d8ff8a' }), [w('alone: <b>Kena</b>', C + 'top:0px' + fs(170), .4)], 'click'],
+      [.74, 'brawl', q => ({ ...br(1, 0, 1), shake: 10 }), [w('friends: <b>party</b>', C + 'top:0px' + fs(150), .4)], 'boom']] },
+    { say: "That's our reading of what Sony published. We have not tested these four ourselves. And the list can differ in your region.", cuts: [
+      [0, 'face', q => fc(2, ICE, 2), [w('not tested', R + 'top:290px' + fs(125), 1.7), w('by us', R + 'top:480px' + fs(160), 2.1)], 'click']] },
+    { say: 'Which one are you opening first? One, two, three, or four? Tell us in the comments.', cuts: [
+      [0, 'gifts', q => gi(Math.min(4, q * 1.6), 0, 1, PIN), [w('1  2  3  4 ?', C + 'bottom:0px' + fs(210), .8)], 'click click click click']] },
+    { say: "No PlayStation? Play on your phone, with real keys. Keyboard Mapper, our Android app, lets you put a key on top of a touch game. Press it, and it taps, holds, or swipes for you.", cuts: [
+      [0, 'keys', q => ({ p: [0, 0, 0, 0], sky: KEY, acc: '#ffd23f', zoom: 1.3 }), [w('real keys', C + 'top:0px' + fs(190), 1.7)], 'whoosh click'],
+      [.32, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: KEY, acc: '#ffd23f', zoom: 1.15, flash: .3 }), [icon('keyboard-mapper'), w('our app', R + 'top:150px' + fs(100), .2, 'p'), w('Keyboard', R + 'top:420px' + fs(160), .3), w('Mapper', R + 'top:600px' + fs(160), .5)], 'coin'],
+      [.7, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: KEY, acc: '#ffd23f', zoom: 1.2 }), [w('tap', R + 'top:210px' + fs(170), .8), w('hold', R + 'top:410px' + fs(170), 1.3), w('swipe', R + 'top:610px' + fs(170), 1.9, 'p')], 'click']] },
+    { say: "It's on Google Play. The link is below, with all of our sources. See you next year. Which is tomorrow.", cuts: [
+      [0, 'keys', q => ({ p: [0, 2.6, 0, 0], sky: KEY, acc: '#ffd23f', zoom: 1.15 }), [w('Google Play', R + 'top:330px' + fs(120), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.6, 'gifts', q => gi(4, 0, 1, BLU), [w('see you in <b>2027</b>', C + 'bottom:0px' + fs(150), .1)], 'coin']] },
+  ],
+});
+</script>
