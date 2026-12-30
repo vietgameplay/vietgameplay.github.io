@@ -1,0 +1,77 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2026-12-31-scan.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const RED = ['#e0452b', '#2a0a18'], INK = ['#4a5578', '#0a0c18'], ORA = ['#ff8a3c', '#4a1420'], SAN = ['#d9a06a', '#4a2a20'], TEA = ['#1fb8b0', '#082a38'], BLU = ['#3a7bff', '#0a1440'], GRN = ['#3fbf6a', '#0a3528'], MAG = ['#d83a8a', '#2a0828'], SKYB = ['#4ab8ff', '#0a5a7a'];
+const la = (o, y = 0, z = 0, s = RED, b = 0) => ({ p: [o, y, z, b], sky: s }), scan = q => (q * .45) % 1, fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const todo = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: RED, acc: '#ff9a3c', pop: '#ffb347' },
+  music: { bpm: 122, root: 48, minor: true, drop: 13.6, speed: 1.06 },
+  lines: [
+    { say: 'Is your screen locked? Is your disk encrypted? Are you on a V P N?', cuts: [
+      [0, 'laptop', q => ({ ...la(up(q, .1, .3), 0, 2.2, RED), flash: .5, shake: 20 }), [w('locked?', C + 'bottom:0px' + fs(220), .3)], 'boom'],
+      [.32, 'laptop', q => ({ ...la(1, 0, 3.2, MAG, scan(q)), shake: 14 }), [w('encrypted?', C + 'bottom:0px' + fs(200), .1)], 'click'],
+      [.66, 'laptop', q => ({ ...la(1, 0, 4, ORA, scan(q + 1)), shake: 14 }), [w('VPN?', C + 'bottom:0px' + fs(240), .1)], 'click']] },
+    { say: 'For almost two weeks, a hidden test inside the Claude app could ask your computer exactly that.', cuts: [
+      [0, 'sand', q => ({ p: [q * .25, 0, 0, 0], mood: 1, sky: INK }), [w('2 weeks', C + 'top:10px' + fs(210), .4)], 'tick'],
+      [.4, 'laptop', q => ({ ...la(1 - .9 * up(q, 1.2, .3) * (q < 1.8 ? 1 : 0), 0, 1.4, RED, scan(q)) }), [w('hidden', C + 'bottom:0px' + fs(230), .1, 'r')], 'rise']] },
+    { say: 'Until somebody opened up the code.', cuts: [
+      [0, 'read', q => ({ p: [.1, 0, 0, 0], mood: 1, sky: ORA, shake: 24 }), [w('found', C + 'top:10px' + fs(240), .6, 'p')], 'boom']] },
+    { before: 1.9, say: 'What could it see? Who was in it? And what should you do now?', cuts: [
+      [0, 'laptop', q => ({ ...la(up(q, 0, .4), 0, .8 + q * .2, RED, scan(q)), flash: 1, shake: 44 }), [w('watching', L + 'top:0px' + fs(170), .1), w('you?', R + 'bottom:0px' + fs(230), .5, 'p')], 'rise boom'],
+      [.62, 'locks', q => ({ p: [up(q, .1), up(q, .5), up(q, .9), 0], sky: BLU }), [w('3 questions', C + 'top:0px' + fs(170), .1)], 'click click click']] },
+    { say: 'First, something you should know. Claude helps us make this channel. So we stick to what was reported, and to what the company itself has said.', cuts: [
+      [0, 'face', q => fc(0, SAN, 2.2), [w('full', R + 'top:280px' + fs(190), .3), w('disclosure', R + 'top:500px' + fs(115), .7, 'p')], 'click'],
+      [.5, 'read', q => ({ p: [-.2, 0, 0, 0], mood: 0, sky: SAN }), [w('facts only', C + 'top:10px' + fs(190), .5)]]] },
+    { say: 'The test had a code name. Umber Finch. Outside developers found it in the desktop app, on Windows and on Mac.', cuts: [
+      [0, 'badge', q => ({ p: [0, 2.2, .8, 0], sky: ORA }), [w('Umber', R + 'top:270px' + fs(190), 1.2), w('Finch', R + 'top:490px' + fs(190), 1.6, 'p')], 'boom'],
+      [.48, 'laptop', q => la(.6, 0, 1, INK), [w('Windows', L + 'top:0px' + fs(150), 1.5), w('Mac', R + 'top:0px' + fs(170), 2.3)], 'click']] },
+    { say: 'It had more than a hundred and fifty checks built in. The ID of your computer. Your antivirus settings. Your disk.', cuts: [
+      [0, 'wall', q => ({ p: [Math.min(48, q * 22), 0, 0, 0], sky: MAG }), [w('<b>153</b> checks', C + 'top:0px' + fs(190), .8)], 'tick tick'],
+      [.42, 'laptop', q => la(1, 2.6, 1.2, RED, scan(q)), [w('computer ID', R + 'top:170px' + fs(105), .1), w('antivirus', R + 'top:390px' + fs(125), 1.2), w('disk', R + 'top:620px' + fs(180), 2.3)], 'click click']] },
+    { say: 'It could even count how often you press a key, inside the app. Not which keys. Just how many.', cuts: [
+      [0, 'keys', q => ({ p: [0, 0, 0, 0], sky: ORA, zoom: 1.3 }), [w('key count', C + 'top:10px' + fs(190), .9)], 'click click click'],
+      [.6, 'face', q => ({ ...fc(2, INK, 2.1), shake: 14 }), [w('how many', R + 'top:270px' + fs(140), 1.1, 'p'), w('not which', R + 'top:490px' + fs(135), .2)]]] },
+    { say: "But hold on. Could, is not the same as did. When a researcher caught a real report on Christmas Day, it held twenty pieces of information.", cuts: [
+      [0, 'judges', q => ({ p: [up(q, .5), 0, 1, .8], sky: BLU }), [w('could ≠ did', C + 'top:0px' + fs(190), .9)], 'boom'],
+      [.46, 'mail', q => ({ p: [up(q, .3), 2.7, 1, .1], mood: 0, sky: TEA }), [w('real report', R + 'top:190px' + fs(120), .1), w('<b>20</b>', R + 'top:360px' + fs(330), 1.9), w('fields', R + 'top:740px' + fs(130), 2.3)], 'whoosh']] },
+    { say: "And Anthropic, the company behind Claude, says the test did not read chats, documents, or anything you typed.", cuts: [
+      [0, 'phone', q => ({ p: [.3, 0, 0, 0], sky: GRN }), [w('not read:', R + 'top:130px' + fs(140), 1.6), w('chats', R + 'top:340px' + fs(150), 2.5), w('documents', R + 'top:530px' + fs(120), 3.1), w('typing', R + 'top:710px' + fs(150), 4.0)], 'click']] },
+    { say: 'So why do it? Fake accounts. The company says people were creating them in bulk, and selling them on.', cuts: [
+      [0, 'photos', q => ({ p: [0, 0, 0, 0], sky: MAG }), [w('fake accounts', C + 'top:10px' + fs(160), .9, 'r')], 'boom'],
+      [.55, 'chest', q => ({ p: [.6, 0, 0, 0], mood: 3, sky: SAN }), [w('for sale', C + 'top:10px' + fs(190), .9)], 'coin']] },
+    { say: 'Who was in the test? Fewer than ten percent of accounts, on the Free, Pro, Max and Ultra plans. Business plans were left out.', cuts: [
+      [0, 'podium', q => ({ p: [.25, 1.6, 0, 0], sky: BLU }), [w('under <b>10%</b>', C + 'top:0px' + fs(190), 1.4)], 'tick'],
+      [.68, 'door', q => ({ p: [0, 0, .4, 0], sky: INK }), [w('business: no', C + 'bottom:10px' + fs(160), .3, 'p')], 'click']] },
+    { say: 'Now the part that hurt. Anthropic admits the code was broader than the test needed. It could have reached data that was never collected.', cuts: [
+      [0, 'face', q => ({ ...fc(1, RED, 2.3), shake: 30, flash: .5 }), [w('it', R + 'top:270px' + fs(180), .2), w('admits', R + 'top:480px' + fs(170), .8, 'r')], 'boom no'],
+      [.36, 'laptop', q => la(1, 0, 1.6 + q * .5, RED, scan(q)), [w('too broad', C + 'bottom:0px' + fs(210), .5)], 'rise']] },
+    { say: 'One of its engineers said sorry in public. And it was the second time this year. In July, a different test was removed from another Claude tool.', cuts: [
+      [0, 'mic', q => ({ p: [0, 1.7, .6, 0], mood: 2, sky: SAN }), [w('sorry', R + 'top:340px' + fs(210), .9)], 'whoosh'],
+      [.36, 'twins', q => ({ p: [.1, 0, .8, 0], mood: 1, sky: MAG }), [w('July', L + 'top:0px' + fs(190), 1.4), w('December', R + 'top:0px' + fs(130), .4, 'r')], 'no']] },
+    { say: 'Where are we now? The test is off. The company says it is deleting the data, except what the law makes it keep. And similar code in the phone apps is switched off too.', cuts: [
+      [0, 'laptop', q => ({ ...la(Math.max(0, 1 - up(q, .9, .5)), 0, 1, GRN) }), [w('test: off', C + 'bottom:0px' + fs(210), 1.0, 'p')], 'click coin'],
+      [.28, 'photos', q => ({ p: [Math.min(1, q * .4), 0, 0, 0], sky: TEA }), [w('deleting data', C + 'top:10px' + fs(165), .7)], 'whoosh'],
+      [.68, 'phone', q => ({ p: [.3, 0, 0, 0], sky: BLU }), [w('phones', R + 'top:280px' + fs(160), .5), w('off too', R + 'top:490px' + fs(160), 1.4, 'p')], 'click']] },
+    { say: 'Three things for you. One. Update the app. The module is gone from the newest version.', cuts: [
+      [0, 'laptop', q => ({ ...la(0, 2.6, 1, GRN, scan(q)), shake: 14, flash: .3 }), todo(1, 'update', 'it’s gone', 155), 'boom click']] },
+    { say: 'Two. Open your privacy settings, and see what every A I app can touch. Files. Screen. Microphone. If it does not need it, switch it off.', cuts: [
+      [0, 'switches', q => ({ p: [4, 2.5, 1.2, 0], sky: TEA, shake: 14, flash: .3 }), [w('<b>2</b>', R + 'top:20px' + fs(330), 0), w('permissions', R + 'top:460px' + fs(110), .9)], 'boom click'],
+      [.46, 'switches', q => ({ p: [Math.max(0, 4 - q * 1.3), 2.5, 1.2, 0], sky: TEA }), [w('files', R + 'top:130px' + fs(150), 0), w('screen', R + 'top:330px' + fs(150), .7), w('mic', R + 'top:530px' + fs(150), 1.3), w('off', R + 'top:740px' + fs(190), 3.0, 'r')], 'click click click']] },
+    { say: 'Three. If you only want to chat, use the website. A page in your browser sees far less of your computer than an app you install.', cuts: [
+      [0, 'phone', q => ({ p: [.3, 0, 0, 0], sky: BLU, shake: 14, flash: .3 }), todo(3, 'website', 'sees less', 135), 'boom click'],
+      [.5, 'locks', q => ({ p: [0, 0, 0, 2], sky: BLU }), [w('browser &lt; app', C + 'top:0px' + fs(160), .8)], 'click']] },
+    { say: 'So, was that fair? To catch cheats, would you let an app check your computer? Yes or no, in the comments.', cuts: [
+      [0, 'laptop', q => la(1, 0, .8, MAG, scan(q)), [w('yes', L + 'top:10px' + fs(200), 4.2), w('no', R + 'top:10px' + fs(220), 4.7, 'r')], 'rise']] },
+    { say: "We think an app that watches you should say so, out loud. Golf 3 D, our Android game, does watch you. Prop up your phone, swing, and the camera turns it into your shot. The camera images stay on your device.", cuts: [
+      [0, 'face', q => ({ ...fc(0, SKYB, 2.1), acc: '#ffe23f' }), [w('say so', R + 'top:360px' + fs(180), 1.4)], 'whoosh'],
+      [.27, 'golf', q => ({ p: [0, 2.6, .3, 0], sky: SKYB, acc: '#ffe23f', flash: .3 }), [icon('golf-3d'), w('our game', R + 'top:150px' + fs(90), .2, 'p'), w('Golf 3D', R + 'top:450px' + fs(180), .3)], 'coin'],
+      [.5, 'golf', q => ({ p: [clamp((q - 1) / 1.6), 0, .8, .1], sky: SKYB, acc: '#ffe23f' }), [w('swing for real', C + 'top:0px' + fs(150), .4)], 'whoosh'],
+      [.8, 'golf', q => ({ p: [1, 2.6, .5, 1], sky: SKYB, acc: '#ffe23f' }), [w('stays on', R + 'top:300px' + fs(140), .3), w('your phone', R + 'top:500px' + fs(115), .7, 'p')], 'coin']] },
+    { say: "It's on Google Play, and the first course is free. The link is below, with all of our sources. See you tomorrow.", cuts: [
+      [0, 'golf', q => ({ p: [1, 2.6, .3, .4], sky: SKYB, acc: '#ffe23f' }), [w('Google Play', R + 'top:330px' + fs(120), .2), w('course 1 free', R + 'top:540px' + fs(100), 1.4, 'p')]],
+      [.76, 'laptop', q => la(.12, 0, 1, SAN), [w('see you <b>tomorrow</b>', C + 'bottom:0px' + fs(145), .1)]]] },
+  ],
+});
+</script>
