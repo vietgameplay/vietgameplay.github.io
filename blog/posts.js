@@ -1,6 +1,7 @@
 // Blog posts, newest first. The home page and the blog page both read this list.
 // topic: "Search trend", "TikTok", "AI news", "Gaming news" or "Movies".
 const POSTS = [
+  { slug: "gta-6-sales-65-million-estimate", date: "2027-01-01", topic: "Gaming news", cover: "copies-cover.webp", title: "GTA 6 sales: 65 million copies, or 32.5 million?", summary: "A research firm says 65.4 million copies in 40 days. The publisher’s own number is half that. What is official, and what is an estimate." },
   { slug: "ai-chatbot-laws-january-2027", date: "2027-01-01", topic: "AI news", cover: "bots-cover.webp", title: "New AI chatbot laws: bots can’t pose as people", summary: "From 1 January 2027, California and Washington limit bots that pretend to be human. Who must follow the rules, and what to say to reach a person." },
   { slug: "accomplishment-cake-tiktok-trend", date: "2027-01-01", topic: "TikTok", cover: "cake-cover.webp", title: "How to make the TikTok accomplishment cake", summary: "A cake with a flag for every win of the year. What to write, what you need, how to film it, and how to keep the sticks safe." },
   { slug: "rose-parade-2027-new-date-time", date: "2027-01-01", topic: "Search trend", cover: "parade-cover.webp", title: "Rose Parade 2027: new date, time and how to watch", summary: "The parade is not on New Year’s Day. It moves to Saturday 2 January at 8 a.m. Pacific. Times by city, channels, tickets, and what did not change." },

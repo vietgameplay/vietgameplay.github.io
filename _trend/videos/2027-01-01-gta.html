@@ -1,0 +1,69 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2027-01-01-gta.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const EME = ['#1fae7a', '#04281e'], GOL = ['#ffc83a', '#7a4a0a'], SLA = ['#5a7a8a', '#0c161c'], SUN = ['#ff9a4a', '#5a2a5a'], ICE = ['#a0dcff', '#1a4a6a'], RED = ['#ff4a4a', '#3a0a12'], LEA = ['#a0d84a', '#1a4a1a'], KEY = ['#2f7bff', '#0a1450'];
+const ca = (a, b, y = 0, z = 0, s = EME, m = 0) => ({ p: [a, b, y, z], sky: s, mood: m });
+const fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: EME, acc: '#ffd23f', pop: '#ffd23f' },
+  music: { bpm: 138, root: 43, minor: true, drop: 13.4, speed: 1.06 },
+  lines: [
+
+    { say: 'Sixty-five million copies in forty days. That is the new number for G T A six.', cuts: [
+      [0, 'cases', q => ({ ...ca(0, Math.min(26, q * 13), 1.4, 1.2 - q * .1), flash: .6, shake: 14 }), [w('<b>65 million</b>', C + 'top:0px' + fs(200), .3), w('in 40 days', C + 'bottom:10px' + fs(160), 1.5)], 'boom coin']] },
+    { say: "There is just one problem. The company that sells the game never said it.", cuts: [
+      [0, 'face', q => ({ ...fc(1, RED, 2.4), shake: 24 }), [w('who said', R + 'top:270px' + fs(150), 1.5), w('that?', R + 'top:470px' + fs(200), 1.9, 'r')], 'boom no']] },
+    { say: 'And the number it did give is half as big.', cuts: [
+      [0, 'cases', q => ({ ...ca(13, 26 - 26 * 0, 0, 1, GOL, 1), shake: 12 }), [w('½', L + 'top:80px' + fs(330), .9)], 'whoosh coin']] },
+    { before: 1.9, say: 'So let us look at what is official, what is a guess, and how you can tell the difference.', cuts: [
+      [0, 'cases', q => ({ ...ca(Math.min(13, q * 9), Math.min(26, q * 14), 0, .3 + q * .2, SUN), flash: 1, shake: 40 }), [w('GTA 6', L + 'top:20px' + fs(210), .1), w('real sales?', R + 'bottom:10px' + fs(150), .5, 'p')], 'rise boom'],
+      [.6, 'read', q => ({ p: [0, 0, 0, 0], mood: 2, sky: SLA }), [w('fact or guess', C + 'top:0px' + fs(170), .2)], 'tick']] },
+    { say: 'Official number one. Thirty-two and a half million copies. That comes from Take-Two, the company behind Rockstar. But listen. Those were sold before the game came out.', cuts: [
+      [0, 'stamp', q => ({ p: [q < .7 ? up(q, .35, .25) : 1 - up(q, .8, .4), 1.8, 0, q > .7 ? 1 : 0], sky: EME, shake: 8 }), [w('32.5M', R + 'top:240px' + fs(210), 1.3), w('official', R + 'top:500px' + fs(150), .8, 'p')], 'boom'],
+      [.66, 'cases', q => ca(13, 0, -.6, 1.4, LEA, 0), [w('pre-orders', C + 'top:0px' + fs(190), .8)], 'click']] },
+    { say: 'Official number two. Three point seven nine billion dollars. That is what shops and stores sold on the first day.', cuts: [
+      [0, 'gold', q => ({ p: [.2, .9, .6, 1.6], mood: 3, sky: GOL }), [w('$3.79B', R + 'top:240px' + fs(190), 1.2), w('day one', R + 'top:490px' + fs(160), 3.6, 'p')], 'boom coin']] },
+    { say: 'And after that? Nothing. At the end of December, those were still the only official sales numbers.', cuts: [
+      [0, 'door', q => ({ p: [1 - up(q, .8, .5), 0, .8, 0], sky: SLA }), [w('nothing', C + 'bottom:10px' + fs(220), 1.1, 'r')], 'whoosh boom']] },
+    { say: 'So who counted to sixty-five? A research company called Alinea Analytics. It follows game sales from the outside, and makes an estimate.', cuts: [
+      [0, 'read', q => ({ p: [.2, 0, 0, 0], sky: ICE }), [w('Alinea', C + 'top:0px' + fs(200), 2.3)], 'whoosh'],
+      [.62, 'xray', q => ({ p: [up(q, .2, 1.4), 0, 0, 0], sky: SUN }), [w('from outside', C + 'top:0px' + fs(170), .3), w('= estimate', C + 'bottom:10px' + fs(170), 1.7, 'p')], 'click']] },
+    { say: 'Its count goes like this. Forty-five million after the first weekend. Fifty-three after a week. Sixty on the tenth of December. And sixty-five point four on the twenty-eighth.', cuts: [
+      [0, 'cases', q => ({ ...ca(0, q < 2.6 ? 18 * up(q, 1.3, .8) : q < 4.6 ? 21 : q < 6.8 ? 24 : 26, -2.6, .4, LEA) }), [w('45M', L + 'top:20px' + fs(150), 1.6), w('53M', L + 'top:230px' + fs(150), 3.6), w('60M', L + 'top:440px' + fs(150), 5.0), w('65.4M', L + 'top:660px' + fs(170), 7.4, 'p')], 'tick tick']] },
+    { say: "And the money? Alinea says five point seven billion dollars. But that is the full price in the shop. The stores take a share, so Take-Two does not keep it all.", cuts: [
+      [0, 'heap', q => ({ p: [Math.min(2, q * .4), 0, 0, 0], sky: GOL }), [w('<b>$5.7B</b>', C + 'top:10px' + fs(240), 1.8)], 'coin'],
+      [.52, 'slice', q => ({ p: [up(q, 1.2, .8), 0, .6, 0], sky: RED }), [w("stores' share", C + 'bottom:10px' + fs(165), 1.0, 'r')], 'whoosh no']] },
+    { say: "Could the estimate be wrong? Yes. The reports we read don't explain how it is made. Could it be close? Also yes.", cuts: [
+      [0, 'face', q => fc(2, SLA, 2.2), [w('wrong?', R + 'top:250px' + fs(180), .5), w('maybe', R + 'top:480px' + fs(180), 1.3, 'r')], 'no'],
+      [.68, 'face', q => fc(0, EME, 2.2, .8), [w('close?', R + 'top:250px' + fs(180), .3), w('maybe', R + 'top:480px' + fs(180), 1.1, 'p')], 'coin']] },
+    { say: 'Now, the strange part. You would think Christmas Day was the biggest day of the week. It was not.', cuts: [
+      [0, 'gifts', q => ({ p: [Math.min(4, q * 1.2), 0, .8, 0], sky: RED }), [w('Christmas?', C + 'top:0px' + fs(200), 1.3)], 'coin coin'],
+      [.78, 'face', q => ({ ...fc(1, RED, 2.6), shake: 20 }), [w('nope', R + 'top:360px' + fs(240), .1, 'r')], 'no']] },
+    { say: 'It was the day after. Alinea says it brought in two and a half times as much. Because on Christmas Day, people were busy unwrapping the new console.', cuts: [
+      [0, 'podium', q => ({ p: [.7, .7 + 1.05 * up(q, .4, .8), 0, .4], sky: ICE }), [w('25 Dec', L + 'bottom:10px' + fs(150), .3), w('26 Dec', R + 'bottom:10px' + fs(150), .8, 'p'), w('<b>×2.5</b>', C + 'top:0px' + fs(200), 2.4)], 'boom coin'],
+      [.62, 'pad', q => ({ p: [0, 0, 1, 0], sky: SUN }), [w('unwrap first', C + 'top:0px' + fs(170), .6)], 'click']] },
+    { say: "And remember, this is only on consoles. There is no P C version. Rockstar hasn't announced one.", cuts: [
+      [0, 'pad', q => ({ p: [0, 2, .6, 0], sky: EME }), [w('PS5 + Xbox', R + 'top:170px' + fs(125), .8)], 'click'],
+      [.48, 'laptop', q => ({ p: [.25, 0, 1, 0], sky: SLA }), [w('no PC version', C + 'bottom:0px' + fs(165), .3, 'r')], 'no']] },
+    { say: 'When will we know more? Take-Two reports on October to December next. Last year, that came on the third of February. We found no official date for this year.', cuts: [
+      [0, 'door', q => ({ p: [up(q, .6, 1.4), 1.8, .6, 0], sky: GOL }), [w('last year', R + 'top:230px' + fs(130), 4.0), w('3 February', R + 'top:420px' + fs(125), 4.4, 'p')], 'rise'],
+      [.72, 'sand', q => ({ p: [.6 + q * .06, 0, 0, 0], sky: SLA }), [w('2027: no date yet', C + 'top:10px' + fs(140), .5)], 'tick']] },
+    { say: 'So when you see a big number, ask two questions. Who counted? And what did they count? Copies, money and players are three different things.', cuts: [
+      [0, 'face', q => ({ ...fc(0, LEA, 2), flash: .3, shake: 14 }), [w('<b>1</b> who?', R + 'top:240px' + fs(190), 2.1), w('<b>2</b> what?', R + 'top:490px' + fs(180), 3.1)], 'boom tick'],
+      [.56, 'judges', q => ({ p: [up(q, .2, 1), 0, 1, 1], sky: SUN }), [w('copies', L + 'top:10px' + fs(112), .2), w('money', C + 'top:10px' + fs(112), .8), w('players', R + 'top:10px' + fs(112), 1.4)], 'coin tick']] },
+    { say: 'Our view? A huge hit, that is certain. Exactly sixty-five million? That is not.', cuts: [
+      [0, 'party', q => ({ p: [0, 0, 0, 0], sky: EME }), [w('huge hit: yes', C + 'bottom:10px' + fs(170), .8, 'p')], 'coin'],
+      [.52, 'cases', q => ca(13, 26, 0, .8, SLA, 2), [w('65.4M: not sure', C + 'bottom:0px' + fs(150), .8, 'r')], 'no']] },
+    { say: 'So, what will the next official number be? Write your guess in the comments, and we will all see who was right.', cuts: [
+      [0, 'cases', q => ca(13, 13 + 13 * Math.abs(Math.sin(q * 1.4)), 0, 1, GOL), [w('your guess?', C + 'bottom:10px' + fs(190), .7)], 'rise']] },
+    { say: 'And if you would rather play with keys, start with your phone. Keyboard Mapper is our Android app. Connect a keyboard, put a key on your touch game, and it taps that spot. It does not run G T A six.', cuts: [
+      [0, 'keys', q => ({ p: [0, 0, 0, 0], sky: KEY, acc: '#35e0ff' }), [w('real keys', C + 'bottom:10px' + fs(190), .8)], 'click click'],
+      [.27, 'keys', q => ({ p: [0, 3.4, 0, 0], sky: KEY, acc: '#35e0ff', flash: .3 }), [icon('keyboard-mapper'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Keyboard', R + 'top:410px' + fs(135), .1), w('Mapper', R + 'top:560px' + fs(135), .3), w('for touch games', R + 'top:760px' + fs(84), 1.8)], 'coin click']] },
+    { say: "It's on Google Play. The link is below, with all of our sources. Who counted? Always ask.", cuts: [
+      [0, 'keys', q => ({ p: [0, 3.4, 0, 0], sky: KEY, acc: '#35e0ff' }), [w('Google Play', R + 'top:330px' + fs(125), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.66, 'cases', q => ca(13, 26, 0, 1, EME), [w('who counted?', C + 'bottom:10px' + fs(180), .1)], 'boom coin']] },
+  ],
+});
+</script>
