@@ -1,0 +1,68 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2027-01-01-parade.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const ROS = ['#ff9ab8', '#a01a4a'], DAW = ['#ffc48a', '#c2415a'], STO = ['#7a8aa8', '#1a2238'], GRE = ['#8adf9a', '#1a6a4a'], SKB = ['#8ad4ff', '#2a6ab0'], NIG = ['#4a3a7a', '#120a26'], PUR = ['#b04ad8', '#2a0a4a'], RED = ['#ff4a4a', '#4a0a1a'];
+const fl = (y = 0, z = 0, s = ROS, a = 1, v = 1.6) => q => ({ p: [q * v, y, z, a], sky: s }), td = (d, y = 0, z = 0, s = SKB) => ({ p: [d, y, z, 0], sky: s }), ra = (on, y = 0, s = STO, m = 1) => ({ p: [on, y, 0, 0], sky: s, mood: m });
+const fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: ROS, acc: '#ffd23f', pop: '#ffe14a' },
+  music: { bpm: 126, root: 53, minor: false, drop: 13.2, speed: 1.06 },
+  lines: [
+
+    { say: "If you get up early for the Rose Parade on New Year's Day, you will be looking at an empty street.", cuts: [
+      [0, 'float', q => ({ ...fl(0, 2.4 - q * .3)(q), flash: .6, shake: 14 }), [w('Rose Parade', C + 'bottom:10px' + fs(200), .1)], 'boom coin'],
+      [.55, 'rain', q => ({ ...ra(1), shake: 18 }), [w('empty street', C + 'bottom:10px' + fs(185), .5, 'r')], 'no']] },
+    { say: 'Because this year, for the first time ever, the weather pushed it back.', cuts: [
+      [0, 'twodays', q => ({ ...td(up(q, .5, 1.1), 0, 1.4, RED), shake: 20 }), [w('not Friday', C + 'bottom:0px' + fs(210), .9, 'r')], 'whoosh boom']] },
+    { say: 'And if you miss the new time, you miss the whole show.', cuts: [
+      [0, 'sand', q => ({ p: [Math.min(1, q * .35), 0, 0, 0], mood: 1, sky: DAW }), [w('new time!', C + 'top:0px' + fs(220), .5)], 'tick tick']] },
+    { before: 1.9, say: 'So here is the new day, the hour where you live, where to watch it, and the one thing that did not move.', cuts: [
+      [0, 'float', q => ({ ...fl(0, 1 + q * .3, GRE)(q), flash: 1, shake: 40 }), [w('Rose Parade', L + 'top:20px' + fs(150), .1), w('2027', R + 'bottom:10px' + fs(230), .5, 'p')], 'rise boom'],
+      [.62, 'face', q => fc(1, SKB, 2.2), [w('1 thing', R + 'top:290px' + fs(170), .3), w('stayed', R + 'top:510px' + fs(170), 1.0, 'p')], 'tick']] },
+    { say: 'The new day is Saturday, the second of January. Eight in the morning in Pasadena, California.', cuts: [
+      [0, 'twodays', q => ({ ...td(1, 3, .8, GRE), flash: .4, shake: 14 }), [w('Saturday', R + 'top:170px' + fs(150), .4), w('2 January', R + 'top:380px' + fs(140), 1.2, 'p'), w('8 a.m. PT', R + 'top:620px' + fs(150), 2.6)], 'boom click']] },
+    { say: 'That is ten in Chicago. Eleven in New York. And four in the afternoon in London.', cuts: [
+      [0, 'worlds', q => ({ p: [Math.min(3, 1 + q * .7), 0, .6, 0], sky: NIG }), [w('Chicago 10', L + 'bottom:20px' + fs(105), .3), w('New York 11', C + 'top:0px' + fs(150), 1.5, 'p'), w('London 16:00', R + 'bottom:20px' + fs(105), 2.9)], 'click click']] },
+    { say: 'The organisers confirmed it on the thirty-first of December, after talks with safety officials and the National Weather Service.', cuts: [
+      [0, 'stamp', q => ({ p: [q < .7 ? up(q, .35, .25) : 1 - up(q, .8, .4), 1.6, 0, q > .7 ? 1 : 0], sky: ROS, shake: 8 }), [w('official', R + 'top:240px' + fs(175), .8, 'p'), w('31 December', R + 'top:490px' + fs(115), 1.6)], 'boom']] },
+    { say: 'Why? A powerful storm. The forecast for Friday was five to eight inches of rain around Los Angeles, with strong wind and a risk of floods.', cuts: [
+      [0, 'rain', q => ({ ...ra(1, 1.6), shake: 14 }), [w('5 to 8', R + 'top:240px' + fs(210), 1.9), w('inches of rain', R + 'top:490px' + fs(105), 2.5)], 'whoosh'],
+      [.68, 'face', q => fc(1, STO, 2.4, .9), [w('+ wind', R + 'top:250px' + fs(180), .2), w('+ floods', R + 'top:490px' + fs(165), 1.0, 'r')], 'no']] },
+    { say: 'Saturday looks better. One report said a thirty percent chance of rain before ten, and then mostly sun.', cuts: [
+      [0, 'rain', q => ({ ...ra(0, 1.6, SKB, 0) }), [w('30% rain', R + 'top:240px' + fs(155), 1.5), w('then sun', R + 'top:470px' + fs(165), 3.6, 'p')], 'coin']] },
+    { say: 'The parade has been cancelled before. Three times in the Second World War, and once in the pandemic. But rain had never moved it. Until now.', cuts: [
+      [0, 'read', q => ({ p: [.1, 0, 0, 0], mood: 2, sky: NIG }), [w('war: 3 times', L + 'top:10px' + fs(120), 1.6), w('2021: once', R + 'top:10px' + fs(120), 3.4)], 'click click'],
+      [.66, 'float', q => fl(-.6, 1.2, STO, .2, .3)(q), [w('rain: first time', C + 'bottom:10px' + fs(165), .3, 'p')], 'boom']] },
+    { say: 'So, where can you watch? In the United States, N B C, C N N and K T L A all plan to show it live, from eight to ten, Pacific time.', cuts: [
+      [0, 'phone', q => ({ p: [.7, 0, 0, 0], sky: PUR }), [w('where?', R + 'top:330px' + fs(210), .3)], 'click'],
+      [.27, 'party', q => ({ p: [.4, 2.3, 0, 0], sky: DAW }), [w('NBC', R + 'top:120px' + fs(190), .5), w('CNN', R + 'top:350px' + fs(190), 1.0), w('KTLA', R + 'top:580px' + fs(190), 1.5), w('8 to 10 PT', R + 'top:830px' + fs(120), 3.2, 'p')], 'coin tick tick']] },
+    { say: 'If you always watch on A B C, look twice. This year the live show is on E S P N News, and in the E S P N app.', cuts: [
+      [0, 'face', q => fc(2, SKB, 2.2), [w('ABC?', R + 'top:250px' + fs(230), .6), w('look twice', R + 'top:520px' + fs(130), 1.6, 'r')], 'no'],
+      [.5, 'film', q => ({ p: [.8, 0, 1, 0], sky: GRE }), [w('ESPNEWS', L + 'top:10px' + fs(150), .5, 'p'), w('ESPN app', R + 'bottom:10px' + fs(150), 1.7)], 'coin']] },
+    { say: 'Did you set a recording? Check it. It may still be waiting for Friday.', cuts: [
+      [0, 'twodays', q => ({ ...td(up(q, 1.6, 1), 0, 1.2, NIG), shake: 10 }), [w('check it!', C + 'bottom:0px' + fs(200), 1.0, 'p')], 'tick click']] },
+    { say: 'Have you got a ticket? Keep it. The official site is updating the details on tickets, parking and closed roads. Read it before you leave home.', cuts: [
+      [0, 'mail', q => ({ p: [up(q, .2, .8), 1.6, .6, .6], sky: DAW }), [w('ticket?', R + 'top:240px' + fs(180), .3), w('keep it', R + 'top:480px' + fs(180), 1.1, 'p')], 'coin'],
+      [.3, 'phone', q => ({ p: [.9, 0, 0, 0], sky: ROS }), [w('tournament', R + 'top:300px' + fs(120), .5), w('ofroses.com', R + 'top:450px' + fs(120), .7), w('read first', R + 'top:680px' + fs(130), 3.4, 'p')], 'click']] },
+    { say: "Now, the one thing that did not move. The Rose Bowl game. That's still on Friday, at five in the afternoon, Pacific time.", cuts: [
+      [0, 'face', q => ({ ...fc(0, GRE, 2.4), flash: .5, shake: 16 }), [w('did not', R + 'top:270px' + fs(170), .8), w('move', R + 'top:490px' + fs(200), 1.2, 'p')], 'boom'],
+      [.42, 'podium', q => ({ p: [1.2, 1.2, 0, .8], sky: GRE }), [w('Rose Bowl', C + 'top:0px' + fs(180), .1), w('Friday 5 p.m. PT', C + 'bottom:10px' + fs(135), 1.4, 'p')], 'coin']] },
+    { say: 'So this year it is backwards. Football first. Flowers second.', cuts: [
+      [0, 'judges', q => ({ p: [up(q, .8, 1), 0, 1, 1], sky: DAW }), [w('football 1st', C + 'top:0px' + fs(160), 1.1)], 'whoosh'],
+      [.7, 'float', q => fl(0, 2.2, ROS)(q), [w('flowers 2nd', C + 'bottom:10px' + fs(185), .1, 'p')], 'boom']] },
+    { say: 'One warning. This is weather, and plans can change again. So look at the official page on Saturday morning.', cuts: [
+      [0, 'snow', q => ({ p: [1.6, .4, 0, 0], mood: 1, sky: STO }), [w('it can', R + 'top:250px' + fs(170), 1.4), w('change', R + 'top:470px' + fs(180), 1.9, 'r')], 'no']] },
+    { say: 'So, would you stand in the cold for flowers? Or watch from the sofa? Tell us in the comments.', cuts: [
+      [0, 'float', q => fl(1.2, 2.6, SKB)(q), [w('street', R + 'top:60px' + fs(150), .6)], 'rise'],
+      [.42, 'twins', q => ({ p: [-.2, 0, 1, .4], sky: PUR }), [w('or sofa?', C + 'top:0px' + fs(210), .2, 'p')], 'coin']] },
+    { say: 'And if you go, bring home one good photo. CamPose is our iPhone app. It puts an outline on the screen. Your friend stands in it. Then you take the picture.', cuts: [
+      [0, 'photos', q => ({ p: [Math.min(1, q * .5), 0, .8, 0], sky: PUR, acc: '#ff8af0' }), [w('1 good photo', C + 'bottom:10px' + fs(160), .8)], 'whoosh'],
+      [.27, 'film', q => ({ p: [1, 2.6, 1, 0], sky: PUR, acc: '#ff8af0', flash: .3 }), [icon('campose'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('CamPose', R + 'top:410px' + fs(170), .1), w('70 pose outlines', R + 'top:630px' + fs(84), 1.4)], 'coin click']] },
+    { say: "It's on the App Store. The link is below, with all of our sources. See you on Saturday.", cuts: [
+      [0, 'film', q => ({ p: [.6, 2.6, 1, 0], sky: PUR, acc: '#ff8af0' }), [w('App Store', R + 'top:330px' + fs(135), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.68, 'float', q => fl(0, 1.8, ROS)(q), [w('Saturday, 8 a.m. PT', C + 'bottom:10px' + fs(140), .1)], 'boom coin']] },
+  ],
+});
+</script>
