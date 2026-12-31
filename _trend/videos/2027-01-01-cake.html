@@ -1,0 +1,66 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2027-01-01-cake.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const TEA = ['#4ad8c8', '#0a5a66'], CRE = ['#ffe0a8', '#c8643c'], BLU = ['#6ab8ff', '#1a3a8a'], MIN = ['#a8f0c8', '#1a7a6a'], LIL = ['#b8a0ff', '#4a2a8a'], NIG = ['#2a4a6a', '#08121e'], COR = ['#ff8a6a', '#7a1a2a'], CAN = ['#8a1f2b', '#2a0610'];
+const wi = (n, y = 0, z = 0, a = .3, s = TEA, m = 0) => ({ p: [Math.min(6, n), y, z, a], sky: s, mood: m });
+const fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: TEA, acc: '#ffd84a', pop: '#fff04a' },
+  music: { bpm: 112, root: 57, minor: false, drop: 13.8, speed: 1.06 },
+  lines: [
+
+    { say: "This cake has a flag for every time you didn't give up.", cuts: [
+      [0, 'wins', q => ({ ...wi(q * 2.4, -.6, 2.4 - q * .3, 1), flash: .6, shake: 14 }), [w('your year', C + 'top:0px' + fs(200), .3), w('in one cake', C + 'bottom:0px' + fs(170), 1.3, 'p')], 'boom coin']] },
+    { say: 'It is called an accomplishment cake. And one of these videos on TikTok has seven hundred and fifty thousand likes.', cuts: [
+      [0, 'wins', q => wi(6, -1.2, 3.8, .3, CRE), [w('accomplishment', C + 'bottom:10px' + fs(150), .5)], 'whoosh'],
+      [.45, 'party', q => ({ p: [0, 0, 0, 0], sky: LIL }), [w('<b>750K</b> likes', C + 'bottom:10px' + fs(220), 1.0)], 'coin']] },
+    { say: 'But there is a trap. You may think your year was too small for a cake.', cuts: [
+      [0, 'face', q => ({ ...fc(2, NIG, 2.2), shake: 18 }), [w('too small?', R + 'top:360px' + fs(140), 1.6, 'r')], 'boom no']] },
+    { before: 1.9, say: "It wasn't. So here is what to write, what you need, how to do it safely, and how to film it.", cuts: [
+      [0, 'wins', q => ({ ...wi(2 + q * 2, 0, .8 + q * .3, 1, MIN), flash: 1, shake: 40 }), [w('win', L + 'top:20px' + fs(220), .1), w('cake', R + 'bottom:10px' + fs(250), .5, 'p')], 'rise boom'],
+      [.62, 'read', q => ({ p: [0, 0, 0, 0], sky: BLU }), [w('step by step', C + 'top:0px' + fs(170), .2)], 'tick']] },
+    { say: 'The idea is simple. Everybody writes down something they are proud of from the last year. And puts it in the cake.', cuts: [
+      [0, 'stamp', q => ({ p: [0, 1.4, 0, 0], sky: CRE }), [w('write it', R + 'top:330px' + fs(170), 1.0)], 'click'],
+      [.66, 'wins', q => wi(up(q, .3, .6), -.4, 2, .6, TEA), [w('stick it in', C + 'bottom:0px' + fs(180), .3, 'p')], 'boom']] },
+    { say: 'You read it out loud, and everybody claps. The same clap for everyone. New job? Clap. Started therapy? Clap.', cuts: [
+      [0, 'mic', q => ({ p: [.8, 0, 1, 0], sky: COR }), [w('say it', L + 'top:10px' + fs(190), .3)], 'click'],
+      [.35, 'judges', q => ({ p: [1, 0, 1, 1], sky: MIN }), [w('same clap', C + 'top:0px' + fs(190), .3)], 'coin'],
+      [.62, 'twins', q => ({ p: [-.4, 0, 1.2, 1], sky: BLU }), [w('new job', L + 'bottom:10px' + fs(150), .1), w('therapy', R + 'bottom:10px' + fs(150), 1.6, 'p')], 'coin tick']] },
+    { say: 'The trend showed up in the middle of November, twenty twenty-five. It looks like the older hear me out cakes. But it is kinder.', cuts: [
+      [0, 'sand', q => ({ p: [.3 + q * .1, 0, 0, 0], sky: LIL }), [w('Nov 2025', C + 'top:10px' + fs(200), 1.4)], 'whoosh'],
+      [.55, 'face', q => fc(0, CRE, 2.2), [w('kinder', R + 'top:360px' + fs(210), 1.9, 'p')], 'coin']] },
+    { say: "And here is the good news for bad bakers. It doesn't have to be a cake. People use pies, brownies and rolls.", cuts: [
+      [0, 'snacks', q => ({ p: [0, 0, .8, 0], sky: BLU }), [w('no baking', C + 'top:0px' + fs(190), .9), w('needed', C + 'bottom:10px' + fs(190), 1.6, 'p')], 'boom']] },
+    { say: 'Step one. Pick something soft and thick. It has to hold a stick.', cuts: [
+      [0, 'wins', q => ({ ...wi(0, 1.6, .6, .2, MIN), shake: 14, flash: .3 }), step(1, 'soft', 'and thick', 140), 'boom click']] },
+    { say: 'Step two. Make the flags. Small pieces of paper, long wooden sticks, and tape. Keep the paper above the icing.', cuts: [
+      [0, 'wins', q => ({ ...wi(1 + q * .6, 2.6, 1, .3, LIL), shake: 14, flash: .3 }), step(2, 'paper', '+ long sticks', 110), 'boom tick']] },
+    { say: 'Step three. Write small wins. Not, I had a great year. Try this. I called my mother every Sunday.', cuts: [
+      [0, 'stamp', q => ({ p: [0, 2.2, 0, 0], sky: COR, shake: 14, flash: .3 }), step(3, 'small', 'and real', 140), 'boom click'],
+      [.55, 'phone', q => ({ p: [.6, 0, 0, 0], sky: CRE }), [w('called mum', R + 'top:300px' + fs(125), .5), w('every Sunday', R + 'top:500px' + fs(105), 1.2, 'p')], 'coin']] },
+    { say: 'Stuck? Ask three questions. What was hard? What did I finish? And what would surprise me from last January?', cuts: [
+      [0, 'face', q => fc(2, TEA, 2), [w('hard?', R + 'top:120px' + fs(150), 1.6), w('finished?', R + 'top:360px' + fs(150), 2.5), w('surprising?', R + 'top:600px' + fs(130), 3.7, 'p')], 'tick tick']] },
+    { say: 'Step four. Take turns. Read it, stick it in, and stop. Give people time to clap.', cuts: [
+      [0, 'wins', q => ({ ...wi(2 + up(q, 1.8, .6), 2.6, .8, 1, BLU), shake: 14, flash: .3 }), step(4, 'take turns', 'then stop', 115), 'boom coin']] },
+    { say: 'Now, safety. Count the sticks before, and count them again after. Nobody wants to bite one. And keep them away from small children.', cuts: [
+      [0, 'wins', q => ({ ...wi(6, -1.3, 3.6, .3, COR, 1), shake: 20 }), [w('count them', C + 'bottom:10px' + fs(180), .8, 'r')], 'boom no'],
+      [.42, 'wall', q => ({ p: [q * 8, 0, 0, 0], sky: NIG }), [w('before = after', C + 'top:0px' + fs(150), .2)], 'tick tick']] },
+    { say: 'Want to film it? Put the phone at the height of the cake. Film one hand, one flag, one clap. Cut. Then the next person.', cuts: [
+      [0, 'film', q => ({ p: [.3, 0, 1, 0], sky: LIL }), [w('phone low', C + 'top:0px' + fs(180), 1.4)], 'click'],
+      [.45, 'wins', q => wi(2 + Math.floor(q * 1.4), -.8, 2.8, 1, TEA), [w('flag', L + 'top:10px' + fs(170), .5), w('clap', R + 'top:10px' + fs(170), 1.3, 'p')], 'whoosh coin']] },
+    { say: "One honest note. We haven't made this cake ourselves. The steps come from the videos we saw, and a guide that we read. The safety tips are ours.", cuts: [
+      [0, 'read', q => ({ p: [.2, 0, 0, 0], mood: 2, sky: NIG }), [w('not baked by us', C + 'top:10px' + fs(150), 1.3)], 'tick']] },
+    { say: 'So what goes on your first flag? Write it in the comments. Small ones count.', cuts: [
+      [0, 'wins', q => wi(up(q, .6, .7), 0, 1.6, .8, CRE), [w('flag <b>1</b> is…', C + 'bottom:10px' + fs(190), .5)], 'rise']] },
+    { say: 'And one last thing. Paper flags and real flames are a bad mix. Candle, Happy Birthday, is our iPhone app. A candle that flickers on the screen. Blow into the microphone, and it goes out.', cuts: [
+      [0, 'wins', q => ({ ...wi(6, 0, 1.6, .2, CAN, 1), acc: '#ffb020' }), [w('no real fire', C + 'bottom:10px' + fs(170), 1.6, 'r')], 'no'],
+      [.34, 'desk', q => ({ p: [1, 4, 1, 0], sky: CAN, acc: '#ffb020', flash: .3 }), [icon('candle'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Candle', R + 'top:410px' + fs(190), .4), w('Happy Birthday', R + 'top:630px' + fs(84), .9)], 'coin'],
+      [.74, 'cake', q => ({ p: [1 - clamp((q - 1.5) * 3), 2.6, 0, 0], mood: 1, zoom: 1.4, sky: CAN, acc: '#ffb020' }), [w('blow', R + 'top:270px' + fs(230), .2), w('it out', R + 'top:520px' + fs(200), 1.3, 'p')], 'whoosh']] },
+    { say: "It's on the App Store. The link is below, with all of our sources. You made it to January. That counts.", cuts: [
+      [0, 'desk', q => ({ p: [1, 4, 1, 0], sky: CAN, acc: '#ffb020' }), [w('App Store', R + 'top:330px' + fs(135), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.62, 'wins', q => wi(6, 0, 1.4, 1, TEA), [w('that counts', C + 'bottom:10px' + fs(200), .9)], 'boom coin']] },
+  ],
+});
+</script>
