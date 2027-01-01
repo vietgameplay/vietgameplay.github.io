@@ -1,0 +1,72 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2027-01-02-bird.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const SNO = ['#dfe8ff', '#6a78b8'], PIN = ['#ff9ad0', '#6a1a5a'], DUS = ['#5a5a9a', '#14122e'], MIN = ['#a8f0d8', '#2a7a6a'], PEA = ['#ffc09a', '#a04a3a'], FIR = ['#8a3a1a', '#1a0806'];
+const bi = (c, y = 0, z = 0, a = .2, s = SNO, m = 0) => ({ p: [c, y, z, a], sky: s, mood: m });
+const fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: SNO, acc: '#ffd23f', pop: '#ffe04a' },
+  music: { bpm: 100, root: 41, minor: true, drop: 13.4, speed: 1.06 },
+  lines: [
+
+    { say: 'For three years, people online repeated one sentence. You will understand it in twenty twenty-seven.', cuts: [
+      [0, 'bird', q => ({ ...bi(1, 0, 3 - q * .5, .1, DUS, 2), flash: .7, shake: 30 }), [w('3 years', C + 'top:0px' + fs(200), .3), w('1 sentence', C + 'bottom:10px' + fs(170), 1.6, 'p')], 'boom'],
+      [.5, 'bird', q => ({ ...bi(1, 0, -3.5 + q * .9, .1, DUS, 2) }), [w('you will understand', C + 'top:0px' + fs(145), .2), w('in 2027', C + 'bottom:10px' + fs(200), 1.5, 'p')], 'rise']] },
+    { say: 'Well. Here we are.', cuts: [
+      [0, 'bird', q => ({ ...bi(1, 0, 3.6, .1, DUS, 0), shake: 20, flash: .5 }), [w('2027', C + 'bottom:0px' + fs(230), .5)], 'boom']] },
+    { say: 'And the big secret is... nothing.', cuts: [
+      [0, 'bird', q => ({ ...bi(1 - up(q, 1.5, .7), 0, 1, .2 + .8 * up(q, 1.5, .4), PIN, q > 1.6 ? 1 : 0) }), [w('nothing', C + 'bottom:0px' + fs(230), 1.7, 'r')], 'tick no']] },
+    { before: 1.9, say: 'This is the story of the twenty twenty-seven bird. And how to turn into one, with two towels and a sheet of paper.', cuts: [
+      [0, 'bird', q => ({ ...bi(1, 0, q * .5, .5 + .4 * Math.sin(q * 5), PIN), flash: 1, shake: 40 }), [w('the 2027 bird', C + 'top:0px' + fs(185), .1), w('explained', C + 'bottom:10px' + fs(170), .6, 'p')], 'rise boom'],
+      [.52, 'kit', q => ({ p: [Math.min(3, q * 1.3), 0, .6, 0], sky: MIN }), [w('+ make one', C + 'top:0px' + fs(180), .8, 'p')], 'click click']] },
+    { say: 'It began in September twenty twenty-three. A creator called Drev F X posted a giant shaggy bird, standing in the ice. It was made with A I.', cuts: [
+      [0, 'snow', q => ({ p: [1.6, .6, 1, 0], sky: SNO, mood: 2 }), [w('September', R + 'top:230px' + fs(120), .6), w('2023', R + 'top:400px' + fs(200), 1.4, 'p')], 'whoosh'],
+      [.36, 'bird', q => bi(1, 1.8, .8 + q * .2, .1, SNO, 2), [w('@drevfx', R + 'top:250px' + fs(125), .3, 'n'), w('made with AI', R + 'top:640px' + fs(95), 3.6, 'p')], 'boom']] },
+    { say: 'Fans gave it two names. The erosion bird. And the opium bird. That second one comes from a record label called Opium, because the coat looks like something its artists would wear.', cuts: [
+      [0, 'bird', q => bi(1, -1.9, 1.4, .2, PEA), [w('erosion bird', L + 'top:20px' + fs(135), 1.6), w('opium bird', L + 'bottom:10px' + fs(150), 2.9, 'p')], 'whoosh tick'],
+      [.44, 'mic', q => ({ p: [.4, 0, .6, 0], sky: PIN }), [w('the coat', C + 'bottom:10px' + fs(190), 2.6)], 'whoosh']] },
+    { say: 'Then, in October, came the sentence. You will understand only in twenty twenty-seven. Nobody explained it. That was the joke.', cuts: [
+      [0, 'mail', q => ({ p: [up(q, .6, .8), 0, .6, .4], sky: DUS }), [w('only in 2027', C + 'top:0px' + fs(180), 2.6)], 'whoosh boom'],
+      [.62, 'face', q => fc(2, PEA, 2.2), [w('what?', R + 'top:250px' + fs(180), .3), w('why?', R + 'top:470px' + fs(180), 1.1, 'r')], 'no']] },
+    { say: 'So people waited. And now that the year is here, the bird is back all over its TikTok tag.', cuts: [
+      [0, 'sand', q => ({ p: [Math.min(1, .5 + q * .3), 0, 0, 0], sky: DUS }), [w('waiting…', C + 'top:0px' + fs(180), .4)], 'tick tick'],
+      [.33, 'bird', q => bi(1, 0, .4 + q * .5, .6 + .4 * Math.sin(q * 7), PIN), [w('#2027bird', C + 'top:0px' + fs(170), .8, 'n')], 'boom coin']] },
+    { say: 'Some people say: now I understand. Others say: I still have no idea. And both are right, because there is nothing to understand.', cuts: [
+      [0, 'twins', q => ({ p: [1.5, 0, .4, .5], sky: MIN }), [w('I get it', L + 'top:10px' + fs(135), 1.2, 'p'), w("I don't", R + 'top:10px' + fs(135), 3.1, 'r')], 'coin no'],
+      [.6, 'bird', q => bi(1, 0, 1.6, .1, SNO), [w('both are right', C + 'bottom:10px' + fs(175), .5)], 'rise']] },
+    { say: 'The easiest version needs only two pictures. Birds in twenty twenty-six. And birds in twenty twenty-seven.', cuts: [
+      [0, 'film', q => ({ p: [.5, 0, .8, 0], sky: PEA }), [w('2 shots', C + 'top:0px' + fs(190), 1.4)], 'click'],
+      [.44, 'snow', q => ({ p: [0, .8, 0, 0], sky: MIN }), [w('2026', C + 'bottom:0px' + fs(210), .5)], 'click'],
+      [.72, 'bird', q => ({ ...bi(1, 0, 1.4, .1, SNO), shake: 24, flash: .6 }), [w('2027', C + 'bottom:0px' + fs(230), .4, 'p')], 'boom']] },
+    { say: "Want to be the bird? You don't need A I. Here is our version, in three steps.", cuts: [
+      [0, 'face', q => fc(0, PIN, 2.2, .8), [w('no AI', R + 'top:250px' + fs(180), 1.5), w('needed', R + 'top:470px' + fs(160), 1.9, 'p')], 'coin'],
+      [.56, 'kit', q => ({ p: [Math.min(3, q * 2), 0, .4, 0], sky: MIN }), [w('3 steps', C + 'top:0px' + fs(200), .5)], 'click click']] },
+    { say: 'Step one. Two big towels. Put one around your shoulders, and the other over your head, like a hood. Keep your face free.', cuts: [
+      [0, 'kit', q => ({ p: [1, -.9, 2.2, 0], sky: MIN }), [w('<b>1</b>', R + 'top:10px' + fs(330), 0), w('2 towels', R + 'top:440px' + fs(140), 1.0, 'p')], 'boom'],
+      [.34, 'bird', q => bi(up(q, .2, 1), 1.9, 1.2, .8 - .6 * up(q, 1, .6), MIN), [w('hood up', R + 'top:250px' + fs(140), 2.0), w('face free', R + 'top:520px' + fs(125), 3.6, 'p')], 'whoosh click']] },
+    { say: 'Step two. The beak. Roll the paper into a cone, tape it, and fix it to the front of a cap. The cap goes on top of the hood.', cuts: [
+      [0, 'kit', q => ({ p: [2, 2., 2.6, 0], sky: PEA }), [w('<b>2</b>', R + 'top:10px' + fs(330), 0), w('paper beak', R + 'top:450px' + fs(118), .9, 'p')], 'boom'],
+      [.5, 'bird', q => bi(1, 1.5, 3.4, .1, PEA), [w('cap on top', R + 'top:130px' + fs(110), .9)], 'click coin']] },
+    { say: 'Step three. Clothes pegs. They hold it all together. But leave your neck free. Nothing tight.', cuts: [
+      [0, 'kit', q => ({ p: [3, 3.4, 1.8, 0], sky: PIN }), [w('<b>3</b>', R + 'top:10px' + fs(330), 0), w('pegs', R + 'top:440px' + fs(160), .9, 'p')], 'boom'],
+      [.52, 'face', q => fc(2, PEA, 2.1), [w('neck free', R + 'top:380px' + fs(135), .5, 'r')], 'no']] },
+    { say: "Now film. First, you, looking normal. Then cut. Same place, same pose, full bird. And don't smile. Don't explain. Just stand there.", cuts: [
+      [0, 'film', q => ({ p: [.1, 0, .8, 0], sky: DUS }), [w('you', C + 'top:0px' + fs(190), .9)], 'click'],
+      [.27, 'bird', q => ({ ...bi(1, 0, .8, .1, SNO), flash: .8, shake: 26 }), [w('same pose', C + 'top:0px' + fs(180), .9)], 'boom'],
+      [.6, 'bird', q => bi(1, 0, 2.4 + q * .4, .1, DUS, 2), [w("don't explain", C + 'bottom:10px' + fs(175), 1.1, 'r')], 'rise']] },
+    { say: "To be honest, we planned this with a robot, and we haven't tried it with real towels. So test your hood before you film. And stay away from stairs.", cuts: [
+      [0, 'bird', q => bi(1 - .35 * Math.abs(Math.sin(q * 2)), 1.8, .6, .9, MIN), [w('not tested', R + 'top:250px' + fs(125), 2.2, 'r'), w('by humans', R + 'top:430px' + fs(125), 3.0)], 'no'],
+      [.66, 'face', q => fc(1, PEA, 2.2), [w('no stairs', R + 'top:380px' + fs(135), 1.5, 'r')], 'no']] },
+    { say: 'So. Do you understand it now? Write yes or no in the comments. Both answers are correct.', cuts: [
+      [0, 'bird', q => bi(1, 0, 1, .5 + .5 * Math.sin(q * 6), PIN), [w('yes', L + 'top:0px' + fs(190), 2.1, 'p'), w('no', R + 'top:0px' + fs(190), 2.6, 'r')], 'rise coin']] },
+    { say: 'One more idea. Film it by candlelight. But never put a real flame near a towel. Candle, Happy Birthday, is our iPhone app. The flame moves like a real one, and when you blow at your phone, it goes out.', cuts: [
+      [0, 'desk', q => ({ p: [1, 0, .4, 0], sky: FIR, acc: '#ffb040' }), [w('by candlelight', C + 'top:0px' + fs(170), 1.0)], 'whoosh'],
+      [.2, 'face', q => fc(1, FIR, 2.2), [w('flame', R + 'top:190px' + fs(150), .9), w('+ towel', R + 'top:370px' + fs(140), 1.6), w('= no', R + 'top:570px' + fs(180), 2.0, 'r')], 'no'],
+      [.42, 'cake', q => ({ p: [q > 5.4 ? 0 : 1, 3.2, .3, 0], sky: FIR, acc: '#ffb040', flash: .3 }), [icon('candle'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Candle', R + 'top:400px' + fs(160), .1), w('Happy Birthday', R + 'top:600px' + fs(80), .8), w('blow it out', R + 'top:740px' + fs(95), 4.0, 'p')], 'coin click']] },
+    { say: "It's on the App Store. The link is below, with our sources. You will understand this video in twenty twenty-eight.", cuts: [
+      [0, 'cake', q => ({ p: [1, 3.2, .3, 0], sky: FIR, acc: '#ffb040' }), [w('App Store', R + 'top:320px' + fs(135), .2), w('link below', R + 'top:540px' + fs(120), 1.3, 'p')]],
+      [.52, 'bird', q => bi(1, 0, -3 + q * 1.6, .1, DUS, 2), [w('see you in 2028', C + 'bottom:10px' + fs(165), .9)], 'rise boom']] },  ],
+});
+</script>

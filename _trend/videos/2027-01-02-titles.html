@@ -1,0 +1,71 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2027-01-02-titles.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const VIO = ['#a05aff', '#2a0a5a'], STE = ['#6a8ab0', '#101a30'], MAG = ['#ff5aa8', '#4a0a3a'], AQU = ['#4ad0e0', '#0a3a5a'], GRN = ['#5ad88a', '#0a3a2a'], AMB = ['#ffb84a', '#6a3008'], MEA = ['#8ae05a', '#1a5a3a'];
+const fo = (a, y = 0, z = 0, s = VIO) => ({ p: [a, y, z, 0], sky: s });
+const fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: VIO, acc: '#ffd23f', pop: '#ffd23f' },
+  music: { bpm: 112, root: 45, minor: true, drop: 13.4, speed: 1.06 },
+  lines: [
+
+    { say: 'The chat stayed locked. But its title left the building.', cuts: [
+      [0, 'folder', q => ({ ...fo(up(q, 1.5, 1.3), 0, .4 + q * .2), flash: .5, shake: 10 }), [w('your chat title', C + 'top:0px' + fs(160), 1.5), w('left', C + 'bottom:10px' + fs(200), 2.3, 'r')], 'boom whoosh']] },
+    { say: 'And sometimes, the title is the secret.', cuts: [
+      [0, 'face', q => ({ ...fc(1, MAG, 2.5), shake: 20 }), [w('title', R + 'top:250px' + fs(190), .7), w('= secret', R + 'top:470px' + fs(150), 1.5, 'r')], 'boom no']] },
+    { say: 'This went on for two and a half years, in the apps of the A I chatbot Claude.', cuts: [
+      [0, 'sand', q => ({ p: [Math.min(.95, q * .25), 0, 0, 0], sky: STE }), [w('2½ years', C + 'top:0px' + fs(200), 1.1)], 'tick tick']] },
+    { before: 1.9, say: 'So what was sent, who got it, and what should you do now?', cuts: [
+      [0, 'folder', q => ({ ...fo(.45 + .08 * Math.sin(q * 3), 0, .6 + q * .2, VIO), flash: 1, shake: 40 }), [w('Claude', C + 'top:0px' + fs(200), .1), w('what was sent?', C + 'bottom:10px' + fs(155), .6, 'p')], 'rise boom'],
+      [.55, 'locks', q => ({ p: [q > .2 ? 1 : 0, q > .6 ? 1 : 0, q > 1 ? 1 : 0, 0], sky: AQU }), [w('3 questions', C + 'top:0px' + fs(170), .2)], 'click click']] },
+    { say: 'Claude is made by a company called Anthropic. It says it sent three kinds of data by mistake. Number one: titles. The names of chats, projects, and artifacts. Artifacts are the things you build inside Claude.', cuts: [
+      [0, 'face', q => fc(2, STE, 2), [w('3 kinds', R + 'top:250px' + fs(170), 2.9), w('of data', R + 'top:460px' + fs(170), 3.4)], 'whoosh'],
+      [.4, 'folder', q => fo(up(q, .9, 1.4), 0, 1, VIO), [w('<b>1</b> titles', C + 'top:0px' + fs(190), .6), w('chats, projects', C + 'bottom:10px' + fs(150), 2.2, 'p')], 'boom whoosh']] },
+    { say: 'Most titles are a short summary that Claude writes for you. But some repeat your own words exactly. Imagine a title like: questions about my blood test.', cuts: [
+      [0, 'phone', q => ({ p: [.4 + q * .1, 0, 0, 0], sky: AQU }), [w('a summary', R + 'top:360px' + fs(120), 1.0)], 'click'],
+      [.35, 'mail', q => ({ p: [up(q, .3, .8), 2.9, .4, .2], sky: MAG }), [w('or your', R + 'top:250px' + fs(135), .6), w('own words', R + 'top:430px' + fs(125), 1.1, 'r')], 'whoosh'],
+      [.66, 'folder', q => fo(.5, 0, 1.2, STE), [w('“my blood test”', C + 'bottom:10px' + fs(155), 1.1)], 'boom']] },
+    { say: 'What was not sent? The full conversations. Anthropic says those were not shared.', cuts: [
+      [0, 'locks', q => ({ p: [0, 0, 0, 2], sky: GRN }), [w('full chats', C + 'top:0px' + fs(190), 1.5), w('not shared', C + 'bottom:10px' + fs(170), 2.6, 'p')], 'boom coin']] },
+    { say: 'Number two: web addresses. Some links open Claude with a question already typed in. The address could carry that question along.', cuts: [
+      [0, 'laptop', q => ({ p: [.2, 0, .8, q * .2 % 1], sky: AQU }), [w('<b>2</b> addresses', C + 'top:0px' + fs(175), .6)], 'boom'],
+      [.5, 'mail', q => ({ p: [up(q, .5, .8), 0, .8, 0], sky: AMB }), [w('web address', C + 'top:0px' + fs(170), .5), w('your question', C + 'bottom:10px' + fs(160), 1.4, 'r')], 'whoosh']] },
+    { say: 'Number three: location. Only in some cases. If you had let the phone app see where you are, your position may have been collected. That means app versions from September twenty twenty-five, to July twenty twenty-six.', cuts: [
+      [0, 'pin', q => ({ p: [up(q, .6, .5), 0, .4, 0], sky: MEA, shake: 6 }), [w('<b>3</b> location', C + 'top:0px' + fs(180), .7)], 'whoosh boom'],
+      [.32, 'pin', q => ({ p: [1, 2, 1.6, 0], sky: MEA }), [w('only if', R + 'top:250px' + fs(140), .2), w('allowed', R + 'top:430px' + fs(140), .8, 'p')], 'click'],
+      [.64, 'sand', q => ({ p: [.4 + q * .1, 0, 0, 0], sky: STE }), [w('Sep 2025 – Jul 2026', C + 'top:0px' + fs(145), .8)], 'tick']] },
+    { say: 'So who got it all? A company called Sift. It helps websites to catch fake accounts and fraud. Anthropic now says: Sift did not need this, and we should not have sent it.', cuts: [
+      [0, 'disguise', q => ({ p: [1, 2, .6, .2], sky: AMB }), [w('Sift', R + 'top:230px' + fs(210), 1.5), w('fraud checks', R + 'top:490px' + fs(100), 3.2, 'p')], 'whoosh'],
+      [.54, 'stamp', q => ({ p: [q < .9 ? up(q, .5, .25) : 1 - up(q, 1, .4), 1.8, 0, q > .9 ? 1 : 0], sky: VIO, shake: 8 }), [w('“shouldn’t', R + 'top:290px' + fs(115), 3.0), w('have”', R + 'top:440px' + fs(150), 3.3)], 'boom']] },
+    { say: 'Sift is deleting the data. It also told Anthropic that it did not train its models on the titles.', cuts: [
+      [0, 'photos', q => ({ p: [up(q, .6, 1.6), 0, .5, 0], sky: GRN }), [w('deleting it', C + 'bottom:10px' + fs(180), .7, 'p')], 'whoosh'],
+      [.42, 'recipe', q => ({ p: [0, 0, .6, 0], sky: STE }), [w('not for training', C + 'top:0px' + fs(165), 1.6)], 'click']] },
+    { say: "But here's the catch. So far we have found no outside check of any of this. And it came only days after another story: a hidden test that looked at details of some people's computers.", cuts: [
+      [0, 'face', q => ({ ...fc(2, MAG, 2.3), shake: 14 }), [w('who', R + 'top:250px' + fs(190), 1.4), w('checked?', R + 'top:470px' + fs(150), 1.9, 'r')], 'boom no'],
+      [.5, 'laptop', q => ({ p: [up(q, .3, .6), 0, 1, (q * .35) % 1], sky: STE }), [w('the hidden test', C + 'top:0px' + fs(165), 1.0)], 'rise']] },
+    { say: 'Anthropic has promised to review all the data it sends to other companies, and to publish its privacy rules.', cuts: [
+      [0, 'judges', q => ({ p: [up(q, 1, 1), 0, 1, .5], sky: GRN }), [w('a full review', C + 'top:0px' + fs(170), 1.0), w('promised', C + 'bottom:10px' + fs(170), 2.6, 'p')], 'whoosh coin']] },
+    { say: 'Three things to do. One. Update the phone app. You want version one point two six oh seven oh nine, or later.', cuts: [
+      [0, 'locks', q => ({ p: [0, 0, 0, 0], sky: AQU }), [w('3 things to do', C + 'top:0px' + fs(170), .1)], 'boom'],
+      [.22, 'phone', q => ({ p: [.6, 0, 0, 0], sky: GRN }), step(1, 'update', '1.260709+', 135), 'boom click']] },
+    { say: 'Two. Reload Claude in your browser, and restart the desktop app.', cuts: [
+      [0, 'laptop', q => ({ p: [0, 2.2, .8, 0], sky: AQU }), step(2, 'reload', 'restart', 145), 'boom click']] },
+    { say: 'Three. Check the location setting on your phone. If Claude does not need it, turn it off.', cuts: [
+      [0, 'pin', q => ({ p: [1 - up(q, 3.6, .6), 2, 1, 0], sky: AMB }), step(3, 'location', 'off', 135, 'r'), 'boom click']] },
+    { say: 'And one habit, for every chatbot. Treat it like a postcard. Leave out names, numbers and health details that you would not write on one.', cuts: [
+      [0, 'mail', q => ({ p: [1, 0, .6, .5], sky: AQU }), [w('a postcard', C + 'top:0px' + fs(185), 2.4, 'p')], 'whoosh'],
+      [.5, 'twins', q => ({ p: [1.4, 0, .4, .2], sky: VIO }), [w('no names', C + 'top:0px' + fs(165), .5), w('no numbers', C + 'bottom:10px' + fs(165), 1.2, 'r')], 'tick']] },
+    { say: 'We should tell you that we use Claude to help make our blog and these videos. So do read the sources below, and judge for yourself.', cuts: [
+      [0, 'face', q => fc(0, STE, 2, .5), [w('we use', R + 'top:250px' + fs(160), .8), w('Claude too', R + 'top:450px' + fs(125), 1.4, 'p')], 'whoosh']] },
+    { say: 'What about you? Do you check what an app collects, before you use it? Tell us below.', cuts: [
+      [0, 'xray', q => ({ p: [up(q, .8, 1.6), 0, 0, 0], sky: MAG }), [w('do you check?', C + 'bottom:10px' + fs(175), .9)], 'rise']] },
+    { say: 'It matters most for children. CapyRun is our learning game for Android. A capybara runs, and your child runs into the right answer. No ads, no tracking, and no account.', cuts: [
+      [0, 'capy', q => ({ p: [1, 0, .4, 0], sky: MEA, acc: '#ffd23f' }), [w('for kids', C + 'bottom:0px' + fs(185), .8)], 'whoosh coin'],
+      [.24, 'capy', q => ({ p: [1, 3.3, -.6, 0], sky: MEA, acc: '#ffd23f', flash: .3 }), [icon('capyrun'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('CapyRun', R + 'top:420px' + fs(145), .1, 'n'), w('no ads', R + 'top:620px' + fs(100), 5.0), w('no tracking', R + 'top:760px' + fs(100), 5.8)], 'coin click']] },
+    { say: "It's on Google Play. The link is below, next to our sources. A title can say a lot. Choose it well.", cuts: [
+      [0, 'capy', q => ({ p: [1, 3.3, -.6, 0], sky: MEA, acc: '#ffd23f' }), [w('Google Play', R + 'top:330px' + fs(125), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.55, 'folder', q => fo(0, 0, .8, VIO), [w('titles talk', C + 'bottom:10px' + fs(185), .4)], 'boom coin']] },  ],
+});
+</script>

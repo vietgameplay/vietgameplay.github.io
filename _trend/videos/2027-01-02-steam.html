@@ -1,0 +1,70 @@
+<!DOCTYPE html><meta charset="utf-8"><body>
+<script src="/_trend/stage.js"></script><script src="/_trend/scenes.js"></script><script src="/_trend/show.js"></script><script src="2027-01-02-steam.times.js" onerror="window.TIMES=[]"></script><script>
+const L = 'left:80px;', R = 'right:80px;', C = 'left:0;right:0;text-align:center;', fs = n => ';font-size:' + n + 'px', up = (q, a = 0, d = .6) => ease((q - a) / d);
+const w = (h, css, at = .1, k = '') => [h, css, at, k], icon = a => w('<img src="/apps/' + a + '/icon.webp" width="230" style="border-radius:52px">', 'right:650px;top:90px;-webkit-text-stroke:0', .2);
+const ORA = ['#ff7a3a', '#5a1408'], GRA = ['#8a8aa0', '#1a1a2a'], BLU = ['#3a9aff', '#0a205a'], LAV = ['#c0a0ff', '#3a2a7a'], LIM = ['#c0e04a', '#2a4a10'], YEL = ['#ffd84a', '#8a5a08'], KEY = ['#2f7bff', '#0a1450'];
+const be = (m, o = .44, z = 0, y = 0, s = ORA, d = 0) => ({ p: [m, o, z, y], sky: s, mood: d });
+const fc = (m, s, z = 2, a = 0) => ({ p: [z, a, 0, 1.6], mood: m, sky: s });
+const step = (n, a, b, sz = 120, k = 'p') => [w('<b>' + n + '</b>', R + 'top:20px' + fs(330), 0), w(a, R + 'top:440px' + fs(sz), .7), w(b, R + 'top:640px' + fs(sz), 1.5, k)];
+show({
+  scenes: SCENES, times: TIMES, look: { sky: ORA, acc: '#35e0ff', pop: '#ffe04a' },
+  music: { bpm: 148, root: 40, minor: true, drop: 13.4, speed: 1.06 },
+  lines: [
+
+    { say: 'Every fifteen minutes, a new game lands on Steam. All day. All night.', cuts: [
+      [0, 'belt', q => ({ ...be(q * 2.2, .44, .4 + q * .3), flash: .6, shake: 16 }), [w('every 15 min', C + 'top:0px' + fs(185), .3), w('a new game', C + 'bottom:10px' + fs(170), 1.6, 'p')], 'boom tick']] },
+    { say: 'Thirty-five thousand in one year. A new record.', cuts: [
+      [0, 'years', q => ({ p: [1 + Math.min(2, q * 1.6), 1.9, .6, 0], sky: YEL, shake: 14 }), [w('35,000', R + 'top:250px' + fs(180), .8), w('record', R + 'top:480px' + fs(160), 2.0, 'r')], 'boom coin']] },
+    { say: 'And for most of them, the room is empty.', cuts: [
+      [0, 'mic', q => ({ p: [.1, 0, .4, 0], sky: GRA, mood: 2 }), [w('hello?', C + 'bottom:10px' + fs(210), 1.0)], 'no']] },
+    { before: 1.9, say: 'So how did Steam get so full? And how do you find the good ones?', cuts: [
+      [0, 'belt', q => ({ ...be(q * 4, .44, q * .6, 0, ORA, 1), flash: 1, shake: 40 }), [w('Steam', C + 'top:0px' + fs(220), .1), w('is too full?', C + 'bottom:10px' + fs(170), .6, 'p')], 'rise boom'],
+      [.52, 'chest', q => ({ p: [1, 0, 0, 0], sky: BLU }), [w('find the gems', C + 'top:0px' + fs(170), .3)], 'coin']] },
+    { say: 'Look at the speed. Twenty twenty-four: eighteen thousand games. Twenty twenty-five: twenty-one thousand. Twenty twenty-six: almost thirty-six thousand, with two days still to go.', cuts: [
+      [0, 'years', q => ({ p: [q < 1.5 ? 0 : q < 4.2 ? up(q, 1.5) : q < 6.6 ? 1 + up(q, 4.2) : 2 + up(q, 6.6, 1.2), 0, .2, 0], sky: BLU }), [w('18k', L + 'top:20px' + fs(150), 2.6), w('21k', C + 'top:20px' + fs(150), 5.4), w('36k', R + 'top:20px' + fs(170), 8.0, 'p')], 'tick tick']] },
+    { say: 'That is sixty-nine percent more in a single year. The count comes from Steam D B, a site that tracks the store.', cuts: [
+      [0, 'podium', q => ({ p: [.8, .8 + 1.1 * up(q, .5, .8), 0, .5], sky: YEL }), [w('<b>+69%</b>', C + 'top:0px' + fs(220), .8)], 'boom'],
+      [.5, 'read', q => ({ p: [.2, 0, 0, 0], sky: GRA }), [w('by SteamDB', C + 'top:0px' + fs(170), .8)], 'click']] },
+    { say: 'One clue is a label. Studios must say on the store page if players will see A I content in the game. In twenty twenty-five, about one new game in five had that label. Last year, it was forty-four percent.', cuts: [
+      [0, 'badge', q => ({ p: [0, 0, .5, 0], sky: LAV }), [w('the AI label', C + 'top:0px' + fs(175), .5)], 'whoosh'],
+      [.45, 'belt', q => be(q * 1.5, .22, .6, 0, BLU), [w('2025: <b>22%</b>', C + 'top:0px' + fs(175), 1.2)], 'tick'],
+      [.78, 'belt', q => be(3 + q * 2, .44, .8, 0, ORA), [w('2026: <b>44%</b>', C + 'top:0px' + fs(185), .5)], 'boom']] },
+    { say: 'But careful. Studios fill in that label themselves. And the count does not show how much A I there is. It could be one picture, or half the game.', cuts: [
+      [0, 'face', q => fc(2, GRA, 2.1), [w('who says', R + 'top:250px' + fs(140), .8), w('so? they do', R + 'top:440px' + fs(115), 1.8, 'r')], 'no'],
+      [.42, 'slice', q => ({ p: [up(q, 1.4, 1), 0, .6, 0], sky: LAV }), [w('how much AI?', C + 'bottom:10px' + fs(165), .9)], 'tick']] },
+    { say: 'So is every one of them bad? No. The numbers do not say that. What they show is how few people turn up.', cuts: [
+      [0, 'judges', q => ({ p: [up(q, .4, .8), 0, 0, .6], sky: GRA }), [w('all bad? no', C + 'top:0px' + fs(175), 1.2, 'r')], 'no'],
+      [.6, 'snow', q => ({ p: [0, -.6, 0, 0], sky: BLU, mood: 2 }), [w('just lonely', C + 'bottom:10px' + fs(175), .6)], 'whoosh']] },
+    { say: 'About two out of three new games have fewer than ten reviews. Ten!', cuts: [
+      [0, 'wall', q => ({ p: [48 - 32 * up(q, .5, 1.2), 0, .4, 0], sky: ORA }), [w('2 in 3 games', C + 'top:0px' + fs(165), .4), w('under 10 reviews', C + 'bottom:0px' + fs(150), 2.0, 'r')], 'tick no']] },
+    { say: 'Now, the strange part. Look at the games that do well, with more than five hundred reviews. In twenty twenty-four, there were about fourteen hundred. In twenty twenty-six? About fifteen hundred and fifty. The flood came, and that number hardly moved.', cuts: [
+      [0, 'face', q => ({ ...fc(1, YEL, 2.4), shake: 18 }), [w('strange', R + 'top:380px' + fs(165), .5)], 'boom'],
+      [.14, 'chest', q => ({ p: [.8, 0, 0, 0], sky: GRA }), [w('500+ reviews', C + 'top:0px' + fs(160), 1.6)], 'tick'],
+      [.4, 'podium', q => ({ p: [1.1 * up(q, .2, .5), 1.2 * up(q, 2.8, .5), 0, .5], sky: LIM }), [w('2024: 1,433', L + 'top:10px' + fs(112), 1.0), w('2026: 1,550', R + 'top:10px' + fs(112), 3.4, 'p')], 'boom coin']] },
+    { say: "So where does the time go? Steam's own review of the year says: ten percent went to new games. Forty-six percent went to games that are eight years old, or older.", cuts: [
+      [0, 'sand', q => ({ p: [.2 + q * .1, 0, 0, 0], sky: BLU }), [w('playtime', C + 'top:0px' + fs(190), .7)], 'whoosh'],
+      [.37, 'slice', q => ({ p: [up(q, .1, .6), 0, .6, 0], sky: ORA }), [w('new: <b>10%</b>', C + 'bottom:10px' + fs(185), .3)], 'boom'],
+      [.58, 'gold', q => ({ p: [.2, .8, .6, 1.6], mood: 0, sky: YEL }), [w('46%', R + 'top:220px' + fs(210), .2), w('8+ years old', R + 'top:480px' + fs(105), 1.6, 'p')], 'coin coin']] },
+    { say: 'Even Valve, the company that runs Steam, needs a break. It cancelled its demo festival in February. The next one runs from the fourteenth to the twenty-first of June.', cuts: [
+      [0, 'door', q => ({ p: [1 - up(q, 2.6, .5), 0, .8, 0], sky: GRA }), [w('February: off', C + 'bottom:10px' + fs(165), 3.2, 'r')], 'whoosh no'],
+      [.6, 'party', q => ({ p: [1, 2, 0, 0], sky: LIM }), [w('14–21', R + 'top:240px' + fs(180), .8), w('June', R + 'top:460px' + fs(190), 1.5, 'p')], 'rise coin']] },
+    { say: 'So how do you find a good one? Three quick checks. One. Read the newest reviews, not only the score at the top.', cuts: [
+      [0, 'chest', q => ({ p: [.5, 0, .2, 0], sky: BLU }), [w('3 quick checks', C + 'top:0px' + fs(165), 1.6)], 'whoosh'],
+      [.5, 'read', q => ({ p: [1.6, 0, 0, 0], sky: LAV }), [w('<b>1</b> newest reviews', C + 'top:0px' + fs(145), .2)], 'boom']] },
+    { say: 'Two. Look for a free demo. Ten minutes with your own hands tell you more than any trailer.', cuts: [
+      [0, 'pad', q => ({ p: [0, 1.9, .8, 0], sky: ORA }), step(2, 'free', 'demo', 165), 'boom click']] },
+    { say: 'Three. Scroll down to the A I note. It says in the studio\'s own words what was made that way. Then you decide.', cuts: [
+      [0, 'badge', q => ({ p: [0, 1.9, .8, 0], sky: LIM }), step(3, 'read the', 'AI note', 125), 'boom click']] },
+    { say: 'Our view? More games is not the problem. Finding the right one is.', cuts: [
+      [0, 'belt', q => be(q * 2, .44, 1.2, 0, BLU), [w('more = fine', C + 'top:0px' + fs(175), .8)], 'whoosh'],
+      [.56, 'key', q => ({ p: [q * .5, 0, .4, 0], sky: YEL }), [w('finding = hard', C + 'bottom:10px' + fs(165), .4, 'r')], 'boom']] },
+    { say: 'So help each other. Which small game did you love last year? Write its name in the comments.', cuts: [
+      [0, 'vault', q => ({ p: [up(q, .6, 1.4), 0, .6, 0], sky: LAV }), [w('name one game', C + 'bottom:10px' + fs(165), 1.6, 'p')], 'rise coin']] },
+    { say: 'And good games are hiding on your phone too. If touch controls are the problem, try Keyboard Mapper, our Android app. Connect a keyboard, place a key on the screen, and it taps that exact spot.', cuts: [
+      [0, 'keys', q => ({ p: [0, 0, 0, 0], sky: KEY }), [w('touch controls?', C + 'bottom:10px' + fs(165), 2.4)], 'click click'],
+      [.34, 'keys', q => ({ p: [0, 3.4, 0, 0], sky: KEY, flash: .3 }), [icon('keyboard-mapper'), w('our app', R + 'top:150px' + fs(100), .3, 'p'), w('Keyboard', R + 'top:410px' + fs(135), .1), w('Mapper', R + 'top:560px' + fs(135), .3), w('real keys, one tap', R + 'top:760px' + fs(74), 3.2)], 'coin click']] },
+    { say: "It's on Google Play. The link is below, with our sources. In fifteen minutes, there will be one more game to check.", cuts: [
+      [0, 'keys', q => ({ p: [0, 3.4, 0, 0], sky: KEY }), [w('Google Play', R + 'top:330px' + fs(125), .2), w('link below', R + 'top:540px' + fs(120), 1.2, 'p')]],
+      [.5, 'belt', q => be(q * 1.2, .44, .6), [w('next one, please', C + 'bottom:10px' + fs(155), 1.2)], 'boom coin']] },  ],
+});
+</script>
