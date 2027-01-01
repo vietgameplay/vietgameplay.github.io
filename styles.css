@@ -48,7 +48,7 @@ a { color: inherit; text-underline-offset: 3px; }
   font-weight: 600; text-decoration: none;
 }
 h1, h2 { font-weight: 600; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
-h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56px; }
+h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 48px; }
 .intro { margin-top: 14px; }
 .intro strong { font-weight: 600; color: #fff; }
 .filters { display: grid; justify-items: start; gap: 2px; margin-top: 32px; }
@@ -96,6 +96,7 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .sports { --block: #1c6636; flex-grow: 0; }
 .keys { --block: #07358f; }
 .fun { --block: #7a1a3c; flex-grow: 0; }
+.kids { --block: #0b5fc0; position: relative; flex: none; aspect-ratio: 1; }
 .learn { --block: #0c5a63; }
 .phone { --block: #3a49a8; }
 .mac { --block: #3b4263; }
@@ -115,10 +116,10 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .tile .line { display: none; }
 
 /* icon beside its name and tagline */
-.phone .tile, .sports .tile, .keys .tile:not(.lead), :is(.fun, .learn) .lead { flex-direction: row; gap: 13px; padding: 7px 6px; text-align: left; }
-:is(.fun, .learn) .lead { grid-column: 1 / -1; }
-.phone .label, .sports .label, .keys .label, :is(.fun, .learn) .lead .label { font-size: 15px; line-height: 19px; }
-.phone .line, .sports .line, .keys .line, :is(.fun, .learn) .lead .line { display: block; font-size: 13px; line-height: 17px; text-wrap: pretty; }
+.phone .tile, .sports .tile, .keys .tile:not(.lead), .fun .lead { flex-direction: row; gap: 13px; padding: 7px 6px; text-align: left; }
+.fun .lead { grid-column: 1 / -1; }
+.phone .label, .sports .label, .keys .label, .fun .lead .label { font-size: 15px; line-height: 19px; }
+.phone .line, .sports .line, .keys .line, .fun .lead .line { display: block; font-size: 13px; line-height: 17px; text-wrap: pretty; }
 
 /* two games left over in the last row: the last one takes two places */
 .games .tile:last-child:nth-child(3n) { grid-column: span 2; align-self: start; flex-direction: row; gap: 11px; padding-left: calc((50% - var(--icon)) / 2); text-align: left; }
@@ -139,6 +140,19 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .games .lead .text, .keys .lead .text { position: relative; }
 .games .lead .label, .keys .lead .label { font-size: 21px; line-height: 25px; letter-spacing: -.02em; }
 .games .lead .line, .keys .lead .line { display: block; font-size: 13px; line-height: 18px; }
+
+/* one app, one square: its icon is the whole block */
+.kids .apps { display: block; margin: 0; }
+.kids .tile { position: absolute; inset: 0; justify-content: end; align-items: start; padding: 0 20px 16px; border-radius: inherit; text-align: left; }
+.kids .lead:hover { filter: brightness(1.06); }
+.kids .lead img {
+  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: none;
+  -webkit-mask: linear-gradient(rgb(0 0 0 / .45), #000 30%, #000 58%, transparent 96%);
+  mask: linear-gradient(rgb(0 0 0 / .45), #000 30%, #000 58%, transparent 96%);
+}
+.kids .lead .text { position: relative; }
+.kids .lead .label { font-size: 21px; line-height: 25px; letter-spacing: -.02em; }
+.kids .lead .line { display: block; font-size: 13px; line-height: 18px; }
 
 /* ---------- app page ---------- */
 .detail {
@@ -229,35 +243,46 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 @media (min-width: 861px) and (max-width: 1080px) {
   .field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .col:last-child { grid-column: 1 / -1; flex-flow: row wrap; }
-  .learn { flex-basis: 100%; }
-  .learn .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .phone, .mac { flex-basis: 40%; }
+  .kids { flex: 0 0 calc(50% - 7px); }
+  .learn, .phone, .mac { flex-basis: 40%; }
 }
 @media (min-width: 1221px) and (max-width: 1380px) {
   body { grid-template-columns: 208px minmax(0, 1fr) 216px; column-gap: 28px; }
   .news li a { grid-template-columns: 76px 1fr; gap: 10px; font-size: 14px; }
 }
 
-/* room is tight: the two sports games stand side by side */
+/* room is tight: sports games and phone tools stand side by side, learning apps in one row */
 @media (min-width: 861px) and (max-height: 959px) {
-  .sports .apps { grid-template-columns: 1fr 1fr; }
-  .sports .tile { flex-direction: column; gap: 6px; padding: 7px 2px; text-align: center; }
-  .sports .label { font-size: 12px; line-height: 15px; }
-  .sports .line { display: none; }
+  .sports .apps, .phone .apps { grid-template-columns: 1fr 1fr; }
+  .sports .tile, .phone .tile { flex-direction: column; gap: 6px; padding: 7px 2px; text-align: center; }
+  .sports .label, .phone .label { font-size: 12px; line-height: 15px; }
+  .sports .line, .phone .line { display: none; }
+}
+@media (min-width: 1081px) and (max-height: 1199px) {
+  .learn { --icon: 52px; }
+  .learn .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .learn .tile, .mac .tile { padding-inline: 0; }
+  .learn .tile .label { font-size: 11px; line-height: 14px; }
 }
 
 /* big screens */
 @media (min-width: 1700px) and (min-height: 960px) {
   .field { --icon: 88px; }
   .tile .label { font-size: 13px; line-height: 17px; }
-  .phone .label, .sports .label, .keys .label, :is(.fun, .learn) .lead .label { font-size: 17px; line-height: 22px; }
+  .phone .label, .sports .label, .keys .label, .fun .lead .label { font-size: 17px; line-height: 22px; }
+}
+
+@media (min-width: 1700px) and (max-height: 1199px) {
+  .learn { --icon: 66px; }
+  .learn .tile .label { font-size: 12px; line-height: 15px; }
 }
 
 /* short desktop windows */
 @media (min-width: 861px) and (max-height: 800px) {
-  .field { --icon: 46px; }
+  .field, .learn { --icon: 46px; }
+  .col, .field { gap: 12px; }
   .games .apps, .keys .apps { grid-template-rows: minmax(178px, 1fr); }
-  .block { padding-top: 14px; }
+  .block { padding-block: 14px 10px; }
   .apps { gap: 0 2px; margin-top: 6px; }
   .tile { padding-block: 5px; gap: 4px; }
   h1 { font-size: 36px; margin-top: 22px; }

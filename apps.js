@@ -98,7 +98,7 @@ const APPS = [
     slug: "capyrun",
     short: "CapyRun",
     name: "CapyRun: Kids Learning",
-    cat: "learn",
+    cat: "kids",
     bg: "#0b5fc0",
     fg: "#ffffff",
     play: "https://play.google.com/store/apps/details?id=com.vietgameplay.capyrun",

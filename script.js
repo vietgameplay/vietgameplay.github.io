@@ -11,7 +11,7 @@
   const COLUMNS = [
     [['games', 'Games', 'blox-strike'], ['sports', 'Sports']],
     [['keys', 'Keyboard & touch', 'keyboard-mapper'], ['fun', 'Photo & fun', 'candle']],
-    [['learn', 'Learning', 'capyrun'], ['phone', 'Phone tools'], ['mac', 'Mac apps']],
+    [['kids', 'Kids Learning', 'capyrun'], ['learn', 'Learning'], ['phone', 'Phone tools'], ['mac', 'Mac apps']],
   ];
   const KEYS = ['keyboard-mapper', 'key-mapper-pro', 'keyboard-mapper-tv', 'auto-clicker'];
   const blockOf = app => app.cat !== 'tools' ? app.cat : app.mac ? 'mac' : KEYS.includes(app.slug) ? 'keys' : 'phone';
