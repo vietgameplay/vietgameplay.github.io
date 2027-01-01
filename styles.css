@@ -115,10 +115,10 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 .tile .line { display: none; }
 
 /* icon beside its name and tagline */
-.phone .tile, .sports .tile, .keys .tile:not(.lead), .fun .lead { flex-direction: row; gap: 13px; padding: 7px 6px; text-align: left; }
-.fun .lead { grid-column: 1 / -1; }
-.phone .label, .sports .label, .keys .label, .fun .lead .label { font-size: 15px; line-height: 19px; }
-.phone .line, .sports .line, .keys .line, .fun .lead .line { display: block; font-size: 13px; line-height: 17px; text-wrap: pretty; }
+.phone .tile, .sports .tile, .keys .tile:not(.lead), :is(.fun, .learn) .lead { flex-direction: row; gap: 13px; padding: 7px 6px; text-align: left; }
+:is(.fun, .learn) .lead { grid-column: 1 / -1; }
+.phone .label, .sports .label, .keys .label, :is(.fun, .learn) .lead .label { font-size: 15px; line-height: 19px; }
+.phone .line, .sports .line, .keys .line, :is(.fun, .learn) .lead .line { display: block; font-size: 13px; line-height: 17px; text-wrap: pretty; }
 
 /* two games left over in the last row: the last one takes two places */
 .games .tile:last-child:nth-child(3n) { grid-column: span 2; align-self: start; flex-direction: row; gap: 11px; padding-left: calc((50% - var(--icon)) / 2); text-align: left; }
@@ -250,7 +250,7 @@ h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.045em; margin-top: 56
 @media (min-width: 1700px) and (min-height: 960px) {
   .field { --icon: 88px; }
   .tile .label { font-size: 13px; line-height: 17px; }
-  .phone .label, .sports .label, .keys .label, .fun .lead .label { font-size: 17px; line-height: 22px; }
+  .phone .label, .sports .label, .keys .label, :is(.fun, .learn) .lead .label { font-size: 17px; line-height: 22px; }
 }
 
 /* short desktop windows */
